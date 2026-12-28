@@ -1,0 +1,704 @@
+[
+ {
+  "kind": "people",
+  "title": "전 Nokia India 대표 Tarun Chhabra, 인도 국영 BSNL CMD 선임",
+  "body": "인도 내각인사위원회(ACC)가 Nokia Solutions & Networks India MN 총괄 Tarun Chhabra를 2027.01.01 자 BSNL 회장 겸 대표(CMD, 임기 3년)로 승인. 민간 장비사 임원 최초 발탁.",
+  "org": "BSNL / Nokia India",
+  "field": "",
+  "date": "2026-12-23 ~ 24",
+  "source": "ETTelecom / The New Indian Express",
+  "author": "ETTelecom Desk / PTI",
+  "links": [
+   {
+    "url": "https://telecom.economictimes.indiatimes.com/news/acc-approves-tarun-chhabras-appointment-as-bsnl-cmd/136972381",
+    "label": "ETTelecom",
+    "specific": true
+   },
+   {
+    "url": "https://www.newindianexpress.com/business/2026/Dec/23/govt-appoints-former-nokia-india-country-head-tarun-chhabra-as-new-bsnl-cmd-2",
+    "label": "New Indian Express",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-23",
+  "category": "people",
+  "companies": [
+   "BSNL",
+   "Nokia"
+  ],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a6e9d8c7d"
+ },
+ {
+  "kind": "news",
+  "title": "미국 FCC, 6G 핵심 7GHz 대역 주파수 경매 계획 큰 진전",
+  "body": "미국 FCC가 차세대 6G 광대역 핵심 자산인 Upper Mid-band(7GHz 대역) 경매 추진 절차를 본격화.",
+  "org": "",
+  "field": "6G·주파수",
+  "date": "2026-12-23",
+  "source": "Light Reading",
+  "author": "",
+  "links": [
+   {
+    "url": "https://www.lightreading.com/wireless/6g",
+    "label": "Light Reading 6G",
+    "specific": false
+   }
+  ],
+  "day": "2026-12-23",
+  "category": "ran",
+  "companies": [],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a2b37554a"
+ },
+ {
+  "kind": "news",
+  "title": "STL Partners 2027 전망: \"내부 AI 에이전트로 인한 최초의 통신망 장애 우려\"",
+  "body": "2027년 핵심 의제로 내부 자율 AI 에이전트 오작동에 따른 망 장애 리스크, 피지컬 AI용 프라이빗 5G 업링크(Uplink) 용량 전환, 양자암호·국방 보안을 제시.",
+  "org": "",
+  "field": "AI·보안·프라이빗 5G",
+  "date": "2026-12-23",
+  "source": "TelecomTV",
+  "author": "Anne Morris",
+  "links": [
+   {
+    "url": "https://www.telecomtv.com/content/ai/telcos-brace-for-ai-risks-as-innovation-horizons-shrink-56924/",
+    "label": "TelecomTV",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-23",
+  "category": "telco",
+  "companies": [],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a964b946b"
+ },
+ {
+  "kind": "papers",
+  "title": "Scaling Optical Networks For The Hyperscale And AI Era",
+  "body": "AI 워크로드 트래픽 프로파일 변화에 따른 하이퍼스케일·텔코 광네트워크 확장 아키텍처 분석.",
+  "org": "RCR Wireless",
+  "field": "",
+  "date": "2026-12-23",
+  "source": "RCR Wireless",
+  "author": "리포트",
+  "links": [
+   {
+    "url": "https://rcrwireless.com/",
+    "label": "RCR Wireless 리포트",
+    "specific": false
+   }
+  ],
+  "day": "2026-12-23",
+  "category": "papers",
+  "companies": [],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a49fd7806"
+ },
+ {
+  "kind": "news",
+  "title": "WBBA·업계 리더, 'AI-Net' 글로벌 데이터 통신 인증 비전 공개",
+  "body": "세계브로드밴드협회(WBBA)가 Network 2030을 겨냥해 정책·표준·구축을 정렬하는 글로벌 AI-Net 데이터 통신 인증 프레임워크 공개.",
+  "org": "",
+  "field": "표준·인증 (AI-Net)",
+  "date": "2026-12-22",
+  "source": "Telecoms.com",
+  "author": "",
+  "links": [
+   {
+    "url": "https://www.telecoms.com/telecoms-infrastructure/wbba-industry-leaders-unveil-ai-net-certification-vision",
+    "label": "Telecoms.com",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-22",
+  "category": "ran",
+  "companies": [],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a78716b65"
+ },
+ {
+  "kind": "people",
+  "title": "Balajee Sowrirajan 신임 Intel India 사장 선임 (Gokul Subramaniam 후임)",
+  "body": "Central Engineering Group VP(목적특화 실리콘 총괄) 출신 Balajee Sowrirajan이 기존 직무를 겸임하며 Intel India 사장 취임. 전임 Gokul Subramaniam은 클라이언트·피지컬 AI 플랫폼 엔지니어링 총괄 유지.",
+  "org": "Intel India",
+  "field": "",
+  "date": "2026-12-21 ~ 22",
+  "source": "ETElectronicsWorld / Exchange4media",
+  "author": "ETElectronicsWorld Desk / e4m Staff",
+  "links": [
+   {
+    "url": "https://electronics.economictimes.indiatimes.com/news/leadership-strategy/intel-india-appoints-balajee-sowrirajan-as-president/136915702",
+    "label": "ETElectronicsWorld",
+    "specific": true
+   },
+   {
+    "url": "https://www.exchange4media.com/people-movement-news/balajee-sowrirajan-named-president-of-intel-india-161546.html",
+    "label": "Exchange4media",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-21",
+  "category": "people",
+  "companies": [
+   "Intel"
+  ],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a9ebd344c"
+ },
+ {
+  "kind": "news",
+  "title": "미국 빅3 D2D JV, AST SpaceMobile 첫 전략 파트너 선정 & Skylo 6계층 스택 상용화",
+  "body": "AT&T·T-Mobile·Verizon JV가 AST SpaceMobile과 비독점 원칙적 합의(2027년 상용화, 현재 13기, 3사 주파수 풀링). Skylo는 임대 GEO 위성 기반 6계층 풀 D2D 스택(NTN vRAN·5G 코어·MOCN) 개방.",
+  "org": "",
+  "field": "위성·NTN·D2D",
+  "date": "2026-12-21 ~ 22",
+  "source": "AT&T / SatNews / Skylo Newsroom",
+  "author": "",
+  "links": [
+   {
+    "url": "https://about.att.com/story/2026/jv-ast-satellite-partner.html",
+    "label": "AT&T",
+    "specific": true
+   },
+   {
+    "url": "https://www.skylo.tech/newsroom/skylo-announces-commercial-availability-of-its-full-d2d-telco-stack",
+    "label": "Skylo",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-21",
+  "category": "satellite",
+  "companies": [
+   "AST SpaceMobile",
+   "AT&T",
+   "Skylo",
+   "T-Mobile",
+   "Verizon"
+  ],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a7f613afb"
+ },
+ {
+  "kind": "news",
+  "title": "SoftBank AI-RAN·GPU 클라우드 & DT 바이에른주 220MW AI 기가팩토리 MOU",
+  "body": "SoftBank CTO의 AI-RAN·자체 모델 전환 계획과 DT의 220MW급 AI 기가팩토리 MOU(12/30 EU 10만+ GPU 입찰 신청 예정) 공개.",
+  "org": "",
+  "field": "통신사 AI 인프라",
+  "date": "2026-12-21",
+  "source": "TelecomTV / PropTech Connect",
+  "author": "",
+  "links": [
+   {
+    "url": "https://www.telecomtv.com/content/ai/softbank-corp-cto-reveals-ai-transformation-plans-56914/",
+    "label": "TelecomTV",
+    "specific": true
+   },
+   {
+    "url": "https://proptechconnect.com/deutsche-telekom-and-bavaria-plan-ai-data-centre-on-former-us-army-base/",
+    "label": "PropTech Connect",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-21",
+  "category": "telco",
+  "companies": [
+   "Deutsche Telekom",
+   "SoftBank"
+  ],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a668edd57"
+ },
+ {
+  "kind": "news",
+  "title": "Ericsson 하이퍼스케일러 AI DC 계약·PQC 5G 로밍 & Nokia 듀얼밴드 FDD mMIMO",
+  "body": "Ericsson은 북미 하이퍼스케일러 데이터센터·엣지 구축 계약 및 Telefónica Germany PQC 5G 로밍 검증 완료. Nokia는 Airtel Africa와 잠비아 세계 최초 듀얼밴드 FDD Massive MIMO 필드 검증 개시.",
+  "org": "",
+  "field": "통신장비사·보안·RAN",
+  "date": "2026-12-21",
+  "source": "RCR Wireless / Ericsson / Nokia",
+  "author": "",
+  "links": [
+   {
+    "url": "https://rcrwireless.com/20261221/ai/ericsson-hyperscaler-infrastructure",
+    "label": "RCR Wireless",
+    "specific": true
+   },
+   {
+    "url": "https://www.ericsson.com/en/press-releases/3/2026/ericsson-and-telefonica-germany-achieve-interoperable-quantum-safe-5g-roaming",
+    "label": "Ericsson PQC",
+    "specific": true
+   },
+   {
+    "url": "https://www.nokia.com/newsroom/nokia-and-airtel-africa-pioneer-new-technology-to-boost-mobile-network-capacity-in-zambia/",
+    "label": "Nokia mMIMO",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-21",
+  "category": "ran",
+  "companies": [
+   "Airtel",
+   "Ericsson",
+   "Nokia",
+   "Telefónica"
+  ],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a0052f382"
+ },
+ {
+  "kind": "earnings",
+  "title": "AST SpaceMobile: 미국 3사 JV 선정 주가 모멘텀",
+  "body": "미국 빅3 D2D JV 파트너 선정 발표로 주가 +16.75%($32.83) 급등.",
+  "org": "AST SpaceMobile",
+  "field": "",
+  "date": "2026-12-21 ~ 22",
+  "source": "GlobeNewswire / Motley Fool",
+  "author": "Daniel Sparks 외",
+  "links": [],
+  "day": "2026-12-21",
+  "category": "market",
+  "companies": [
+   "AST SpaceMobile"
+  ],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "abb546c52"
+ },
+ {
+  "kind": "earnings",
+  "title": "Micron / Broadcom / Ciena: AI 메모리·네트워킹·DCI 수주",
+  "body": "Micron FY27 Q1 HBM4·DDR5 단가 상승 가이던스 / Broadcom FY27 AI 매출 $125B 전망 / Ciena 수주잔고 $10.9B(800G·1.6T DCI).",
+  "org": "Micron / Broadcom / Ciena",
+  "field": "",
+  "date": "2026-12-18",
+  "source": "Reuters / Bloomberg / Light Reading",
+  "author": "",
+  "links": [],
+  "day": "2026-12-18",
+  "category": "market",
+  "companies": [
+   "Broadcom",
+   "Ciena",
+   "Micron"
+  ],
+  "issues": [
+   "2026-12-27"
+  ],
+  "id": "a90d6de16"
+ },
+ {
+  "kind": "people",
+  "title": "Florina Tănase Makedonski Telekom CEO 취임 & Goran Markovic DT 유럽 본부 SVP 이동",
+  "body": "2027.01.01 자로 전 Telekom Romania Mobile 임원 Florina Tănase 취임, 현 Goran Markovic CEO는 DT 유럽 본부 9개국 B2C 총괄 SVP로 이동.",
+  "org": "Deutsche Telekom (DT)",
+  "field": "",
+  "date": "2026-12-21",
+  "source": "Telecompaper / TelcoTitans",
+  "author": "",
+  "links": [
+   {
+    "url": "https://www.telecompaper.com/news/florina-tanase-appointed-new-ceo-of-makedonski-telekom--1592462",
+    "label": "Telecompaper",
+    "specific": true
+   },
+   {
+    "url": "https://www.telcotitans.com/deutsche-telekomwatch/dt-names-new-chief-in-north-macedonia/11198.article",
+    "label": "TelcoTitans",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-21",
+  "category": "people",
+  "companies": [
+   "Deutsche Telekom"
+  ],
+  "id": "aa0028227",
+  "issues": [
+   "2026-12-22",
+   "2026-12-27"
+  ]
+ },
+ {
+  "kind": "papers",
+  "title": "CNSA 2.0 Post-Quantum Cryptography (PQC) 조달 가이드라인",
+  "body": "2027년 1월 1일 발효 예정인 미국 국가안보국 양자내성암호(PQC) 조달 규정 및 네트워크 장비 보안 전환 요건.",
+  "org": "US NSA",
+  "field": "",
+  "date": "2027-01-01 발효",
+  "source": "US NSA",
+  "author": "가이드라인",
+  "links": [
+   {
+    "url": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+    "label": "NSA CNSA 2.0",
+    "specific": true
+   }
+  ],
+  "day": "2027-01-01",
+  "category": "papers",
+  "companies": [],
+  "id": "a5aebacaf",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-27"
+  ]
+ },
+ {
+  "kind": "people",
+  "title": "Altice France SFR 203.5억 유로 공동 인수 본계약 및 8,000명 고용보장 협약",
+  "body": "지분 분할: Bouygues 42%, Free-iliad 31%, Orange 27%(2027년 말 종결 목표). 대상 인력 8,000명 최대 24개월 고용 보장(5,000명 정규직 전환·3,000명 우선 채용).",
+  "org": "Orange·Bouygues·Free / SFR",
+  "field": "",
+  "date": "2026-12-19",
+  "source": "GlobeNewswire",
+  "author": "",
+  "links": [
+   {
+    "url": "https://www.globenewswire.com/news-release/2026/12/19/3424771/0/en/orange-acquisition-of-sfr-bouygues-telecom-free-iliad-group-and-orange-sign-a-binding-agreement-with-altice-france-and-a-collective-agreement-with-trade-unions.html",
+    "label": "GlobeNewswire",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-19",
+  "category": "people",
+  "companies": [
+   "Bouygues Telecom",
+   "Free-iliad",
+   "Orange",
+   "SFR"
+  ],
+  "id": "ab70c9eff",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-27"
+  ]
+ },
+ {
+  "kind": "people",
+  "title": "Qualcomm, 전사 인력 감축 공식화 및 영국 Alphawave 데이터센터 부문 약 5% 감원",
+  "body": "LSE 공시 통해 전사 감원 및 인수 1년 된 영국 Alphawave 인력 5% 감축 발표(메모리 가격 상승·스마트폰 칩 둔화·애플 모뎀 내재화 여파).",
+  "org": "Qualcomm / Alphawave",
+  "field": "",
+  "date": "2026-12-18",
+  "source": "Reuters(Fidelity) / Anadolu Agency",
+  "author": "",
+  "links": [
+   {
+    "url": "https://www.fidelity.com/news/article/top-news/202612180223RTRSNEWSCOMBINED_KCN3XN0RG-OUSBS_1",
+    "label": "Reuters",
+    "specific": true
+   },
+   {
+    "url": "https://www.aa.com.tr/en/economy/qualcomm-confirms-global-job-cuts-5-layoff-at-uk-unit-alphawave/4164265",
+    "label": "AA",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-18",
+  "category": "people",
+  "companies": [
+   "Qualcomm"
+  ],
+  "id": "af127ca5c",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-27"
+  ]
+ },
+ {
+  "kind": "earnings",
+  "title": "Micron: FY27 Q1 실적발표",
+  "body": "HBM4 양산 일정 및 2027년 AI 서버·엣지용 DDR5 계약 단가 상승 가이던스 재확인.",
+  "org": "Micron",
+  "field": "",
+  "date": "2026-12-18",
+  "source": "Micron IR / Reuters",
+  "author": "",
+  "links": [],
+  "day": "2026-12-18",
+  "category": "market",
+  "companies": [
+   "Micron"
+  ],
+  "id": "ac5e61b77",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "earnings",
+  "title": "Broadcom: FY27 AI 네트워킹 전망",
+  "body": "FY27 AI 반도체·네트워킹 매출 1,250억 달러 전망 유지. 하이퍼스케일러 커스텀 ASIC 및 고속 이더넷 스위치 수주 견조.",
+  "org": "Broadcom",
+  "field": "",
+  "date": "2026-12-17",
+  "source": "Broadcom IR / Bloomberg",
+  "author": "",
+  "links": [],
+  "day": "2026-12-17",
+  "category": "market",
+  "companies": [
+   "Broadcom"
+  ],
+  "id": "ac55b6bf1",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "earnings",
+  "title": "Ciena: 수주잔고 및 DCI 수요",
+  "body": "수주잔고 109억 달러 기록, 800G·1.6T AI 데이터센터 인터커넥트(DCI) 광전송 수요 슈퍼사이클 지속.",
+  "org": "Ciena",
+  "field": "",
+  "date": "2026-12-17",
+  "source": "Ciena IR / Light Reading",
+  "author": "",
+  "links": [],
+  "day": "2026-12-17",
+  "category": "market",
+  "companies": [
+   "Ciena"
+  ],
+  "id": "a04586235",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "news",
+  "title": "Marvell, 주요 NEP 이탈 이후 5G RAN 전략 재정비",
+  "body": "주요 통신 장비사들이 NVIDIA(AI-RAN)와 Intel(vRAN)로 베이스밴드 실리콘을 전환하면서 Marvell의 5G RAN 입지가 축소되었으나, 데이터센터 광·커스텀 실리콘으로 활로 모색.",
+  "org": "",
+  "field": "반도체·플랫폼",
+  "date": "2026-12-17",
+  "source": "Light Reading",
+  "author": "Iain Morris",
+  "links": [],
+  "day": "2026-12-17",
+  "category": "chips",
+  "companies": [
+   "Intel",
+   "Marvell",
+   "NVIDIA"
+  ],
+  "id": "ad74af8df",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "news",
+  "title": "Skylo, 상용 6계층 D2D 텔레콤 스택 개방 및 생태계 확장",
+  "body": "임대 GEO 위성을 투명 페이로드로 활용하고 지상에 자체 NTN vRAN·5G 코어·MOCN 게이트웨이를 구축해 턴키 스택으로 제공. 주요 단말 모뎀·국내외 위성사업자(KT SAT 등)와 협력 확대.",
+  "org": "",
+  "field": "위성·NTN·D2D",
+  "date": "2026-12-17",
+  "source": "Light Reading",
+  "author": "",
+  "links": [
+   {
+    "url": "https://www.lightreading.com/satellite/skylo-mobile-satellite-is-not-just-insurance-for-no-coverage",
+    "label": "Light Reading",
+    "specific": true
+   }
+  ],
+  "day": "2026-12-17",
+  "category": "satellite",
+  "companies": [
+   "KT",
+   "Skylo"
+  ],
+  "id": "a1b309ba0",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "news",
+  "title": "Intel Xeon 6 기반 vRAN 상용 개통 vs Ericsson AI-RAN 확산",
+  "body": "북미 티어1 통신사의 Intel Xeon 6 기반 vRAN 상용 개통(외장 가속기 없이 2.5배 용량)에 맞서, Ericsson은 전용 실리콘·SW 업그레이드 기반 AI-RAN 6만 사이트 확산으로 대응.",
+  "org": "",
+  "field": "RAN·vRAN·AI-RAN",
+  "date": "2026-12-17",
+  "source": "Light Reading / Fierce Network",
+  "author": "",
+  "links": [],
+  "day": "2026-12-17",
+  "category": "ran",
+  "companies": [
+   "Ericsson",
+   "Intel"
+  ],
+  "id": "aeddfb674",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "news",
+  "title": "미 상무부 의회 청문회 종료: 해외 데이터센터 GPU KYC 통제 강화",
+  "body": "해외 AI 데이터센터 내 고성능 GPU 자산 추적 및 최종사용자 검증(KYC) 강화 기조 재확인.",
+  "org": "",
+  "field": "반도체·규제",
+  "date": "2026-12-17",
+  "source": "Reuters / Bloomberg",
+  "author": "",
+  "links": [],
+  "day": "2026-12-17",
+  "category": "chips",
+  "companies": [],
+  "id": "a8dffa5b7",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "news",
+  "title": "국내 이통 3사 유선 백본망 디지털 트윈 투자 확대",
+  "body": "AI 트래픽 폭증 및 대형 통신 장애 예방을 위해 유선 백본·코어망 대상 디지털 트윈 시뮬레이션 및 자율 복구 체계 구축 가속.",
+  "org": "",
+  "field": "통신사·CapEx",
+  "date": "2026-12-17",
+  "source": "전자신문 / 디지털타임스",
+  "author": "",
+  "links": [],
+  "day": "2026-12-17",
+  "category": "telco",
+  "companies": [
+   "KT",
+   "LG U+",
+   "SKT"
+  ],
+  "id": "a0db9fd41",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "news",
+  "title": "Amazon Globalstar 남아공 면허 이전 및 Relativity Space 발사 계약 추진",
+  "body": "",
+  "org": "",
+  "field": "위성 생태계",
+  "date": "2026-12-17",
+  "source": "SpaceNews / Light Reading",
+  "author": "",
+  "links": [],
+  "day": "2026-12-17",
+  "category": "satellite",
+  "companies": [
+   "Amazon",
+   "Globalstar"
+  ],
+  "id": "a97ef8b9d",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "news",
+  "title": "VIAVI·한양대 디지털 트윈 기반 6G ISAC 테스트베드 공동 개발",
+  "body": "6G 핵심 후보 기술인 통신·센싱 융합(ISAC) 검증을 위해 디지털 트윈 기반 가상·실측 통합 테스트 환경 공동 구축.",
+  "org": "",
+  "field": "테스트·계측",
+  "date": "2026-12-17",
+  "source": "VIAVI 보도자료 / RCR Wireless",
+  "author": "",
+  "links": [],
+  "day": "2026-12-17",
+  "category": "ran",
+  "companies": [
+   "VIAVI"
+  ],
+  "id": "a7842e92b",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22"
+  ]
+ },
+ {
+  "kind": "papers",
+  "title": "Energy Efficiency in AI-Native RAN Whitepaper (2026.12)",
+  "body": "AI 기반 셀 슬립(Cell Sleep) 및 지능형 트래픽 제어를 통한 기지국 전력 15~25% 절감 실증 아키텍처 제시.",
+  "org": "O-RAN Alliance",
+  "field": "",
+  "date": "2026-12",
+  "source": "O-RAN Alliance",
+  "author": "백서",
+  "links": [
+   {
+    "url": "https://www.o-ran.org/resources",
+    "label": "O-RAN",
+    "specific": false
+   }
+  ],
+  "day": "2026-12",
+  "category": "papers",
+  "companies": [],
+  "id": "ab142ee38",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-27"
+  ]
+ },
+ {
+  "kind": "papers",
+  "title": "2027 Telco CapEx & AI-RAN Monetization Outlook",
+  "body": "2027년 글로벌 통신사 CapEx 전망 및 하이브리드 vRAN 기반 AI 추론(Inference) 워크로드 수익화 모델 분석.",
+  "org": "GSMA Intelligence",
+  "field": "",
+  "date": "2026-12",
+  "source": "GSMA Intelligence",
+  "author": "리서치",
+  "links": [
+   {
+    "url": "https://www.gsmaintelligence.com/research",
+    "label": "GSMA 보고서",
+    "specific": false
+   }
+  ],
+  "day": "2026-12",
+  "category": "papers",
+  "companies": [],
+  "id": "acc8b36a1",
+  "issues": [
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-27"
+  ]
+ }
+]

@@ -1,0 +1,73 @@
+"""python -m unittest discover tests  (예시 문장은 모두 지어낸 것)"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build as B  # noqa: E402
+import parse as P  # noqa: E402
+
+P.configure({"drop": ["서둘러야"], "weak_source": ["소문"], "org_note": ["메모"]})
+
+SECRET = "이 문장은 해설 칸에 있으므로 절대로 게시되면 안 됩니다."
+
+
+def news(field="위성·NTN", title="가나사, 위성 발사", url="https://a.com/x/gana-launches-new-satellite-today",
+         body="가나사가 위성을 발사했다.", heads=("분야", "기사 제목", "기술적 맥락", "시사점")):
+    return (f"<h2>7. 분야별 뉴스</h2><table><thead><tr>{''.join(f'<th>{h}</th>' for h in heads)}</tr></thead>"
+            f"<tr><td>{field}</td><td><strong>{title}</strong><span class='meta-line'>📅 2030-01-02 | 📰 매체 | ✍️ 편집부</span>"
+            f"{body}<br><a href='{url}'>원문</a></td><td>{SECRET}</td><td>{SECRET}</td></tr></table>")
+
+
+def issue(day, body):
+    return P.parse(f"<title>뉴스 | 30-01-{day}</title><h2>1. Executive Summary</h2><p>{SECRET}</p>{body}")
+
+
+def merged(*issues):
+    cats = B.load("categories.json")["categories"]
+    return B.merge(list(issues), cats, {}, {"hide": [], "allow": []})
+
+
+class Tests(unittest.TestCase):
+    def test_only_allowed_columns_are_published(self):
+        i = issue("02", news())
+        self.assertNotIn("절대로", str(i["items"]))
+        self.assertIn(SECRET, i["blocked"])
+
+    def test_opinion_sentence_removed(self):
+        i = issue("02", news(body="가나사가 발사했다. 모두 서둘러야 한다."))
+        self.assertEqual(i["items"][0]["body"], "가나사가 발사했다.")
+
+    def test_renamed_column_skips_table(self):
+        i = issue("02", news(heads=("분야", "헤드라인", "맥락", "의견")))
+        self.assertEqual(i["items"], [])
+        self.assertTrue(any("열을 찾지 못해" in w for w in i["warnings"]))
+
+    def test_repeat_is_merged_with_history(self):
+        s, _ = merged(issue("02", news()), issue("03", news(title="가나사 위성 발사 성공")))
+        self.assertEqual([x["issues"] for x in s], [["2030-01-02", "2030-01-03"]])
+
+    def test_listing_page_does_not_merge(self):
+        u = "https://a.com/resources"
+        s, _ = merged(issue("02", news(url=u)), issue("03", news(url=u, title="전혀 다른 반도체 공장 소식")))
+        self.assertEqual(len(s), 2)
+
+    def test_unknown_field_warns_but_is_kept(self):
+        s, log = merged(issue("02", news(field="해운")))
+        self.assertEqual(s[0]["category"], "etc")
+        self.assertTrue(any("미분류" in w for w in log["2030-01-02"]["warnings"]))
+
+    def test_leak_is_detected(self):
+        self.assertTrue(B.find_leaks({"x": f"<p>{SECRET}</p>"}, [SECRET]))
+
+    def test_missing_rules_stop_the_build(self):
+        with self.assertRaises(ValueError):
+            P.configure({"drop": []})
+
+    def test_date_range(self):
+        self.assertEqual(P.date_range("2027.01.17 ~ 20"), ("2027-01-17", "2027-01-20"))
+        self.assertEqual(P.date_range("2026.12.30"), ("2026-12-30", "2026-12-30"))
+
+
+if __name__ == "__main__":
+    unittest.main()

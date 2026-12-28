@@ -1,0 +1,9 @@
+# 원본 뉴스레터와 점검 보고서는 PC에만 보관 (공개 저장소에 올리지 않음)
+newsletters/
+reports/
+config/private.json
+__pycache__/
+*.pyc
+# 실수로 루트 등에 복사된 원본도 차단
+*Newsletter*.html
+.playwright-mcp/
