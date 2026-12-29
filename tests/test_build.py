@@ -83,15 +83,15 @@ class Tests(unittest.TestCase):
 
     def test_side_menu_sorted_by_revenue(self):
         conf = {"left": [{"name": "통신사", "companies": ["가"]}],
-                "right": {"name": "업체", "revenue": {"나": 1, "라": None, "다": 5}}}
-        left, right = B.side_groups(conf, dict.fromkeys("가나다라"))
-        self.assertEqual(right[0][1], ["다", "나", "라"])
+                "right": {"top": {"name": "장비사", "companies": ["마"]}, "name": "업체", "revenue": {"나": 1, "라": None, "다": 5}}}
+        left, right = B.side_groups(conf, dict.fromkeys("가나다라마"))
+        self.assertEqual([cs for _, cs in right], [["마"], ["다", "나", "라"]])
         with self.assertRaises(ValueError):
-            B.side_groups(conf, dict.fromkeys("가나다라마"))
+            B.side_groups(conf, dict.fromkeys("가나다라마바"))
         issues = [issue("02", news())]
         s, _ = B.merge(issues, B.load("categories.json")["categories"], {}, {"hide": [], "allow": []})
         pages = B.make_pages(issues, s, [], B.load("categories.json")["categories"], [], "2030-01-02", (left, right))
-        self.assertEqual(sum(p.startswith("company/") for p in pages), 5)
+        self.assertEqual(sum(p.startswith("company/") for p in pages), 6)
 
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}

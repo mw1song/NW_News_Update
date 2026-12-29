@@ -20,7 +20,7 @@ python scripts/build.py --add "뉴스레터.html"
 
 ## 좌우 업체 메뉴
 
-`config/sidebar.json`에서 관리합니다. 왼쪽은 통신사와 통신장비사, 오른쪽은 나머지 업체이며 `revenue`(최근 연간 매출, 십억 달러)가 큰 순서로 자동 정렬합니다. `config/companies.json`에 업체를 추가하면 여기에도 넣어야 하며, 빠지면 만들기가 멈춥니다. 화면 폭이 1240px 이하이면 본문 위의 접이식 메뉴로 바뀝니다.
+`config/sidebar.json`에서 관리합니다. 왼쪽은 통신사, 오른쪽은 통신장비사(Huawei, Ericsson, Nokia)와 그 아래 파트너사·업체이며, 파트너사·업체는 `revenue`(최근 연간 매출, 십억 달러)가 큰 순서로 자동 정렬합니다. `config/companies.json`에 업체를 추가하면 여기에도 넣어야 하며, 빠지면 만들기가 멈춥니다. 화면 폭이 1240px 이하이면 본문 위의 접이식 메뉴로 바뀝니다.
 
 ## 폴더
 

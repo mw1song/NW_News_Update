@@ -1,19 +1,19 @@
 {
-  "_설명": "좌우 업체 메뉴. 이름은 companies.json 과 같아야 합니다. right 는 revenue(최근 연간 매출, 십억 달러)가 큰 순서로 자동 정렬하고, 비공개는 null 로 적어 맨 뒤에 둡니다.",
+  "_설명": "좌우 업체 메뉴. 이름은 companies.json 과 같아야 합니다. right 는 통신장비사(top, 적은 순서대로)가 먼저 나오고, 그 아래 파트너사는 revenue(최근 연간 매출, 십억 달러)가 큰 순서로 자동 정렬하고, 비공개는 null 로 적어 맨 뒤에 둡니다.",
   "left": [
     {"name": "국내 통신사", "companies": ["SKT", "KT", "LG U+"]},
-    {"name": "해외 통신사", "companies": ["AT&T", "Verizon", "T-Mobile", "Deutsche Telekom", "Vodafone", "Telefónica", "Orange", "BT", "Bouygues Telecom", "Free-iliad", "SFR", "SoftBank", "KDDI", "NTT Docomo", "Airtel", "BSNL"]},
-    {"name": "통신장비사", "companies": ["Huawei", "Ericsson", "Nokia", "Ciena", "1Finity"]}
+    {"name": "해외 통신사", "companies": ["AT&T", "Verizon", "T-Mobile", "Deutsche Telekom", "Vodafone", "Telefónica", "Orange", "BT", "Bouygues Telecom", "Free-iliad", "SFR", "SoftBank", "KDDI", "NTT Docomo", "Airtel", "BSNL"]}
   ],
   "right": {
+    "top": {"name": "통신장비사", "companies": ["Huawei", "Ericsson", "Nokia"]},
     "name": "파트너사·업체",
     "note": "최근 연간 매출순",
     "checked": "2026-12-29",
-    "sources": "companiesmarketcap.com 최근 12개월 또는 최근 회계연도 매출. Marvell 은 회사 발표로 계산한 근사치. SK hynix 는 회사 분기 실적으로 확인",
+    "sources": "companiesmarketcap.com 최근 12개월 또는 최근 회계연도 매출. Marvell 은 회사 발표로 계산한 근사치. SK hynix 는 회사 분기 실적으로 확인. Ciena 는 2026 회계연도 회사 발표. 1Finity 는 후지쯔가 넘긴 사업의 2024 회계연도 매출 1,106억 엔",
     "revenue": {
       "Amazon": 797.45, "Apple": 478.83, "Samsung": 438.12, "NVIDIA": 302.96, "SK hynix": 186.12, "TSMC": 155.16,
       "Micron": 133.18, "Broadcom": 89.10, "Intel": 59.89, "Qualcomm": 43.12, "SpaceX": 32.04, "EchoStar": 12.16,
-      "Marvell": 10.5, "Keysight": 7.15, "Crown Castle": 4.08, "VIAVI": 1.68, "Globalstar": 0.27, "AST SpaceMobile": 0.14,
+      "Marvell": 10.5, "Keysight": 7.15, "Ciena": 6.47, "Crown Castle": 4.08, "VIAVI": 1.68, "1Finity": 0.78, "Globalstar": 0.27, "AST SpaceMobile": 0.14,
       "Skylo": null
     }
   }

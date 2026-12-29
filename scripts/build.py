@@ -311,10 +311,10 @@ def events_html(events):
 
 
 def side_groups(conf, companies):
-    """좌우 메뉴의 업체 묶음. 오른쪽은 매출이 큰 순서, 매출 비공개는 맨 뒤."""
+    """좌우 메뉴의 업체 묶음. 오른쪽은 통신장비사 다음에 파트너사를 매출이 큰 순서로, 매출 비공개는 맨 뒤."""
     r = conf["right"]
     ranked = sorted(r["revenue"], key=lambda c: -(r["revenue"][c] or 0))
-    left, right = [(g["name"], g["companies"]) for g in conf["left"]], [(r["name"], ranked)]
+    left, right = [(g["name"], g["companies"]) for g in conf["left"]], [(r["top"]["name"], r["top"]["companies"]), (r["name"], ranked)]
     names = [c for _, cs in left + right for c in cs]
     wrong = sorted({c for c in names if c not in companies or names.count(c) > 1} | (set(companies) - set(names)))
     if wrong:
@@ -378,8 +378,8 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
             title=e(title), base=base,
-            left=side_html("side-left", "통신사·장비사", "", side[0], n_by, base, company) if side[0] else "",
-            right=side_html("side-right", "파트너사·업체", "최근 연간 매출순", side[1], n_by, base, company) if side[1] else "", band=band, nav=nav, hero=hero, content=content,
+            left=side_html("side-left", "통신사", "", side[0], n_by, base, company) if side[0] else "",
+            right=side_html("side-right", "장비사·파트너사", "최근 연간 매출순", side[1], n_by, base, company) if side[1] else "", band=band, nav=nav, hero=hero, content=content,
             latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates,
             new_all=new_all[latest], new_counts=e(json.dumps(new_all, separators=(",", ":"))),
             new_current=" aria-current=page" if current == "new" else "")
