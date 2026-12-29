@@ -1,5 +1,5 @@
 // 연결되면 항상 새 내용을 받고, 연결이 없거나 4초 넘게 걸리면 저장해 둔 내용을 보여준다.
-const CACHE = "nw-news-00a5f2c19e";
+const CACHE = "nw-news-2066425b66";
 const CORE = ["./", "index.html", "category/telco.html", "category/ran.html", "category/satellite.html", "category/chips.html", "category/people.html", "category/market.html", "category/papers.html", "category/new.html", "category/events.html", "assets/search-index.js", "search.html", "offline.html", "manifest.webmanifest", "assets/icons/apple-180.png", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/maskable-512.png", "assets/site.js", "assets/style.css"];
 
 self.addEventListener("install", (ev) => {
