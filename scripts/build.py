@@ -336,10 +336,13 @@ def side_html(sid, label, groups, n, base, current):
 
 def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
     latest = issues[-1]["date"]
-    menu = [(c["id"], c["name"]) for c in cats]
+    menu = [(c["id"], c["name"]) for c in cats if not c.get("last")]
     if any(s["category"] == "etc" for s in stories):
         menu.append(("etc", "기타"))
-    menu += EXTRA
+    menu += EXTRA + [(c["id"], c["name"]) for c in cats if c.get("last")]
+    plan = {c["id"] for c in cats if c.get("plan")}  # 예정 일정도 함께 보여주고 세는 분류
+    ends = [x["end"] for x in events]
+    coming = {cid: sum(x >= latest for x in ends) if cid in plan else 0 for cid, _ in menu}
     days = [i["date"] for i in reversed(issues[-DAYS:])]
     counts = {cid: {d: {k: sum(s["category"] == cid and in_period(s, d, n) for s in stories)
                         for k, _, n in PERIODS}
@@ -364,10 +367,10 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
     def page(path, title, content, current="", hero="", company=""):
         base = "../" * path.count("/")
         band = "".join(
-            f'<div class="cell" style="--n:{max(count[cid]["day"], 1)}"'
+            f'<div class="cell"{f""" data-ends="{" ".join(ends)}" """.rstrip() if cid in plan else ""}'
             f' data-counts="{e(json.dumps(counts[cid], separators=(",", ":")))}">'
             f'<a href="{base}category/{cid}.html"{" aria-current=page" if cid == current else ""}>'
-            f'<span>{e(n)}</span><b>{count[cid]["day"]}</b></a>'
+            f'<span>{e(n)}</span><b>{count[cid]["day"] + coming[cid]}</b></a>'
             f'<a class="newlink" href="{base}category/{cid}.html?new=1" aria-label="{e(n)} NEW 기사만 보기"'
             f'{"" if count[cid]["new"] else " hidden"}>NEW <i>{count[cid]["new"]}</i></a></div>'
             for cid, n in menu)
@@ -433,7 +436,12 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
             body = (f'<section data-issue="{stock_day}"{"" if stock_day == latest else " hidden"}><h2>주요 기업 소식</h2><p class="note">{kdate(stock_day)} 호 기준</p>'
                     f'<div class="scroll"><table><thead><tr><th>기업</th><th>내용</th><th>출처</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div></section><section><h2>실적</h2>{body}</section>')
-        page(f"category/{cid}.html", n, simple(n, f"기사 {count[cid]['day']}건", body)
+        note = f"기사 {count[cid]['day']}건"
+        if cid in plan:
+            note = f"예정 일정 {coming[cid]}건, {note}"
+            body = (f'<section data-plan><h2>예정 일정</h2>{events_html(events)}</section>'
+                    f'<section><h2>관련 기사</h2>{body}</section>')
+        page(f"category/{cid}.html", n, simple(n, note, body)
              .replace("<p>", "<p data-total>", 1)
              .replace("</header>", f'<a data-showall hidden href="{cid}.html">전체 보기</a></header>', 1), cid)
     page("category/new.html", "NEW 기사",

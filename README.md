@@ -18,6 +18,14 @@ python scripts/build.py --add "뉴스레터.html"
 
 `config/stories.json`에 기사를 넣고 `"by_url": true`를 적습니다. 추가한 날이 아니라 `date`에 적은 기사 게시일(YYYY-MM-DD)의 NEW 기사로 나오며, 뉴스레터가 없는 날도 됩니다. 이후 뉴스레터에 같은 기사가 실리면 `match`로 연결되어 한 건으로 합쳐집니다.
 
+## 상단 분류
+
+`config/categories.json`에서 관리합니다. 뉴스레터의 분야명에 `keywords`가 있으면 자동으로 들어가고, `stories.json`으로 정리하는 기사는 `category`에 id를 적습니다.
+
+- `products` 파트너사 제품·기술: 파트너사의 신제품, 기술 공개, 상용화
+- `shows` 업계·파트너사 이벤트: 행사 발표·참가 소식. 뉴스레터의 예정 일정도 함께 표시하고 숫자에 더합니다.
+- `profiles` 업체소개: 회사 개요, 사업 영역, 주요 제품
+
 ## 좌우 업체 메뉴
 
 `config/sidebar.json`에서 관리합니다. 왼쪽은 통신사, 오른쪽은 통신장비사(Huawei, Ericsson, Nokia)와 그 아래 파트너사·업체이며, 파트너사·업체는 `revenue`(최근 연간 매출, 십억 달러)가 큰 순서로 자동 정렬합니다. `config/companies.json`에 업체를 추가하면 여기에도 넣어야 하며, 빠지면 만들기가 멈춥니다. 화면 폭이 1240px 이하이면 본문 위의 접이식 메뉴로 바뀝니다.

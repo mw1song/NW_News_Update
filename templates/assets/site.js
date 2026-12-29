@@ -18,6 +18,9 @@ const all = (sel, root = document) => [...root.querySelectorAll(sel)];
 const tabs = all("[data-period]"), dates = all("[data-date]");
 const has = (text, v) => (text || "").split(" ").includes(v);
 const kdate = (d) => { const [y, m, n] = d.split("-").map(Number); return `${y}년 ${m}월 ${n}일`; };
+const today = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" }));
+// 예정 일정을 함께 세는 분류: 아직 끝나지 않은 일정 수
+const coming = (cell) => (cell?.dataset.ends || "").split(" ").filter((d) => d && new Date(d) >= today).length;
 const press = (list, on) => list.forEach((b) => b.setAttribute("aria-pressed", b === on));
 const update = () => {
   const tab = tabs.find((t) => t.dataset.period === read("localStorage", "period")) || tabs[0];
@@ -39,14 +42,15 @@ const show = (tab, day) => {
   document.getElementById("range").textContent = "집계 " + (from === ref ? kdate(ref) : `${kdate(from)} ~ ${kdate(ref)}`);
   all(".band .cell").forEach((cell) => {
     const n = JSON.parse(cell.dataset.counts)[ref], link = cell.querySelector(".newlink");
-    cell.style.setProperty("--n", Math.max(n[p], 1));
-    cell.querySelector("b").textContent = n[p];
+    cell.querySelector("b").textContent = n[p] + coming(cell);
     link.querySelector("i").textContent = n.new;
     link.hidden = !n.new;
   });
   const newAll = document.querySelector(".newall");
   newAll.querySelector("b").textContent = JSON.parse(newAll.dataset.counts)[ref];
   all("[data-issue]").forEach((el) => { el.hidden = newOnly || el.dataset.issue !== ref; });
+  all("[data-plan]").forEach((el) => { el.hidden = newOnly; });
+  let sum = 0;
   all("[data-feed]").forEach((ul) => {
     let left = Number(ul.dataset.top) || Infinity, shown = 0;
     for (const li of ul.children) {
@@ -58,10 +62,12 @@ const show = (tab, day) => {
     }
     ul.nextElementSibling.hidden = shown > 0;
     ul.nextElementSibling.textContent = newOnly ? "선택한 날짜의 NEW 기사 없음" : "해당 기간 기사 없음";
-    if (total) total.textContent = `${newOnly ? "NEW 기사" : "기사"} ${shown}건`;
+    sum += shown;
     const block = ul.closest("[data-block]");
     if (block) block.hidden = !shown;
   });
+  const here = document.querySelector(".band .cell[data-ends]:has([aria-current])");
+  if (total) total.textContent = (here && !newOnly ? `예정 일정 ${coming(here)}건, ` : "") + `${newOnly ? "NEW 기사" : "기사"} ${sum}건`;
 };
 // 링크로 바로 찾아온 기사는 기간 밖이어도 보여준다.
 const showTarget = () => {
@@ -85,7 +91,6 @@ groups.forEach((grp) => grp.querySelector("button").addEventListener("click", ()
 }));
 
 // D-day는 접속한 날(한국 시간) 기준으로 계산하고, 끝난 일정은 숨긴다.
-const today = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" }));
 document.querySelectorAll(".events").forEach((list) => {
   let shown = 0;
   list.querySelectorAll("li").forEach((li) => {

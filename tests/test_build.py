@@ -93,6 +93,18 @@ class Tests(unittest.TestCase):
         pages = B.make_pages(issues, s, [], B.load("categories.json")["categories"], [], "2030-01-02", (left, right))
         self.assertEqual(sum(p.startswith("company/") for p in pages), 6)
 
+    def test_new_categories_follow_papers_and_count_events(self):
+        cats = B.load("categories.json")["categories"]
+        for field, want in (("파트너사 제품·기술", "products"), ("업계·파트너사 이벤트", "shows"), ("업체소개", "profiles")):
+            s, _ = merged(issue("02", news(field=field)))
+            self.assertEqual(s[0]["category"], want)
+        events = [{"title": "지난 행사", "date": "", "start": "2030-01-01", "end": "2030-01-01"},
+                  {"title": "다음 행사", "date": "", "start": "2030-01-05", "end": "2030-01-06"}]
+        pages = B.make_pages([issue("02", news())], s, events, cats, [], "2030-01-02")
+        band = B.re.findall(r"<span>([^<]*)</span><b>(\d+)</b></a><a class=\"newlink", pages["index.html"])
+        self.assertEqual(band[-4:], [("백서", "0"), ("파트너사 제품·기술", "0"), ("업계·파트너사 이벤트", "1"), ("업체소개", "1")])
+        self.assertIn("다음 행사", pages["category/shows.html"])
+
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}
         self.assertEqual(len(B.check_notes([n], ["금지어"])), 2)

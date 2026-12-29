@@ -1,7 +1,10 @@
 {
-  "_설명": "분야명에 keywords 중 하나가 있으면 해당 카테고리로 분류합니다. 위에서부터 먼저 맞는 것을 씁니다. 메뉴에 보이는 순서는 menu_order로 정합니다.",
+  "_설명": "분야명에 keywords 중 하나가 있으면 해당 카테고리로 분류합니다. 위에서부터 먼저 맞는 것을 씁니다. 메뉴에 보이는 순서는 menu_order로 정하고, last 가 있는 것은 백서 뒤에 놓습니다. plan 이 있는 분류에는 뉴스레터의 예정 일정도 함께 보여줍니다.",
   "menu_order": ["telco", "ran", "satellite", "chips"],
   "categories": [
+    {"id": "products", "name": "파트너사 제품·기술", "last": true, "keywords": ["제품", "신기술", "파트너사 기술"]},
+    {"id": "shows", "name": "업계·파트너사 이벤트", "last": true, "plan": true, "keywords": ["이벤트", "행사", "전시", "컨퍼런스"]},
+    {"id": "profiles", "name": "업체소개", "last": true, "keywords": ["업체소개", "업체 소개", "기업소개", "기업 소개", "회사 소개"]},
     {"id": "satellite", "name": "위성·NTN", "keywords": ["위성", "NTN", "D2D"]},
     {"id": "chips", "name": "반도체·플랫폼", "keywords": ["반도체", "칩", "플랫폼"]},
     {"id": "ran", "name": "RAN·6G", "keywords": ["RAN", "6G", "주파수", "테스트", "계측", "표준"]},
