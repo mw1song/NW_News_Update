@@ -22,7 +22,7 @@ import slides as S  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 e = html.escape
 FEEDS = ("news", "people", "earnings", "papers")
-EXTRA = [("people", "인사·M&A"), ("market", "실적·주가"), ("papers", "백서")]
+EXTRA = [("people", "인사·M&A"), ("market", "실적·주가"), ("papers", "Report & White Paper")]
 
 
 def load(name):
@@ -86,6 +86,8 @@ def check_notes(curated, banned):
         seen.add(c["id"])
         if c.get("by_url") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", P.iso_start(c["date"])):
             bad.append(f"{c['id']}: URL로 추가한 기사는 date 에 게시일(YYYY-MM-DD)이 필요합니다")
+        if len(c.get("timeline", {}).get("rows", [])) > 6:
+            bad.append(f"{c['id']}: 일정은 6개까지 넣을 수 있습니다")
         for r in c.get("timeline", {}).get("rows", []):
             ok = all(re.fullmatch(r"(\d{4}(-\d{2}){0,2})?", r[k]) for k in ("start", "end")) and (r["start"] or r["end"])
             if not ok or (r["start"] and r["end"] and edge(r["start"]) >= edge(r["end"], True)):
@@ -253,43 +255,64 @@ def edge(text, last=False):
 
 
 def timeline_html(s, latest):
-    """시작·끝이 있는 일정을 가로 막대로 보여준다. 오늘 위치는 화면에서 다시 맞춘다."""
+    """가로 바 하나에 시점을 찍고 항목을 위아래로 나눠 적는다. 오늘 위치는 화면에서 다시 맞춘다."""
     t = s.get("timeline")
     if not t:
         return ""
     lo, hi = date(t["from"], 1, 1), date(t["to"], 1, 1)
-    today = date.fromisoformat(latest)
 
     def pos(d):
         return round(min(max((d - lo) / (hi - lo), 0), 1) * 100, 2)
 
     def name(x):
         return x.replace("-", "/") if "-" in x else f"{x}년"
-    rows = ""
+    items = []
     for r in t["rows"]:
         a, b = r["start"], r["end"]
         if r.get("limit"):
-            when = f"{name(b)}까지"
+            when, x0 = f"{name(b)}까지", pos(edge(b, True))
+            x1 = x0
         elif not b:
-            when = f"{name(a)}부터"
+            when, x0 = f"{name(a)}부터", pos(edge(a))
+            x1 = x0
         else:
-            when = name(a) if a == b else f"{name(a)} ~ {name(b)}"
-            when += " (월 미공개)" if a == b and "-" not in a else ""
+            when = name(a) if a == b else f"{name(a)}\u00a0~\u00a0{name(b)}"
+            when += " (월\u00a0미공개)" if a == b and "-" not in a else ""
+            x0, x1 = pos(edge(a)), pos(edge(b, True))
+            if a == b and "-" in a:  # 하루나 한 달은 점 하나로 찍는다
+                x0 = x1 = round((x0 + x1) / 2, 2)
         when += f", {r['note']}" if r.get("note") else ""
-        s0, s1 = edge(a) if a else today, edge(b, True) if b else hi
-        x, w = pos(s0), pos(s1) - pos(s0)
-        p = round(min(max((today - s0) / (s1 - s0), 0), 1) * 100, 1) if s1 > s0 else 100
-        cls = "bar" + (" limit" if r.get("limit") else "") + ("" if b else " open")
-        rows += (f'<li><div><strong>{e(r["label"])}</strong><span>{e(when)}</span></div><div class="track">'
-                 f'<i class="{cls}" data-s="{s0 if a else ""}" data-e="{s1}" style="left:{x}%;width:{w:.2f}%;--p:{p}%"></i></div></li>')
+        items.append((x0, x1, when, r))
+    items.sort(key=lambda i: i[:2])
+    # 이웃한 둘을 위아래로 나누되, 같은 쪽에서 기간 표시가 겹치면 서로 바꾼다.
+    sides = ([], [])
+    for n in range(0, len(items), 2):
+        pair = items[n:n + 2]
+        hit = any(q[0] < p[1] and p[0] < q[1] for k, p in enumerate(pair) for q in sides[k] if p[0] < p[1] and q[0] < q[1])
+        for k, p in enumerate(pair):
+            sides[k ^ hit].append(p)
+    cols = max(len(x) for x in sides)
+    lis, lines, marks = [], "", ""
+    for k, side in enumerate(sides):
+        for c, (x0, x1, when, r) in enumerate(side):
+            mid = (c + .5) * 100 / cols
+            at = min(max(mid, x0), x1)
+            lis.append((x0, x1, f'<li style="grid-area:{3 if k else 1}/{c + 1}"><span>{e(when)}</span><strong>{e(r["label"])}</strong></li>'))
+            lines += f'<path d="M{mid:.2f} {58 if k else 0}L{at:.2f} {40 if k else 18}"/>'
+            if x0 < x1:
+                marks += f'<i class="span{" low" if k else ""}" style="left:{x0}%;width:{x1 - x0:.2f}%"></i>'
+            else:
+                marks += f'<i class="{"end" if r.get("limit") else "dot"}" style="left:{x0}%"></i>'
     step = 1 if t["to"] - t["from"] <= 8 else 2
-    ticks = "".join(f'<span style="left:{pos(date(y, 1, 1))}%">{y}</span>' for y in range(t["from"], t["to"], step))
+    years = "".join(f'<span style="left:{pos(date(y, 1, 1))}%">{y}</span>' for y in range(t["from"], t["to"], step))
     src = ", ".join(f'<a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(n)}</a>' for n, u in t.get("source", []))
     src = f"<p>일정 근거 추가: {src}</p>" if src else ""
-    return (f'<section class="gantt" data-lo="{lo}" data-hi="{hi}" style="--t:{pos(today) / 100};--g:{100 * step / (t["to"] - t["from"]):.3f}%">'
-            f'<h4>{e(t["title"])}</h4><p class="key"><span class="k1">지난 기간</span><span class="k2">남은 기간·예정</span>'
-            f'<span class="k3">시한</span><span class="k4">오늘</span></p>'
-            f'<div class="axis" aria-hidden="true"><div>{ticks}</div></div><ul>{rows}</ul>{src}</section>')
+    return (f'<section class="gantt" data-lo="{lo}" data-hi="{hi}" style="--t:{pos(date.fromisoformat(latest)) / 100};--c:{cols}">'
+            f'<div class="key"><h4>{e(t["title"])}</h4><span class="k1">지난 기간</span><span class="k2">예정</span>'
+            f'<span class="k3">시한</span><span class="k4">오늘</span></div><ul>'
+            + "".join(h for *_, h in sorted(lis))
+            + f'<li class="rail" aria-hidden="true"><svg viewBox="0 0 100 58" preserveAspectRatio="none">{lines}</svg>'
+            f'<div class="line"><div>{years}</div><div>{years}</div></div>{marks}<i class="now"></i></li></ul>{src}</section>')
 
 
 def links_html(s):

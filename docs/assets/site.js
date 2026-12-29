@@ -90,17 +90,10 @@ groups.forEach((grp) => grp.querySelector("button").addEventListener("click", ()
   });
 }));
 
-// 일정 막대: 오늘 위치와 지난 기간을 접속한 날에 맞춘다.
+// 일정 바: 오늘 위치를 접속한 날에 맞춘다.
 all(".gantt").forEach((g) => {
-  const at = (v) => Date.parse(v), lo = at(g.dataset.lo), hi = at(g.dataset.hi);
-  const clamp = (v) => Math.min(Math.max(v, 0), 1), t = clamp((today - lo) / (hi - lo));
-  g.style.setProperty("--t", t);
-  all(".bar", g).forEach((b) => {
-    const end = at(b.dataset.e), start = b.dataset.s ? at(b.dataset.s) : Math.min(+today, end);
-    b.style.left = `${clamp((start - lo) / (hi - lo)) * 100}%`;
-    b.style.width = `${clamp((end - start) / (hi - lo)) * 100}%`;
-    b.style.setProperty("--p", end > start ? `${clamp((today - start) / (end - start)) * 100}%` : "100%");
-  });
+  const lo = Date.parse(g.dataset.lo), hi = Date.parse(g.dataset.hi);
+  g.style.setProperty("--t", Math.min(Math.max((today - lo) / (hi - lo), 0), 1));
 });
 
 // 백서 1장 요약: 누르면 화면에 맞춰 크게 띄우고, 이미지를 다시 누르면 원래 크기로 본다.

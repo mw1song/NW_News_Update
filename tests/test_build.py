@@ -102,7 +102,7 @@ class Tests(unittest.TestCase):
                   {"title": "다음 행사", "date": "", "start": "2030-01-05", "end": "2030-01-06"}]
         pages = B.make_pages([issue("02", news())], s, events, cats, [], "2030-01-02")
         band = B.re.findall(r"<span>([^<]*)</span><b>(\d+)</b></a><a class=\"newlink", pages["index.html"])
-        self.assertEqual(band[-4:], [("백서", "0"), ("파트너사 제품·기술", "0"), ("업계·파트너사 이벤트", "1"), ("업체소개", "1")])
+        self.assertEqual(band[-4:], [("Report &amp; White Paper", "0"), ("파트너사 제품·기술", "0"), ("업계·파트너사 이벤트", "1"), ("업체소개", "1")])
         self.assertIn("다음 행사", pages["category/shows.html"])
 
     def test_story_in_two_categories_is_counted_once_in_total(self):
@@ -140,9 +140,13 @@ class Tests(unittest.TestCase):
         t = {"title": "일정", "from": 2030, "to": 2032, "rows": [
             {"label": "가", "start": "2030", "end": "2030"}, {"label": "나", "start": "", "end": "2031-12-31", "limit": True}]}
         h = B.timeline_html({"timeline": t}, "2031-01-01")
-        self.assertIn("left:0.0%;width:50.00%;--p:100%", h.replace("100.0%", "100%"))
-        self.assertIn("left:50.0%;width:50.00%", h)
+        self.assertIn("--t:0.5", h)
+        self.assertIn('class="span" style="left:0.0%;width:50.00%"', h)
+        self.assertIn('class="end" style="left:100.0%"', h)
         self.assertIn("2031/12/31까지", h)
+        t["rows"].append({"label": "다", "start": "2030", "end": "2031"})
+        self.assertIn('class="span low"', B.timeline_html({"timeline": t}, "2031-01-01"))
+        t["rows"].pop()
         n = {"id": "x", "title": "제목", "points": ["가", "나", "라"], "insight": "마", "date": "2030-01-01"}
         self.assertEqual(B.check_notes([{**n, "timeline": t}], ["금지어"]), [])
         t["rows"][0]["end"] = "2029"
