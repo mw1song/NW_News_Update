@@ -128,6 +128,26 @@ class Tests(unittest.TestCase):
         self.assertIn("../assets/slides/x.png", B.slide_html({"slide": "x.png", "title": "가"}, "../"))
         self.assertEqual(B.slide_html({"title": "가"}, ""), "")
 
+    def test_dates_use_one_format(self):
+        for a, b in (("2030-01-02", "2030/01/02"), ("2030-01-27 ~ 28", "2030/01/27 ~ 2030/01/28"), ("2030.01.30 ~ 02.03", "2030/01/30 ~ 2030/02/03"),
+                     ("2030-01 업데이트", "2030/01 업데이트"), ("2030년 1월 2일 취임", "2030/01/02 취임"), ("2030년 7월까지", "2030/07까지"),
+                     ("12월 30일 발표", "2029/12/30 발표"), ("1월 5일~1월 7일", "2030/01/05~2030/01/07"), ("arXiv 2609.15704, 2030년", "arXiv 2609.15704, 2030년")):
+            self.assertEqual(B.fdate(a, "2030-01-03"), b)
+        blocked = "2030년 1월 2일까지 내부에서만 볼 문장"
+        self.assertTrue(B.find_leaks({"x": B.fdate(blocked)}, [blocked]))
+
+    def test_timeline_bars(self):
+        t = {"title": "일정", "from": 2030, "to": 2032, "rows": [
+            {"label": "가", "start": "2030", "end": "2030"}, {"label": "나", "start": "", "end": "2031-12-31", "limit": True}]}
+        h = B.timeline_html({"timeline": t}, "2031-01-01")
+        self.assertIn("left:0.0%;width:50.00%;--p:100%", h.replace("100.0%", "100%"))
+        self.assertIn("left:50.0%;width:50.00%", h)
+        self.assertIn("2031/12/31까지", h)
+        n = {"id": "x", "title": "제목", "points": ["가", "나", "라"], "insight": "마", "date": "2030-01-01"}
+        self.assertEqual(B.check_notes([{**n, "timeline": t}], ["금지어"]), [])
+        t["rows"][0]["end"] = "2029"
+        self.assertEqual(len(B.check_notes([{**n, "timeline": t}], ["금지어"])), 1)
+
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}
         self.assertEqual(len(B.check_notes([n], ["금지어"])), 2)

@@ -17,7 +17,7 @@ const save = (s, k, v) => { try { window[s].setItem(k, v); } catch { /* 저장 �
 const all = (sel, root = document) => [...root.querySelectorAll(sel)];
 const tabs = all("[data-period]"), dates = all("[data-date]");
 const has = (text, v) => (text || "").split(" ").includes(v);
-const kdate = (d) => { const [y, m, n] = d.split("-").map(Number); return `${y}년 ${m}월 ${n}일`; };
+const kdate = (d) => d.replaceAll("-", "/");
 const today = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" }));
 // 예정 일정을 함께 세는 분류: 아직 끝나지 않은 일정 수
 const coming = (cell) => (cell?.dataset.ends || "").split(" ").filter((d) => d && new Date(d) >= today).length;
@@ -89,6 +89,19 @@ groups.forEach((grp) => grp.querySelector("button").addEventListener("click", ()
     x.querySelector("button").setAttribute("aria-expanded", x === grp && open);
   });
 }));
+
+// 일정 막대: 오늘 위치와 지난 기간을 접속한 날에 맞춘다.
+all(".gantt").forEach((g) => {
+  const at = (v) => Date.parse(v), lo = at(g.dataset.lo), hi = at(g.dataset.hi);
+  const clamp = (v) => Math.min(Math.max(v, 0), 1), t = clamp((today - lo) / (hi - lo));
+  g.style.setProperty("--t", t);
+  all(".bar", g).forEach((b) => {
+    const end = at(b.dataset.e), start = b.dataset.s ? at(b.dataset.s) : Math.min(+today, end);
+    b.style.left = `${clamp((start - lo) / (hi - lo)) * 100}%`;
+    b.style.width = `${clamp((end - start) / (hi - lo)) * 100}%`;
+    b.style.setProperty("--p", end > start ? `${clamp((today - start) / (end - start)) * 100}%` : "100%");
+  });
+});
 
 // 백서 1장 요약: 누르면 화면에 맞춰 크게 띄우고, 이미지를 다시 누르면 원래 크기로 본다.
 const viewer = document.createElement("dialog");

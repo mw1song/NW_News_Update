@@ -93,6 +93,22 @@ figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-ra
 figcaption{font-size:.8125rem;line-height:1.5;color:var(--muted);margin-top:5px}.lead figcaption{color:var(--sky)}
 .org{font-size:.875rem;color:var(--muted)}
 .new{display:inline-block;background:#1a62d6;color:#fff;font-weight:700;font-size:.75rem;line-height:1.6;padding:0 7px;border-radius:3px;vertical-align:2px;letter-spacing:0}
+.gantt{--name:250px;max-width:46em;margin-top:16px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:14px 16px 12px;container-type:inline-size}
+.gantt h4{margin:0;font-size:1rem;color:var(--navy)}
+.gantt p{font-size:.8125rem;color:var(--muted);margin:8px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px}.key span::before{content:"";display:inline-block;width:18px;height:10px;margin-right:6px;border-radius:2px;background:#1c4587}
+.key .k2::before{background:#a9c8f5}.key .k3::before{width:4px;height:14px;background:var(--deep);vertical-align:-2px;border-radius:0}.key .k4::before{width:2px;height:14px;background:#1a7be0;vertical-align:-2px;border-radius:0}
+.axis{padding-left:var(--name);margin-top:12px}.axis div{position:relative;height:20px}
+.axis span{position:absolute;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;border-left:1px solid #c3d2ea;padding-left:4px;line-height:20px}
+.gantt li{display:grid;grid-template-columns:var(--name) minmax(0,1fr);align-items:stretch;border-top:1px solid #e3ebf7}
+.gantt li>div:first-child{padding:7px 14px 7px 0}.gantt strong{display:block;font-size:.875rem;line-height:1.4;font-weight:600}
+.gantt li span{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{position:relative;min-height:26px;background:repeating-linear-gradient(90deg,#dbe5f5 0 1px,transparent 1px var(--g))}
+.track::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--t)*100%);width:2px;background:#1a7be0}
+.bar{position:absolute;top:50%;height:16px;margin-top:-8px;min-width:8px;border-radius:2px;background:linear-gradient(90deg,#1c4587 var(--p),#a9c8f5 var(--p))}
+.bar.limit{border-right:4px solid var(--deep);border-radius:2px 0 0 2px}
+.bar.open{-webkit-mask:linear-gradient(90deg,#000 65%,transparent);mask:linear-gradient(90deg,#000 65%,transparent)}
+@container(max-width:560px){.axis{padding-left:0}.gantt li{grid-template-columns:minmax(0,1fr)}.gantt li>div:first-child{padding:8px 0 2px}.track{min-height:28px}}
 .slide{display:block;position:relative;max-width:46em;margin-top:16px;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:zoom-in}
 .slide img{display:block;width:100%;height:auto}
 .slide span{position:absolute;right:10px;top:10px;background:#fff;color:var(--navy);font-size:.8125rem;font-weight:700;padding:4px 10px;border-radius:4px}
@@ -135,7 +151,7 @@ main{grid-column:1/-1;order:3;padding-top:24px}
 @media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr);gap:48px}.lead .wrap:has(figure){grid-template-columns:minmax(0,1fr) 42%;gap:32px}}
 @media(max-width:860px){.lead .wrap:has(figure){grid-template-columns:minmax(0,1fr);gap:24px}
 .brand{font-size:1.15rem}.cols{grid-template-columns:minmax(0,1fr);gap:48px}
-.band{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{align-items:center}.cell>a:first-child{min-height:44px;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}.cell b{font-size:1rem}.newlink{position:static;margin-right:8px;white-space:nowrap}.cell:has([aria-current]){background:var(--sky)}
+.band{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{align-items:center}.cell>a:first-child{min-height:44px;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}.cell b{font-size:1rem;white-space:nowrap;flex:none}.newlink{position:static;margin-right:8px;white-space:nowrap}.cell:has([aria-current]){background:var(--sky)}
 .story{grid-template-columns:minmax(0,1fr);gap:6px}.when>*{display:inline;margin-right:10px}}
 @media(max-width:560px){.sum:has(figure){display:block}.period .tabs{width:100%}.tabs button{flex:1}.dates button{padding:7px 9px}button+.lbl{margin-left:0;flex-basis:100%;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

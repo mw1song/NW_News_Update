@@ -86,6 +86,10 @@ def check_notes(curated, banned):
         seen.add(c["id"])
         if c.get("by_url") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", P.iso_start(c["date"])):
             bad.append(f"{c['id']}: URL로 추가한 기사는 date 에 게시일(YYYY-MM-DD)이 필요합니다")
+        for r in c.get("timeline", {}).get("rows", []):
+            ok = all(re.fullmatch(r"(\d{4}(-\d{2}){0,2})?", r[k]) for k in ("start", "end")) and (r["start"] or r["end"])
+            if not ok or (r["start"] and r["end"] and edge(r["start"]) >= edge(r["end"], True)):
+                bad.append(f"{c['id']}: 일정 '{r['label']}' 의 날짜 확인 필요")
         if len(c["points"]) != 3 or not all(c["points"]) or not c["insight"]:
             bad.append(f"{c['id']}: 핵심 요약 3개와 시사점이 필요합니다")
         bad += [f"{c['id']}: 개조식이 아닌 문장 '{t}'" for t in [*c["points"], c["insight"]]
@@ -110,8 +114,9 @@ def from_note(c, companies):
     s["links"] = [{"url": u, "label": n, "specific": P.specific_url(u)} for n, u in c["links"]]
     s["companies"] = tag_companies(" ".join((s["org"], s["title"], *c["points"])), companies)
     s["issues"], s["new_in"] = [], []
-    if c.get("image"):
-        s["image"] = c["image"]
+    for k in ("image", "timeline"):
+        if c.get(k):
+            s[k] = c[k]
     return s
 
 
@@ -204,14 +209,87 @@ def merge_events(issues):
 
 # ---------- 화면 ----------
 
-def md(d):
-    p = d.split("-")
-    return f"{int(p[1])}/{int(p[2])}"
-
-
 def kdate(d):
-    y, m, dd = d.split("-")
-    return f"{y}년 {int(m)}월 {int(dd)}일"
+    return d.replace("-", "/")
+
+
+def fdate(text, day=""):
+    """글 속의 날짜를 2026/12/29 형식으로 바꾼다. 연도가 없는 월·일은 기사 날짜(day)에서 가까운 해로 본다."""
+    def full(y, m, d=None):
+        return "/".join([y, m.zfill(2)] + ([d.zfill(2)] if d else []))
+
+    def near(m):
+        y, mo = int(day[:4]), int(day[5:7])
+        gap = int(m[1]) - mo
+        return full(str(y - (gap > 6) + (gap < -6)), m[1], m[2])
+
+    def span(m):
+        start = full(m[1], m[2], m[3])
+        return f"{start} ~ {full(m[1], m[4] or m[2], m[5])}"
+
+    text = re.sub(r"\b(20\d\d)[-.](\d{1,2})[-.](\d{1,2})\s*~\s*(?:(\d{1,2})[-.])?(\d{1,2})(?![\d.-])", span, text)
+    text = re.sub(r"\b(20\d\d)[-.](\d{1,2})[-.](\d{1,2})(?!\d)", lambda m: full(*m.groups()), text)
+    text = re.sub(r"\b(20\d\d)-(\d{2})(?![\d-])", lambda m: full(*m.groups()), text)
+    text = re.sub(r"(20\d\d)년\s*(\d{1,2})월(?:\s*(\d{1,2})일)?", lambda m: full(*m.groups()), text)
+    return re.sub(r"(?<!\d)(\d{1,2})월\s*(\d{1,2})일", near, text) if len(day) >= 7 else text
+
+
+def use_fdate(s):
+    for k in ("title", "body", "insight", "date"):
+        if s.get(k):
+            s[k] = fdate(s[k], s.get("day", ""))
+    if s.get("points"):
+        s["points"] = [fdate(p, s["day"]) for p in s["points"]]
+
+
+def edge(text, last=False):
+    """'2027', '2026-10', '2026-12-31' 의 첫날, last 이면 다음 날(끝 경계)"""
+    y, m, d = ([int(x) for x in text.split("-")] + [0, 0])[:3]
+    if not last:
+        return date(y, m or 1, d or 1)
+    if d:
+        return date(y, m, d) + timedelta(days=1)
+    return date(y + (m in (0, 12)), m % 12 + 1 if m else 1, 1)
+
+
+def timeline_html(s, latest):
+    """시작·끝이 있는 일정을 가로 막대로 보여준다. 오늘 위치는 화면에서 다시 맞춘다."""
+    t = s.get("timeline")
+    if not t:
+        return ""
+    lo, hi = date(t["from"], 1, 1), date(t["to"], 1, 1)
+    today = date.fromisoformat(latest)
+
+    def pos(d):
+        return round(min(max((d - lo) / (hi - lo), 0), 1) * 100, 2)
+
+    def name(x):
+        return x.replace("-", "/") if "-" in x else f"{x}년"
+    rows = ""
+    for r in t["rows"]:
+        a, b = r["start"], r["end"]
+        if r.get("limit"):
+            when = f"{name(b)}까지"
+        elif not b:
+            when = f"{name(a)}부터"
+        else:
+            when = name(a) if a == b else f"{name(a)} ~ {name(b)}"
+            when += " (월 미공개)" if a == b and "-" not in a else ""
+        when += f", {r['note']}" if r.get("note") else ""
+        s0, s1 = edge(a) if a else today, edge(b, True) if b else hi
+        x, w = pos(s0), pos(s1) - pos(s0)
+        p = round(min(max((today - s0) / (s1 - s0), 0), 1) * 100, 1) if s1 > s0 else 100
+        cls = "bar" + (" limit" if r.get("limit") else "") + ("" if b else " open")
+        rows += (f'<li><div><strong>{e(r["label"])}</strong><span>{e(when)}</span></div><div class="track">'
+                 f'<i class="{cls}" data-s="{s0 if a else ""}" data-e="{s1}" style="left:{x}%;width:{w:.2f}%;--p:{p}%"></i></div></li>')
+    step = 1 if t["to"] - t["from"] <= 8 else 2
+    ticks = "".join(f'<span style="left:{pos(date(y, 1, 1))}%">{y}</span>' for y in range(t["from"], t["to"], step))
+    src = ", ".join(f'<a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(n)}</a>' for n, u in t.get("source", []))
+    src = f"<p>일정 근거 추가: {src}</p>" if src else ""
+    return (f'<section class="gantt" data-lo="{lo}" data-hi="{hi}" style="--t:{pos(today) / 100};--g:{100 * step / (t["to"] - t["from"]):.3f}%">'
+            f'<h4>{e(t["title"])}</h4><p class="key"><span class="k1">지난 기간</span><span class="k2">남은 기간·예정</span>'
+            f'<span class="k3">시한</span><span class="k4">오늘</span></p>'
+            f'<div class="axis" aria-hidden="true"><div>{ticks}</div></div><ul>{rows}</ul>{src}</section>')
 
 
 def links_html(s):
@@ -281,11 +359,11 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
                 f'{e(s["title"])}</a> {new}</h3></div></li>')
     tags = "".join(f'<a class="cat" href="{base}category/{c}.html">{e(n)}</a>' for c, n in s["labels"])
     tags += "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
-    hist = "".join(f'<a href="{base}issues/{d}.html">{md(d)}</a>' for d in s["issues"])
+    hist = "".join(f'<a href="{base}issues/{d}.html">{kdate(d)}</a>' for d in s["issues"])
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] else ""
     return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}>{head}<div>
 {org}<h3>{new}{e(s["title"])}</h3>
-<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{slide_html(s, base)}
+<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{timeline_html(s, latest)}{slide_html(s, base)}
 <div class="links"><b>원문</b>{links_html(s)}</div>
 <div class="tags">{tags}</div>
 <div class="hist">실린 호 {hist}</div>
@@ -339,7 +417,7 @@ def feed(items, base, latest, top=0, **kw):
 def events_html(events):
     return '<ol class="events">' + "".join(
         f'<li data-start="{x["start"]}" data-end="{x["end"]}"><span class="dday"></span>'
-        f'<div><strong>{e(x["title"])}</strong><time>{e(x["date"])}</time></div></li>' for x in events
+        f'<div><strong>{e(x["title"])}</strong><time>{e(fdate(x["date"]))}</time></div></li>' for x in events
     ) + '</ol><p class="empty" data-noevents hidden>예정된 일정 없음</p>'
 
 
@@ -392,7 +470,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
     dates = "".join(
         ('<span class="lbl">지난 날짜</span>' if n == 1 else "")
         + f'<button type="button" data-date="{d}" aria-pressed="{"false" if n else "true"}" aria-label="{kdate(d)}">'
-          f'{md(d) if n else kdate(d)}</button>' for n, d in enumerate(days))
+          f'{kdate(d)}</button>' for n, d in enumerate(days))
     tabs = "".join(f'<button type="button" data-period="{k}" data-days="{n}" '
                    f'aria-pressed="{"true" if k == "day" else "false"}">{name}</button>' for k, name, n in PERIODS)
     by = {}
@@ -545,8 +623,7 @@ def find_leaks(pages, blocked):
     leaks = []
     for text in blocked:
         for s in P.sentences(text):
-            k = norm(s)
-            if len(k) >= 15 and k in blob:
+            if any(len(k) >= 15 and k in blob for k in (norm(s), norm(fdate(s)))):
                 leaks.append(s)
     return sorted(set(leaks))
 
@@ -625,6 +702,8 @@ def main():
             else:
                 stocks.append(it)
                 log[last["date"]]["text"].append(("주식 뉴스", it["title"], it["body"]))
+    for s in (*stories, *stocks):
+        use_fdate(s)
     # 목록에 없는 카테고리는 뒤에 붙인다
     menu_cats = sorted(cats, key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
     pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks, last["date"],
