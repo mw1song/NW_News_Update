@@ -83,9 +83,9 @@ class Tests(unittest.TestCase):
 
     def test_side_menu_sorted_by_revenue(self):
         conf = {"left": [{"name": "통신사", "companies": ["가"]}],
-                "right": {"top": {"name": "장비사", "companies": ["마"]}, "name": "업체", "revenue": {"나": 1, "라": None, "다": 5}}}
+                "right": {"top": {"name": "장비사", "companies": ["마"]}, "name": "업체", "note": "매출순", "revenue": {"나": 1, "라": None, "다": 5}}}
         left, right = B.side_groups(conf, dict.fromkeys("가나다라마"))
-        self.assertEqual([cs for _, cs in right], [["마"], ["다", "나", "라"]])
+        self.assertEqual([cs for _, cs, _ in right], [["마"], ["다", "나", "라"]])
         with self.assertRaises(ValueError):
             B.side_groups(conf, dict.fromkeys("가나다라마바"))
         issues = [issue("02", news())]

@@ -314,23 +314,24 @@ def side_groups(conf, companies):
     """좌우 메뉴의 업체 묶음. 오른쪽은 통신장비사 다음에 파트너사를 매출이 큰 순서로, 매출 비공개는 맨 뒤."""
     r = conf["right"]
     ranked = sorted(r["revenue"], key=lambda c: -(r["revenue"][c] or 0))
-    left, right = [(g["name"], g["companies"]) for g in conf["left"]], [(r["top"]["name"], r["top"]["companies"]), (r["name"], ranked)]
-    names = [c for _, cs in left + right for c in cs]
+    left = [(g["name"], g["companies"], "") for g in conf["left"]]
+    right = [(r["top"]["name"], r["top"]["companies"], ""), (r["name"], ranked, r["note"])]
+    names = [c for _, cs, _ in left + right for c in cs]
     wrong = sorted({c for c in names if c not in companies or names.count(c) > 1} | (set(companies) - set(names)))
     if wrong:
         raise ValueError(f"config/sidebar.json 과 companies.json 의 업체가 맞지 않습니다: {', '.join(wrong)}")
     return left, right
 
 
-def side_html(sid, title, note, groups, n, base, current):
+def side_html(sid, label, groups, n, base, current):
+    """한쪽 메뉴. groups 의 (이름, 업체들, 설명) 하나가 대분류 하나."""
     body = "".join(
-        (f"<h3>{e(g)}</h3>" if len(groups) > 1 else "") + "<ul>" + "".join(
+        f'<div class="grp"><button type="button" aria-expanded="false" aria-controls="{sid}-{i}">{e(name)}</button>'
+        f'<div id="{sid}-{i}"><h2>{e(name)}</h2>{f"<p>{e(note)}</p>" if note else ""}<ul>' + "".join(
             f'<li><a href="{base}company/{slug(c)}.html"{" aria-current=page" if c == current else ""}'
-            f'{"" if n.get(c) else " class=none"}><span>{e(c)}</span><b>{n.get(c, 0)}</b></a></li>' for c in cs) + "</ul>"
-        for g, cs in groups)
-    return (f'<nav class="side" id="{sid}" aria-label="{e(title)}"><button type="button" aria-expanded="false" '
-            f'aria-controls="{sid}-list">{e(title)}</button><div id="{sid}-list"><h2>{e(title)}</h2>'
-            f'{f"<p>{e(note)}</p>" if note else ""}{body}</div></nav>')
+            f'{"" if n.get(c) else " class=none"}><span>{e(c)}</span><b>{n.get(c, 0)}</b></a></li>' for c in cs)
+        + "</ul></div></div>" for i, (name, cs, note) in enumerate(groups, 1))
+    return f'<nav class="side" id="{sid}" aria-label="{e(label)}">{body}</nav>'
 
 
 def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
@@ -378,8 +379,8 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
             title=e(title), base=base,
-            left=side_html("side-left", "통신사", "", side[0], n_by, base, company) if side[0] else "",
-            right=side_html("side-right", "장비사·파트너사", "최근 연간 매출순", side[1], n_by, base, company) if side[1] else "", band=band, nav=nav, hero=hero, content=content,
+            left=side_html("side-left", "통신사별 기사", side[0], n_by, base, company) if side[0] else "",
+            right=side_html("side-right", "장비사·파트너사별 기사", side[1], n_by, base, company) if side[1] else "", band=band, nav=nav, hero=hero, content=content,
             latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates,
             new_all=new_all[latest], new_counts=e(json.dumps(new_all, separators=(",", ":"))),
             new_current=" aria-current=page" if current == "new" else "")

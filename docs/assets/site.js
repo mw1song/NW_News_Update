@@ -75,12 +75,12 @@ showTarget();
 addEventListener("hashchange", showTarget);
 
 // 좁은 화면: 업체 메뉴를 눌러 펼친다.
-const sides = all(".side");
-sides.forEach((nav) => nav.querySelector("button").addEventListener("click", () => {
-  const open = !nav.classList.contains("open");
-  sides.forEach((x) => {
-    x.classList.toggle("open", x === nav && open);
-    x.querySelector("button").setAttribute("aria-expanded", x === nav && open);
+const groups = all(".grp");
+groups.forEach((grp) => grp.querySelector("button").addEventListener("click", () => {
+  const open = !grp.classList.contains("open");
+  groups.forEach((x) => {
+    x.classList.toggle("open", x === grp && open);
+    x.querySelector("button").setAttribute("aria-expanded", x === grp && open);
   });
 }));
 
