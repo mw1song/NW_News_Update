@@ -82,8 +82,8 @@ def check_notes(curated, banned):
         if c["id"] in seen:
             bad.append(f"{c['id']}: id 중복")
         seen.add(c["id"])
-        if "added" in c and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["added"]):
-            bad.append(f"{c['id']}: added 는 YYYY-MM-DD 로 적습니다")
+        if c.get("by_url") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", P.iso_start(c["date"])):
+            bad.append(f"{c['id']}: URL로 추가한 기사는 date 에 게시일(YYYY-MM-DD)이 필요합니다")
         if len(c["points"]) != 3 or not all(c["points"]) or not c["insight"]:
             bad.append(f"{c['id']}: 핵심 요약 3개와 시사점이 필요합니다")
         bad += [f"{c['id']}: 개조식이 아닌 문장 '{t}'" for t in [*c["points"], c["insight"]]
@@ -113,9 +113,9 @@ def from_note(c, companies):
 
 
 def with_added(issues, curated):
-    """URL로 직접 추가한 기사(added)의 날짜에 뉴스레터가 없으면 빈 호를 만들어 날짜를 고를 수 있게 한다."""
+    """URL로 직접 추가한 기사(by_url)는 게시일에 싣는다. 그날 뉴스레터가 없으면 빈 호를 만든다."""
     have = {i["date"] for i in issues}
-    extra = {c["added"] for c in curated if c.get("added")} - have
+    extra = {P.iso_start(c["date"]) for c in curated if c.get("by_url")} - have
     return sorted(issues + [{"date": d, "items": [], "blocked": [], "warnings": [], "held": []} for d in extra],
                   key=lambda i: i["date"])
 
@@ -128,7 +128,7 @@ def merge(issues, cats, companies, overrides, curated=()):
         st = log[d] = {"text": [], "new": [], "merged": [], "hold": [], "warnings": iss["warnings"]}
         for c in curated:
             s = notes[c["id"]]
-            if c.get("added") == d and d not in s["issues"]:
+            if c.get("by_url") and s["day"] == d and d not in s["issues"]:
                 if not s["issues"]:
                     stories.append(s)
                     st["new"].append(s["title"])

@@ -68,8 +68,8 @@ class Tests(unittest.TestCase):
 
     def test_story_added_by_url(self):
         cats = B.load("categories.json")["categories"]
-        n = {"id": "x", "kind": "news", "category": "ran", "title": "가나사", "date": "2030-01-02", "source": "매체",
-             "links": [], "match": ["가나사"], "points": ["가", "나", "다"], "insight": "라", "added": "2030-01-03"}
+        n = {"id": "x", "kind": "news", "category": "ran", "title": "가나사", "date": "2030-01-03", "source": "매체",
+             "links": [], "match": ["가나사"], "points": ["가", "나", "다"], "insight": "라", "by_url": True}
         issues = B.with_added([issue("02", ""), issue("04", news())], [n])
         self.assertEqual([i["date"] for i in issues], ["2030-01-02", "2030-01-03", "2030-01-04"])
         s, log = B.merge(issues, cats, {}, {"hide": [], "allow": []}, [n])
@@ -79,7 +79,7 @@ class Tests(unittest.TestCase):
         pages = B.make_pages(issues[:2], s, [], cats, [], "2030-01-02")
         self.assertIn("가나사", pages["index.html"])
         self.assertTrue(B.report(issues[1], log["2030-01-03"]))
-        self.assertTrue(B.check_notes([{**n, "added": "1/3"}], ["금지어"]))
+        self.assertTrue(B.check_notes([{**n, "date": "2030-01"}], ["금지어"]))
 
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}

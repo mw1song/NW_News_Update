@@ -16,7 +16,7 @@ python scripts/build.py --add "뉴스레터.html"
 
 ## URL로 기사 추가
 
-`config/stories.json`에 기사를 넣고 `added`에 추가한 날짜(YYYY-MM-DD)를 적습니다. 그 날짜의 NEW 기사로 나오며, 뉴스레터가 없는 날도 됩니다. 이후 뉴스레터에 같은 기사가 실리면 `match`로 연결되어 한 건으로 합쳐집니다.
+`config/stories.json`에 기사를 넣고 `"by_url": true`를 적습니다. 추가한 날이 아니라 `date`에 적은 기사 게시일(YYYY-MM-DD)의 NEW 기사로 나오며, 뉴스레터가 없는 날도 됩니다. 이후 뉴스레터에 같은 기사가 실리면 `match`로 연결되어 한 건으로 합쳐집니다.
 
 ## 폴더
 

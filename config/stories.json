@@ -17,7 +17,7 @@
   "match": [
    "fcc-opens-early-payout-path"
   ],
-  "added": "2026-12-29",
+  "by_url": true,
   "points": [
    "기지국 철탑·인프라 업체 등 채권자 900여 곳에 2026년 내 일부 현금 지급 허용, 10만 달러 초과 청구의 다음 지급일은 2027년 3월",
    "재원은 EchoStar의 AT&T·SpaceX 주파수 매각 승인 조건으로 조성한 24억 달러 기금, 지급 후 잔액 15억 달러 이상",
@@ -49,7 +49,7 @@
   "match": [
    "the-year-in-layoffs-and-job-cuts"
   ],
-  "added": "2026-12-29",
+  "by_url": true,
   "points": [
    "9월 기준 인력은 Verizon 9만 3,300명, AT&T 12만 7,200명, AT&T는 2017년 이후 최대 15만 2,800명 감소",
    "BT 2020년 이후 약 2만 6천 명 감축, Vodafone 4~9월 3천 명 감축에 이어 독일 2,300명 추가 감원 계획",
@@ -81,7 +81,7 @@
   "match": [
    "at-t-brings-nokia-back"
   ],
-  "added": "2026-12-29",
+  "by_url": true,
   "points": [
    "EchoStar에서 인수한 600MHz 주파수용 신규 무선장비를 Nokia가 공급, 개방형 표준 인터페이스로 Ericsson 기지국 장비와 연동 예정",
    "무선 트래픽의 70%를 개방형 지원 장비에서 처리하는 목표 달성, 1Finity 무선장비도 Ericsson 관리 플랫폼 연동 정식 출시 임박",
@@ -113,7 +113,7 @@
   "match": [
    "deutsche-telekom-to-carry-on-with-huawei"
   ],
-  "added": "2026-12-29",
+  "by_url": true,
   "points": [
    "2027년 기존 기지국 약 7,700곳 현대화와 1,300곳 신설 계획, 1500MHz 대역의 5G 활용 추진",
    "현지 소식통 기준 현대화 대상은 화웨이 4,250곳, Ericsson 2,300곳, Nokia 약 1,150곳, 회사는 공급사별 수치 비공개",
@@ -145,7 +145,7 @@
   "match": [
    "20261227000094"
   ],
-  "added": "2026-12-29",
+  "by_url": true,
   "points": [
    "2세대 위성 처리량 1세대의 약 20배, 고속 데이터통신 우선 제공 후 음성통화·IoT 직접통신 순차 지원 계획",
    "KDDI 2027년, NTT도코모 2028년 V2 서비스 목표로 일본 이통 3사 모두 도입 계획 공개",
