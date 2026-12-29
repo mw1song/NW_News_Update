@@ -57,8 +57,32 @@ class Tests(unittest.TestCase):
         self.assertEqual(s[0]["category"], "etc")
         self.assertTrue(any("미분류" in w for w in log["2030-01-02"]["warnings"]))
 
+    def test_bundled_row_links_to_each_story(self):
+        def note(i, m):
+            return {"id": i, "kind": "news", "category": "ran", "title": i, "date": "2030-01-02", "source": "매체",
+                    "links": [], "match": [m], "points": ["가", "나", "다"], "insight": "라"}
+        cats = B.load("categories.json")["categories"]
+        row = news(title="가나사 발사 & 다라사 합병")
+        s, _ = B.merge([issue("02", row)], cats, {}, {"hide": [], "allow": []}, [note("x", "가나사"), note("y", "다라사")])
+        self.assertEqual({x["id"] for x in s}, {"x", "y"})
+
+    def test_notes_are_checked(self):
+        n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}
+        self.assertEqual(len(B.check_notes([n], ["금지어"])), 2)
+
+    def test_full_sentences_are_rejected(self):
+        n = {"id": "x", "title": "제목", "points": ["계약 체결", "공급을 시작했다.", "양산 예정"], "insight": "수요 확대 전망"}
+        self.assertEqual(len(B.check_notes([n], ["금지어"])), 1)
+
     def test_leak_is_detected(self):
         self.assertTrue(B.find_leaks({"x": f"<p>{SECRET}</p>"}, [SECRET]))
+
+    def test_periods_count_back_from_latest_issue(self):
+        s = {"issues": ["2030-01-02", "2030-01-08"]}
+        self.assertTrue(B.in_period(s, "2030-01-08", 1))
+        self.assertFalse(B.in_period(s, "2030-01-15", 7))
+        self.assertTrue(B.in_period(s, "2030-01-14", 7))
+        self.assertTrue(B.in_period(s, "2030-01-31", 30))
 
     def test_missing_rules_stop_the_build(self):
         with self.assertRaises(ValueError):

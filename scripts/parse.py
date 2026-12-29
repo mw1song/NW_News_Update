@@ -104,12 +104,12 @@ def sentences(text):
     return [s for s in re.split(r"(?<=[^\d\s]\.)\s+", text) if s]
 
 
-def facts_only(text):
-    """(게시할 글, 보류한 문장들)"""
+def facts_only(text, by_clause=False):
+    """(게시할 글, 보류한 문장들). 주식 뉴스는 한 문장이 길어 쉼표 단위로 나눈다."""
     keep, held = [], []
-    for s in sentences(text):
+    for s in re.split(r",\s+", text) if by_clause else sentences(text):
         (held if OPINION.search(s) else keep).append(s)
-    return " ".join(keep), held
+    return (", " if by_clause else " ").join(keep), held
 
 
 def specific_url(url):
@@ -232,7 +232,8 @@ def parse(html):
             blocked += [clean(c.text()) for i, c in enumerate(r) if i not in idx.values()]
             cell = {f: r[i] for f, i in idx.items()}
             it = build_item(kind, cell)
-            it["body"], cut = facts_only(it["body"])
+            it["marked_new"] = any(s.has_class("badge-new") for c in cell.values() for s in c.find_all("span"))
+            it["body"], cut = facts_only(it["body"], kind == "stocks")
             for s in cut:
                 held.append((it["title"], s))
                 blocked.append(s)
@@ -267,13 +268,13 @@ def build_item(kind, c):
     if kind == "news":
         it["field"] = clean(c["field"].text(is_badge))
     elif kind == "earnings":
-        label = clean(c["label"].text(is_meta))
+        label = clean(c["label"].text(lambda n: is_meta(n) or is_badge(n)))
         label = re.sub(r"\s*(후속 분석|점검)$", "", label)
         it["title"] = f"{it['org']}: {label}"
         it.update(parse_meta(c["label"]))
         it["body"] = clean(c["body"].text())
     elif kind == "papers":
-        it["title"] = clean(c["title"].text())
+        it["title"] = clean(c["title"].text(is_badge))
         it["body"] = clean(c["body"].text())
         m = parse_meta(c["org"])
         it["date"], it["source"], it["author"] = m["date"], it["org"], m["source"]

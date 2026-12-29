@@ -1,5 +1,6 @@
 {
-  "_설명": "분야명에 keywords 중 하나가 있으면 해당 카테고리로 분류합니다. 위에서부터 먼저 맞는 것을 씁니다.",
+  "_설명": "분야명에 keywords 중 하나가 있으면 해당 카테고리로 분류합니다. 위에서부터 먼저 맞는 것을 씁니다. 메뉴에 보이는 순서는 menu_order로 정합니다.",
+  "menu_order": ["telco", "ran", "satellite", "chips"],
   "categories": [
     {"id": "satellite", "name": "위성·NTN", "keywords": ["위성", "NTN", "D2D"]},
     {"id": "chips", "name": "반도체·플랫폼", "keywords": ["반도체", "칩", "플랫폼"]},

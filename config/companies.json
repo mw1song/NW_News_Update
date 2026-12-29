@@ -1,4 +1,7 @@
 {
+  "Apple": ["Apple", "애플"],
+  "TSMC": ["TSMC"],
+  "Vodafone": ["Vodafone"],
   "Airtel": ["Airtel"],
   "Amazon": ["Amazon", "아마존"],
   "AST SpaceMobile": ["AST SpaceMobile", "AST"],

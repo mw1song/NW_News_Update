@@ -10,6 +10,7 @@ import json
 import re
 import shutil
 import sys
+from datetime import date, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 from string import Template
@@ -74,8 +75,44 @@ def slug(name):
     return s or hashlib.md5(name.encode()).hexdigest()[:8]
 
 
-def merge(issues, cats, companies, overrides):
+def check_notes(curated, banned):
+    """정리 파일의 형식과 표현을 확인한다. 문제가 있으면 게시하지 않는다."""
+    bad, seen = [], set()
+    for c in curated:
+        if c["id"] in seen:
+            bad.append(f"{c['id']}: id 중복")
+        seen.add(c["id"])
+        if len(c["points"]) != 3 or not all(c["points"]) or not c["insight"]:
+            bad.append(f"{c['id']}: 핵심 요약 3개와 시사점이 필요합니다")
+        bad += [f"{c['id']}: 개조식이 아닌 문장 '{t}'" for t in [*c["points"], c["insight"]]
+                if re.search(r"(?:다|[세어아해에예]요)(?:[.]|$)", t)]
+        text = " ".join([c["title"], *c["points"], c["insight"]])
+        bad += [f"{c['id']}: 쓰지 않기로 한 표현 '{m}'" for m in re.findall("|".join(banned), text)]
+    return bad
+
+
+def matches(c, it):
+    """정리한 기사 c 가 뉴스레터 항목 it 에 실렸는지. 한 줄에 여러 기사가 묶일 수 있다."""
+    return c["kind"] == it["kind"] and any(
+        m in it["title"] or any(m in x["url"] for x in it["links"]) for m in c["match"])
+
+
+def from_note(c, companies):
+    s = {k: c.get(k, "") for k in ("id", "kind", "category", "title", "org", "date", "source", "author", "insight")}
+    s["points"] = c["points"]
+    s["body"] = " ".join(c["points"])
+    s["day"] = P.iso_start(c["date"])
+    s["links"] = [{"url": u, "label": n, "specific": P.specific_url(u)} for n, u in c["links"]]
+    s["companies"] = tag_companies(" ".join((s["org"], s["title"], *c["points"])), companies)
+    s["issues"], s["new_in"] = [], []
+    if c.get("image"):
+        s["image"] = c["image"]
+    return s
+
+
+def merge(issues, cats, companies, overrides, curated=()):
     stories, log = [], {}
+    notes = {c["id"]: from_note(c, companies) for c in curated}
     for iss in issues:
         d = iss["date"]
         st = log[d] = {"text": [], "new": [], "merged": [], "hold": [], "warnings": iss["warnings"]}
@@ -85,9 +122,24 @@ def merge(issues, cats, companies, overrides):
             if any(h in it["title"] for h in overrides["hide"]):
                 st["hold"].append((it["title"], "설정에서 숨김"))
                 continue
+            hits = [notes[c["id"]] for c in curated if matches(c, it)]
+            for s in hits:
+                if not s["issues"]:
+                    stories.append(s)
+                    st["new"].append(s["title"])
+                    st["text"].append(("새 본문", s["title"], " / ".join(s["points"])))
+                elif d not in s["issues"]:
+                    st["merged"].append((it["title"], s["title"]))
+                if d not in s["issues"]:
+                    s["issues"].append(d)
+                if it["marked_new"] and d not in s["new_in"]:
+                    s["new_in"].append(d)
+            if hits:
+                continue
             if it["hold"] and not any(a in it["title"] for a in overrides["allow"]):
                 st["hold"].append((it["title"], it["hold"]))
                 continue
+            st["warnings"].append(f"요약 작성 필요: {it['title']}")
             it["category"] = categorize(it, cats, st["warnings"])
             it["companies"] = tag_companies(" ".join((it["org"], it["title"], it["body"])), companies)
             if it["kind"] == "people" and not tag_companies(it["title"], companies):
@@ -95,12 +147,12 @@ def merge(issues, cats, companies, overrides):
                 names = tag_companies(it["org"], companies)
                 if names:
                     it["title"] = f"{names[0]}, {it['title']}"
-            old = next((s for s in stories if same_story(s, it)), None)
+            old = next((s for s in stories if "points" not in s and same_story(s, it)), None)
             if old:
                 st["merged"].append((it["title"], old["title"]))
                 if old["body"] != it["body"]:
                     st["text"].append(("본문 변경", it["title"], it["body"]))
-                keep = {k: old[k] for k in ("id", "issues")}
+                keep = {k: old[k] for k in ("id", "issues", "new_in")}
                 urls = {x["url"] for x in it["links"]}
                 it["links"] += [x for x in old["links"] if x["url"] not in urls]
                 old.clear()
@@ -110,11 +162,10 @@ def merge(issues, cats, companies, overrides):
             else:
                 st["new"].append(it["title"])
                 st["text"].append(("새 본문", it["title"], it["body"]))
-                it["issues"] = [d]
+                it["issues"], it["new_in"] = [d], [d] if it["marked_new"] else []
                 it["id"] = "a" + hashlib.md5((d + it["kind"] + it["title"]).encode()).hexdigest()[:8]
                 stories.append(it)
-    # 새 소식 우선, 같은 날짜면 최근 호에 실린 순
-    stories.sort(key=lambda s: (s["issues"][0], s["day"]), reverse=True)
+    stories.sort(key=lambda s: (s["day"], s["issues"][0]), reverse=True)
     return stories, log
 
 
@@ -149,20 +200,64 @@ def links_html(s):
     return "".join(out) or '<span class="nolink">원문 링크 없음</span>'
 
 
-def story_html(s, base, latest, brief=False):
-    new = '<span class="new">새 소식</span> ' if s["issues"][0] == latest else ""
+def is_new(s, latest):
+    """최신호에 처음 실렸거나, 최신호가 NEW로 표시한 기사"""
+    return s["issues"][0] == latest or latest in s["new_in"]
+
+
+def points_html(s):
+    if s.get("points"):
+        return '<ul class="points">' + "".join(f"<li>{e(p)}</li>" for p in s["points"]) + "</ul>"
+    return f'<p class="body">{e(s["body"])}</p>' if s["body"] else ""
+
+
+def insight_html(s):
+    return f'<div class="insight"><b>업계 시사점</b><p>{e(s["insight"])}</p></div>' if s.get("insight") else ""
+
+
+def image_html(s):
+    """원문 매체가 공개한 대표 이미지를 그 매체 주소에서 바로 불러온다. 열리지 않으면 칸을 없앤다."""
+    m = s.get("image")
+    if not m:
+        return ""
+    return (f'<figure><a href="{e(m["page"])}" target="_blank" rel="noopener noreferrer">'
+            f'<img src="{e(m["url"])}" alt="{e(s["title"])} 관련 이미지" loading="lazy" referrerpolicy="no-referrer" '
+            f'onerror="this.closest(\'figure\').remove()"></a><figcaption>이미지: {e(m["credit"])}</figcaption></figure>')
+
+
+# 기간: 최신호 날짜를 포함해 거꾸로 센 날수
+PERIODS = [("day", "일간", 1), ("week", "주간", 7), ("month", "월간", 30)]
+
+
+def since(latest, days):
+    return (date.fromisoformat(latest) - timedelta(days=days - 1)).isoformat()
+
+
+def in_period(s, latest, days):
+    return any(since(latest, days) <= d <= latest for d in s["issues"])
+
+
+def period_attr(s, latest):
+    ps = [k for k, _, n in PERIODS if in_period(s, latest, n)]
+    return f' data-p="{" ".join(ps)}"' + ("" if "day" in ps else " hidden")
+
+
+def story_html(s, base, latest, brief=False, period=False):
+    attr = period_attr(s, latest) if period else ""
+    new = '<span class="new">NEW</span> ' if is_new(s, latest) else ""
     src = f'<span>{e(s["source"])}</span>' if s["source"] else ""
     author = f'<span>{e(s["author"])}</span>' if s["author"] else ""
     head = (f'<div class="when"><time>{e(s["date"])}</time>{src}{author}</div>')
     if brief:
-        return (f'<li class="story brief">{head}<div><h3><a href="{base}category/{cat_page(s)}#{s["id"]}">'
-                f'{e(s["title"])}</a></h3></div></li>')
+        return (f'<li class="story brief"{attr}>{head}<div><h3><a href="{base}category/{cat_page(s)}#{s["id"]}">'
+                f'{e(s["title"])}</a> {new}</h3></div></li>')
     tags = "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
     hist = "".join(f'<a href="{base}issues/{d}.html">{md(d)}</a>' for d in s["issues"])
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] else ""
-    return f'''<li class="story" id="{s["id"]}">{head}<div>
+    return f'''<li class="story" id="{s["id"]}"{attr}>{head}<div>
 {org}<h3>{new}{e(s["title"])}</h3>
-{f'<p class="body">{e(s["body"])}</p>' if s["body"] else ""}
+<div class="sum">{points_html(s)}{image_html(s)}</div>
+{insight_html(s)}
 <div class="links"><b>원문</b>{links_html(s)}</div>
 <div class="tags">{tags}</div>
 <div class="hist">실린 호 {hist}</div>
@@ -173,17 +268,22 @@ def cat_page(s):
     return s["category"] + ".html"
 
 
-def feed(items, base, latest, **kw):
+def feed(items, base, latest, top=0, **kw):
     if not items:
-        return '<p class="empty">아직 실린 기사가 없습니다.</p>'
-    return '<ul class="feed">' + "".join(story_html(s, base, latest, **kw) for s in items) + "</ul>"
+        return '<p class="empty">실린 기사 없음</p>'
+    body = "".join(story_html(s, base, latest, **kw) for s in items)
+    if not kw.get("period"):
+        return f'<ul class="feed">{body}</ul>'
+    none = " hidden" if any(in_period(s, latest, 1) for s in items) else ""
+    return (f'<ul class="feed" data-feed{f" data-top={top}" if top else ""}>{body}</ul>'
+            f'<p class="empty"{none}>해당 기간 기사 없음</p>')
 
 
 def events_html(events):
     return '<ol class="events">' + "".join(
         f'<li data-start="{x["start"]}" data-end="{x["end"]}"><span class="dday"></span>'
         f'<div><strong>{e(x["title"])}</strong><time>{e(x["date"])}</time></div></li>' for x in events
-    ) + '</ol><p class="empty" data-noevents hidden>예정된 일정이 없습니다.</p>'
+    ) + '</ol><p class="empty" data-noevents hidden>예정된 일정 없음</p>'
 
 
 def make_pages(issues, stories, events, cats, stocks):
@@ -192,15 +292,20 @@ def make_pages(issues, stories, events, cats, stocks):
     if any(s["category"] == "etc" for s in stories):
         menu.append(("etc", "기타"))
     menu += EXTRA
-    count = {cid: sum(s["category"] == cid for s in stories) for cid, _ in menu}
+    count = {cid: {k: sum(s["category"] == cid and in_period(s, latest, n) for s in stories)
+                   for k, _, n in PERIODS} for cid, _ in menu}
+    ranges = {k: kdate(latest) if n == 1 else f"{kdate(since(latest, n))} ~ {kdate(latest)}" for k, _, n in PERIODS}
+    tabs = "".join(f'<button type="button" data-period="{k}" data-range="{ranges[k]}" '
+                   f'aria-pressed="{"true" if k == "day" else "false"}">{n}</button>' for k, n, _ in PERIODS)
     layout = Template((ROOT / "templates" / "page.html").read_text(encoding="utf-8"))
     pages = {}
 
     def page(path, title, content, current="", hero=""):
         base = "../" * path.count("/")
         band = "".join(
-            f'<a href="{base}category/{cid}.html" style="--n:{max(count[cid], 1)}"'
-            f'{" aria-current=page" if cid == current else ""}><span>{e(n)}</span><b>{count[cid]}</b></a>'
+            f'<a href="{base}category/{cid}.html" style="--n:{max(count[cid]["day"], 1)}"'
+            f'{"".join(f" data-{k}={v}" for k, v in count[cid].items())}'
+            f'{" aria-current=page" if cid == current else ""}><span>{e(n)}</span><b>{count[cid]["day"]}</b></a>'
             for cid, n in menu)
         nav = "".join(
             f'<a href="{base}{href}"{" aria-current=page" if key == current else ""}>{n}</a>'
@@ -210,33 +315,34 @@ def make_pages(issues, stories, events, cats, stocks):
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
             title=e(title), base=base, band=band, nav=nav, hero=hero, content=content,
-            latest=kdate(latest), latest_iso=latest)
+            latest=kdate(latest), latest_iso=latest, tabs=tabs)
 
     def simple(title, note, body):
         return f'<header class="pagehead"><h1>{e(title)}</h1><p>{e(note)}</p></header>{body}'
 
     # 메인
-    fresh = [s for s in stories if s["issues"][0] == latest]
-    lead_pool = [s for s in fresh if s["kind"] in ("news", "people")] or stories
-    lead_pool = sorted(lead_pool, key=lambda s: (not any(x["specific"] for x in s["links"]), s["kind"] != "news"))
+    fresh = [s for s in stories if is_new(s, latest)]
+    lead_pool = [s for s in fresh if s["kind"] != "papers"] or stories[:6]
+    lead_pool = sorted(lead_pool, key=lambda s: (s["kind"] != "news", not any(x["specific"] for x in s["links"])))
     lead, rest = lead_pool[0], [s for s in lead_pool[1:]]
-    hero = f'''<section class="lead"><div class="wrap">
-<p class="issue">최신호 <a href="issues/{latest}.html">{kdate(latest)}</a></p>
+    hero = f'''<section class="lead"><div class="wrap"><div>
 <h1><a href="category/{cat_page(lead)}#{lead["id"]}">{e(lead["title"])}</a></h1>
-<p class="body">{e(lead["body"])}</p>
-<p class="src">{e(lead["source"])}, {e(lead["date"])}</p>
+{points_html(lead)}
+{insight_html(lead)}
+<p class="src">{e(lead["source"])}, {e(lead["date"])}</p></div>
+{image_html(lead).replace(' loading="lazy"', "")}
 </div></section>'''
     blocks = ""
     shown = {lead["id"]} | {s["id"] for s in rest}
     for cid, n in menu:
-        xs = [s for s in stories if s["category"] == cid and s["id"] not in shown][:3]
+        xs = [s for s in stories if s["category"] == cid and s["id"] not in shown]
         if xs:
-            blocks += (f'<section><h2><a href="category/{cid}.html">{e(n)}</a></h2>'
-                       f'{feed(xs, "", latest, brief=True)}</section>')
+            blocks += (f'<section data-block><h2><a href="category/{cid}.html">{e(n)}</a></h2>'
+                       f'{feed(xs, "", latest, top=3, brief=True, period=True)}</section>')
     recent = "".join(f'<li><a href="issues/{i["date"]}.html">{kdate(i["date"])}</a></li>'
                      for i in reversed(issues[-7:]))
     pages_main = f'''<div class="cols"><div>
-<section><h2>이번 호에 새로 실린 소식</h2>{feed(rest, "", latest)}</section>{blocks}</div>
+<section><h2>새 소식</h2>{feed(rest, "", latest)}</section>{blocks}</div>
 <aside><section><h2><a href="category/events.html">다가오는 일정</a></h2>{events_html(events)}</section>
 <section><h2><a href="issues/index.html">지난 호</a></h2><ul class="plain">{recent}</ul></section></aside></div>'''
     page("index.html", "통신·위성·반도체 뉴스", pages_main, hero=hero)
@@ -244,7 +350,7 @@ def make_pages(issues, stories, events, cats, stocks):
     # 카테고리
     for cid, n in menu:
         xs = [s for s in stories if s["category"] == cid]
-        body = feed(xs, "../", latest)
+        body = feed(xs, "../", latest, period=True)
         if cid == "market" and stocks:
             rows = "".join(
                 f'<tr><th scope="row">{e(s["title"])}</th><td>{e(s["body"])}</td>'
@@ -252,9 +358,10 @@ def make_pages(issues, stories, events, cats, stocks):
             body = (f'<section><h2>주요 기업 소식</h2><p class="note">{kdate(latest)} 호 기준</p>'
                     f'<div class="scroll"><table><thead><tr><th>기업</th><th>내용</th><th>출처</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div></section><section><h2>실적</h2>{body}</section>')
-        page(f"category/{cid}.html", n, simple(n, f"기사 {len(xs)}건", body), cid)
+        page(f"category/{cid}.html", n, simple(n, f"기사 {count[cid]['day']}건", body)
+             .replace("<p>", "<p data-total>", 1), cid)
     page("category/events.html", "일정",
-         simple("일정", "지난 일정은 자동으로 숨깁니다.", events_html(events)), "events")
+         simple("일정", "지난 일정은 자동 숨김", events_html(events)), "events")
 
     # 기업별
     by = {}
@@ -285,10 +392,10 @@ def make_pages(issues, stories, events, cats, stocks):
 
     # 검색
     idx = [{"t": s["title"], "b": s["body"], "o": s["org"], "s": s["source"], "d": s["date"],
-            "c": s["companies"], "u": f'category/{cat_page(s)}#{s["id"]}'} for s in stories]
+            "i": s.get("insight", ""), "c": s["companies"], "u": f'category/{cat_page(s)}#{s["id"]}'} for s in stories]
     data = json.dumps(idx, ensure_ascii=False).replace("<", "\\u003c")
     pages["assets/search-index.js"] = f"window.SEARCH_INDEX={data};\n"
-    page("search.html", "검색", simple("검색", "제목, 내용, 기업, 매체에서 찾습니다.",
+    page("search.html", "검색", simple("검색", "제목·내용·기업·매체 검색",
          '<form role="search" class="search"><label for="q">검색어</label>'
          '<input id="q" type="search" autocomplete="off" placeholder="예: Skylo 6G"></form>'
          '<p id="count" role="status"></p><ul class="feed" id="results"></ul>'
@@ -357,8 +464,14 @@ def main():
     if not files:
         sys.exit("newsletters/ 에 원본이 없습니다. 사이트를 바꾸지 않았습니다.")
     issues = sorted((P.parse(f.read_text(encoding="utf-8")) for f in files), key=lambda i: i["date"])
-    cats = load("categories.json")["categories"]
-    stories, log = merge(issues, cats, load("companies.json"), overrides)
+    conf = load("categories.json")
+    cats, order = conf["categories"], conf["menu_order"]
+    curated = load("stories.json")
+    bad = check_notes(curated, overrides["notes_ban"])
+    if bad:
+        print("중단: config/stories.json 을 고친 뒤 다시 실행하세요. 사이트를 바꾸지 않았습니다.")
+        sys.exit("\n".join("  - " + b for b in bad))
+    stories, log = merge(issues, cats, load("companies.json"), overrides, curated)
     last = issues[-1]
     stocks = []
     for it in last["items"]:
@@ -368,7 +481,9 @@ def main():
             else:
                 stocks.append(it)
                 log[last["date"]]["text"].append(("주식 뉴스", it["title"], it["body"]))
-    pages = make_pages(issues, stories, merge_events(issues), cats, stocks)
+    # 목록에 없는 카테고리는 뒤에 붙인다
+    menu_cats = sorted(cats, key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
+    pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks)
     data = json.dumps([{k: v for k, v in s.items() if k != "hold"} for s in stories],
                       ensure_ascii=False, indent=1)
 
