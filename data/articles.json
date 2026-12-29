@@ -34,7 +34,8 @@
    "2026-12-28",
    "2026-12-29"
   ],
-  "new_in": []
+  "new_in": [],
+  "slide": "nsa-cnsa2-ecd1e25c.png"
  },
  {
   "id": "vodafone-breach",
@@ -385,6 +386,11 @@
     "url": "https://rcrwireless.com/",
     "label": "RCR Wireless",
     "specific": false
+   },
+   {
+    "url": "https://www.nokia.com/asset/215514/",
+    "label": "리포트 전문 (Nokia 제공)",
+    "specific": true
    }
   ],
   "companies": [],
@@ -394,7 +400,8 @@
   ],
   "new_in": [
    "2026-12-24"
-  ]
+  ],
+  "slide": "rcr-optical-43f42cf9.png"
  },
  {
   "id": "skylo-suntech",
@@ -1794,7 +1801,8 @@
   ],
   "new_in": [
    "2026-12-28"
-  ]
+  ],
+  "slide": "arxiv-oran-275dcfce.png"
  },
  {
   "id": "oran-energy",

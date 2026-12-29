@@ -118,6 +118,16 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             B.make_pages([issue("02", news())], s, [], cats, [], "2030-01-02")
 
+    def test_slide_summary_is_checked_and_linked(self):
+        s = {p: ["요약 문구"] for p in B.S.PARTS}
+        s |= {"title": "가", "original": "나", "meta": "다", "basis": "라", "figure": {"title": "마", "cells": [["1", "2", "3"]]}}
+        self.assertTrue(any("이미지" in b for b in B.check_slides({"x": s}, [{"id": "x"}], ["금지어"])))
+        self.assertTrue(any("비어" in b for b in B.check_slides({"x": {**s, "배경": []}}, [{"id": "x"}], ["금지어"])))
+        self.assertTrue(any("표현" in b for b in B.check_slides({"x": {**s, "현황": ["금지어"]}}, [{"id": "x"}], ["금지어"])))
+        self.assertNotEqual(B.S.file_name("x", s), B.S.file_name("x", {**s, "현황": ["다른 문구"]}))
+        self.assertIn("../assets/slides/x.png", B.slide_html({"slide": "x.png", "title": "가"}, "../"))
+        self.assertEqual(B.slide_html({"title": "가"}, ""), "")
+
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}
         self.assertEqual(len(B.check_notes([n], ["금지어"])), 2)

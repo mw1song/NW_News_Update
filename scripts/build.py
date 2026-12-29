@@ -17,6 +17,7 @@ from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parse as P  # noqa: E402
+import slides as S  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 e = html.escape
@@ -284,7 +285,7 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] else ""
     return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}>{head}<div>
 {org}<h3>{new}{e(s["title"])}</h3>
-<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>
+<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{slide_html(s, base)}
 <div class="links"><b>원문</b>{links_html(s)}</div>
 <div class="tags">{tags}</div>
 <div class="hist">실린 호 {hist}</div>
@@ -294,6 +295,30 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
 def in_cat(s, cid):
     """기본 분류이거나 함께 싣는 분류인지"""
     return cid == s["category"] or cid in s["also"]
+
+
+def check_slides(slides, curated, banned):
+    """백서 1장 요약의 항목·표현과 이미지가 최신인지 확인한다."""
+    bad, ids = [], {c["id"] for c in curated}
+    for sid, s in slides.items():
+        if sid not in ids:
+            bad.append(f"{sid}: stories.json 에 없는 요약")
+        lines = [t for p in S.PARTS for t in s.get(p, [])]
+        bad += [f"{sid}: '{p}' 항목이 비어 있음" for p in S.PARTS if not s.get(p)]
+        bad += [f"{sid}: 개조식이 아닌 문장 '{t}'" for t in lines if re.search(r"(?:다|[세어아해에예]요)(?:[.]|$)", t)]
+        bad += [f"{sid}: 쓰지 않기로 한 표현 '{m}'" for m in re.findall("|".join(banned), json.dumps(s, ensure_ascii=False))]
+        if all(s.get(p) for p in S.PARTS) and not (S.OUT / S.file_name(sid, s)).exists():
+            bad.append(f"{sid}: 이미지가 없거나 옛것. python scripts/slides.py 실행 필요")
+    return bad
+
+
+def slide_html(s, base):
+    """백서 1장 요약. 누르면 확대하고, 스크립트가 없으면 이미지 주소로 연다."""
+    if not s.get("slide"):
+        return ""
+    return (f'<a class="slide" href="{base}assets/slides/{s["slide"]}" aria-label="{e(s["title"])} 1장 요약 확대">'
+            f'<img src="{base}assets/slides/{s["slide"]}" width="1920" height="1080" loading="lazy" alt="{e(s["title"])} 1장 요약">'
+            '<span>1장 요약 확대</span></a>')
 
 
 def cat_page(s):
@@ -506,7 +531,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
          '<p><a href="index.html">메인으로 이동</a></p>'))
     pages["manifest.webmanifest"] = (ROOT / "templates" / "manifest.webmanifest").read_text(encoding="utf-8")
     core = ["./"] + [p for p in pages if not p.startswith("issues/")]
-    assets = sorted(f for f in (ROOT / "templates" / "assets").rglob("*") if f.is_file())
+    assets = sorted(f for f in (ROOT / "templates" / "assets").rglob("*") if f.is_file() and f.parent.name != "slides")  # 요약 이미지는 볼 때 저장
     core += ["assets/" + f.relative_to(ROOT / "templates" / "assets").as_posix() for f in assets]
     sw = (ROOT / "templates" / "sw.js").read_text(encoding="utf-8")
     seen = hashlib.md5((sw + "".join(pages.values())).encode() + b"".join(f.read_bytes() for f in assets))
@@ -582,9 +607,16 @@ def main():
     if bad:
         print("중단: config/stories.json 을 고친 뒤 다시 실행하세요. 사이트를 바꾸지 않았습니다.")
         sys.exit("\n".join("  - " + b for b in bad))
+    slides = S.entries()
+    bad = check_slides(slides, curated, overrides["notes_ban"])
+    if bad:
+        sys.exit("중단: config/slides.json 확인 필요. 사이트를 바꾸지 않았습니다.\n" + "\n".join("  - " + b for b in bad))
     last = issues[-1]  # 주식 표는 가장 최근 뉴스레터 기준
     issues = with_added(issues, curated)
     stories, log = merge(issues, cats, load("companies.json"), overrides, curated)
+    for s in stories:
+        if s["id"] in slides:
+            s["slide"] = S.file_name(s["id"], slides[s["id"]])
     stocks = []
     for it in last["items"]:
         if it["kind"] == "stocks":

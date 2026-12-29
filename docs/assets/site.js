@@ -90,6 +90,28 @@ groups.forEach((grp) => grp.querySelector("button").addEventListener("click", ()
   });
 }));
 
+// 백서 1장 요약: 누르면 화면에 맞춰 크게 띄우고, 이미지를 다시 누르면 원래 크기로 본다.
+const viewer = document.createElement("dialog");
+viewer.className = "viewer";
+viewer.setAttribute("aria-label", "1장 요약 확대 보기");
+viewer.innerHTML = '<button type="button">닫기</button><img alt="">';
+const big = viewer.querySelector("img");
+viewer.addEventListener("click", (ev) => {
+  if (ev.target !== big) return viewer.close();
+  const box = big.getBoundingClientRect(), x = (ev.clientX - box.left) / box.width, y = (ev.clientY - box.top) / box.height;
+  if (viewer.classList.toggle("full")) viewer.scrollTo(x * big.offsetWidth - innerWidth / 2, y * big.offsetHeight - innerHeight / 2);
+});
+viewer.addEventListener("close", () => viewer.classList.remove("full"));
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest(".slide");
+  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();
+  if (!viewer.isConnected) document.body.append(viewer);
+  big.src = a.href;
+  big.alt = a.querySelector("img").alt;
+  viewer.showModal();
+});
+
 // D-day는 접속한 날(한국 시간) 기준으로 계산하고, 끝난 일정은 숨긴다.
 document.querySelectorAll(".events").forEach((list) => {
   let shown = 0;
