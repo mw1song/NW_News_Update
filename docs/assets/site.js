@@ -74,6 +74,16 @@ update();
 showTarget();
 addEventListener("hashchange", showTarget);
 
+// 좁은 화면: 업체 메뉴를 눌러 펼친다.
+const sides = all(".side");
+sides.forEach((nav) => nav.querySelector("button").addEventListener("click", () => {
+  const open = !nav.classList.contains("open");
+  sides.forEach((x) => {
+    x.classList.toggle("open", x === nav && open);
+    x.querySelector("button").setAttribute("aria-expanded", x === nav && open);
+  });
+}));
+
 // D-day는 접속한 날(한국 시간) 기준으로 계산하고, 끝난 일정은 숨긴다.
 const today = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" }));
 document.querySelectorAll(".events").forEach((list) => {

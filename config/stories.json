@@ -1,5 +1,224 @@
 [
  {
+  "id": "skylo-suntech",
+  "kind": "news",
+  "category": "satellite",
+  "title": "Skylo, Suntech의 LTE·위성 겸용 위치추적기 인증",
+  "org": "",
+  "date": "2026-12-23",
+  "source": "Skylo 뉴스룸",
+  "author": "",
+  "links": [
+   [
+    "Skylo 뉴스룸",
+    "https://www.skylo.tech/newsroom/skylo-certifies-suntechs-st4315bn-hybrid-lte-ntn-satellite-tracker"
+   ]
+  ],
+  "match": [
+   "skylo-certifies-suntech"
+  ],
+  "by_url": true,
+  "points": [
+   "LTE Cat.M1·NB-IoT와 위성(NTN) 모뎀을 결합한 산업용 GPS 추적기 ST4315BN, Skylo 위성망 인증 완료",
+   "LTE가 끊기면 Skylo 상용 위성망으로 자동 전환, 4분 간격 위치 전송 지원",
+   "북미 화물 운송로·유전·광산 대상, CES 2027에서 시연 예정"
+  ],
+  "insight": "위성 연동 단말의 인증 확대로 지상망 음영 지역의 산업용 IoT 수요 흡수 전망",
+  "checked": true,
+  "image": {
+   "url": "https://cdn.prod.website-files.com/6a298ebef8689ee5ba0a5761/6b2c297186960062c75a02e8_Suntech%20PR%20Newsroom%20Graphic%20(Compressed).avif",
+   "page": "https://www.skylo.tech/newsroom/skylo-certifies-suntechs-st4315bn-hybrid-lte-ntn-satellite-tracker",
+   "credit": "Skylo 뉴스룸"
+  }
+ },
+ {
+  "id": "viavi-drone-uplink",
+  "kind": "news",
+  "category": "ran",
+  "title": "VIAVI, 드론의 상향링크 간섭을 줄이는 전력 제어 시뮬레이션 공개",
+  "org": "",
+  "date": "2026-12-21",
+  "source": "VIAVI 블로그",
+  "author": "",
+  "links": [
+   [
+    "VIAVI 블로그",
+    "https://blog.viavisolutions.com/2026/12/21/protecting-ground-users-from-drone-uplink-interference/"
+   ]
+  ],
+  "match": [
+   "protecting-ground-users-from-drone"
+  ],
+  "by_url": true,
+  "points": [
+   "드론은 여러 기지국에 신호가 닿아 간섭 증가, Nokia 측정 기준 100m 상공 드론의 간섭은 지상 사용자의 약 4배",
+   "24개 셀 가상망에서 드론 영상 전송 시 주변 셀의 배경 신호 3.0dB 상승",
+   "드론 송신 전력 제어 후 지상 사용자 속도 1.8Mbps에서 1.9Mbps로 개선(자체 시뮬레이션 결과)"
+  ],
+  "insight": "드론의 이동통신망 이용 확대 시 상향링크 간섭 관리가 운용 과제로 부상, 상용망 적용 전 가상망 검증 수요 확대 전망",
+  "checked": true
+ },
+ {
+  "id": "samsung-kddi-openran",
+  "kind": "news",
+  "category": "ran",
+  "title": "삼성전자, KDDI와 AI 기반 Open RAN 일본 전국 확대 협약",
+  "org": "",
+  "date": "2026-12-16",
+  "source": "삼성전자 뉴스룸",
+  "author": "",
+  "links": [
+   [
+    "삼성전자 뉴스룸",
+    "https://news.samsung.com/global/samsung-and-kddi-deepen-strategic-partnership-to-advance-ai-driven-network-evolution"
+   ]
+  ],
+  "match": [
+   "samsung-and-kddi-deepen"
+  ],
+  "by_url": true,
+  "points": [
+   "vRAN·가상화 코어·Massive MIMO 무선장비·운영 자동화 솔루션 일괄 공급",
+   "Intel Xeon 6 SoC 기반 신규 기지국 장비 XDU100을 옥외에 설치, 2027년 상용 구축 시작",
+   "AI RAN 기능으로 초기 상용 단계에서 상향 50%, 하향 30% 속도 향상 기대(삼성전자 발표 기준)"
+  ],
+  "insight": "범용 프로세서 기반 vRAN의 전국망 적용 사례, 실제 상용망의 속도 향상 폭이 타 통신사 확산의 판단 기준",
+  "checked": true,
+  "image": {
+   "url": "https://img.global.news.samsung.com/global/wp-content/uploads/2026/12/15110420/Samsung-Network-Solutions-AI-native-Open-RAN_Thumb932.jpg",
+   "page": "https://news.samsung.com/global/samsung-and-kddi-deepen-strategic-partnership-to-advance-ai-driven-network-evolution",
+   "credit": "삼성전자 뉴스룸"
+  }
+ },
+ {
+  "id": "aws-open-telco",
+  "kind": "news",
+  "category": "telco",
+  "title": "AWS, 통신 특화 공개 AI 모델 'Open Telco'의 Trainium 칩 지원 공개",
+  "org": "",
+  "date": "2026-12-15",
+  "source": "AWS 블로그",
+  "author": "",
+  "links": [
+   [
+    "AWS 블로그",
+    "https://aws.amazon.com/blogs/industries/fine-tuning-and-serving-open-telco-otel-models-on-aws-trainium/"
+   ]
+  ],
+  "match": [
+   "open-telco-otel-models-on-aws-trainium"
+  ],
+  "by_url": true,
+  "points": [
+   "AT&T가 업계·학계와 개발한 Open Telco 모델의 미세조정·추론에 AWS Trainium 사용 가능",
+   "Open Telco 1.0·2.0 누적 내려받기 6천만 회 이상, 45개 이상 모델 공개",
+   "3GPP·GSMA·O-RAN 자료 학습으로 언어 모델 정답률 3.3~9.4%p 향상(Open Telco 논문 기준)"
+  ],
+  "insight": "통신사가 업무별 소형 특화 모델과 칩을 골라 쓰는 흐름 확대, AI 운영 비용 절감이 도입의 핵심 기준",
+  "checked": true,
+  "image": {
+   "url": "https://d2908q01vomqb2.cloudfront.net/c5b76da3e608d34edb07244cd9b875ee86906328/2026/12/14/INDTELECOM-2-featured-image-1121x630.png",
+   "page": "https://aws.amazon.com/blogs/industries/fine-tuning-and-serving-open-telco-otel-models-on-aws-trainium/",
+   "credit": "AWS 블로그"
+  }
+ },
+ {
+  "id": "amazon-leo-blueorigin",
+  "kind": "news",
+  "category": "satellite",
+  "title": "Amazon, 차세대 Leo 위성 5천 기 이상 발사 위해 Blue Origin과 120회 계약",
+  "org": "",
+  "date": "2026-12-03",
+  "source": "Amazon 뉴스룸",
+  "author": "",
+  "links": [
+   [
+    "Amazon 뉴스룸",
+    "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal"
+   ]
+  ],
+  "match": [
+   "amazon-leo-blue-origin-launch-deal"
+  ],
+  "by_url": true,
+  "points": [
+   "New Glenn 로켓 120회 추가 발사 계약, 2029년 발사 시작 예정",
+   "2세대 위성망 7천 기 이상으로 확대, 휴대전화에 직접 연결하는 D2D 위성 포함",
+   "기존 확보한 100회 이상의 발사 계약에 추가, 전체 발사 물량 두 배 이상 확대"
+  ],
+  "insight": "저궤도 위성의 휴대전화 직접통신 경쟁에 Amazon 참여 본격화, 발사 능력 확보가 서비스 시점의 핵심 변수",
+  "checked": true,
+  "image": {
+   "url": "https://assets.aboutamazon.com/dims4/default/131277e/2147483647/strip/true/crop/2000x1000+0+0/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F52%2Fbe%2F292164004366af06a819eb82201b%2Famazon-leo-blue-origin-hero-amazon-news-nb-120326.jpg",
+   "page": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal",
+   "credit": "Amazon 뉴스룸"
+  }
+ },
+ {
+  "id": "nvidia-aerial-sense",
+  "kind": "news",
+  "category": "ran",
+  "title": "NVIDIA, 5G 신호로 사물을 감지하는 공개 소프트웨어 'Aerial Sense' 발표",
+  "org": "",
+  "date": "2026-12-01",
+  "source": "NVIDIA 블로그",
+  "author": "",
+  "links": [
+   [
+    "NVIDIA 블로그",
+    "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/"
+   ]
+  ],
+  "match": [
+   "wireless-networks-physical-ai"
+  ],
+  "by_url": true,
+  "points": [
+   "별도 레이더 없이 5G·6G 신호로 사물 탐지·추적·위치 파악, 개발 도구와 데이터 공개",
+   "Booz Allen, 정부 현장 10곳에서 5G·센싱·AI 연산을 함께 처리하는 AI-RAN 시범 운영",
+   "T-Mobile·Nokia, 미국 축구 경기장 주차 관리에 AI-RAN 기반 영상 분석 시범 적용"
+  ],
+  "insight": "통신망이 센싱·AI 연산을 함께 제공하는 구조로 확장, 통신 품질을 유지하며 동시 처리하는지가 상용화 관건",
+  "checked": true,
+  "image": {
+   "url": "https://blogs.nvidia.com/wp-content/uploads/2026/12/NVIDIA-Wireless-Networks-Physical-AI.jpg",
+   "page": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
+   "credit": "NVIDIA 블로그"
+  }
+ },
+ {
+  "id": "qualcomm-starlink-5g",
+  "kind": "news",
+  "category": "ran",
+  "title": "SpaceX, Starlink Mobile 미국 전국 5G 지상망에 Qualcomm 플랫폼 선정",
+  "org": "",
+  "date": "2026-11-04",
+  "source": "Qualcomm 뉴스룸",
+  "author": "",
+  "links": [
+   [
+    "Qualcomm 뉴스룸",
+    "https://www.qualcomm.com/news/releases/2026/11/spacex-selects-qualcomm-to-accelerate-starlink-mobile-s-nationwi"
+   ]
+  ],
+  "match": [
+   "spacex-selects-qualcomm"
+  ],
+  "by_url": true,
+  "points": [
+   "기지국용 Dragonwing QRU100·QDU100 플랫폼과 L1 소프트웨어 공급",
+   "64T64R Massive MIMO 무선장비 적용, 용량과 주파수 효율 개선 목표",
+   "2027년 전국 구축 시작, 다년 계약으로 수만 개 기지국 설치 계획"
+  ],
+  "insight": "위성 사업자의 지상 5G망 진출로 미국 이동통신 경쟁 구도 변화 가능성, 기지국 칩 공급사 다변화 사례",
+  "checked": true,
+  "image": {
+   "url": "https://s7d1.scene7.com/is/image/dmqualcommprod/SpaceXAnnouncement?wid=814",
+   "page": "https://www.qualcomm.com/news/releases/2026/11/spacex-selects-qualcomm-to-accelerate-starlink-mobile-s-nationwi",
+   "credit": "Qualcomm 뉴스룸"
+  }
+ },
+ {
   "id": "fcc-dish-payout",
   "kind": "news",
   "category": "telco",

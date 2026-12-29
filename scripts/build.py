@@ -310,7 +310,30 @@ def events_html(events):
     ) + '</ol><p class="empty" data-noevents hidden>예정된 일정 없음</p>'
 
 
-def make_pages(issues, stories, events, cats, stocks, stock_day):
+def side_groups(conf, companies):
+    """좌우 메뉴의 업체 묶음. 오른쪽은 매출이 큰 순서, 매출 비공개는 맨 뒤."""
+    r = conf["right"]
+    ranked = sorted(r["revenue"], key=lambda c: -(r["revenue"][c] or 0))
+    left, right = [(g["name"], g["companies"]) for g in conf["left"]], [(r["name"], ranked)]
+    names = [c for _, cs in left + right for c in cs]
+    wrong = sorted({c for c in names if c not in companies or names.count(c) > 1} | (set(companies) - set(names)))
+    if wrong:
+        raise ValueError(f"config/sidebar.json 과 companies.json 의 업체가 맞지 않습니다: {', '.join(wrong)}")
+    return left, right
+
+
+def side_html(sid, title, note, groups, n, base, current):
+    body = "".join(
+        (f"<h3>{e(g)}</h3>" if len(groups) > 1 else "") + "<ul>" + "".join(
+            f'<li><a href="{base}company/{slug(c)}.html"{" aria-current=page" if c == current else ""}'
+            f'{"" if n.get(c) else " class=none"}><span>{e(c)}</span><b>{n.get(c, 0)}</b></a></li>' for c in cs) + "</ul>"
+        for g, cs in groups)
+    return (f'<nav class="side" id="{sid}" aria-label="{e(title)}"><button type="button" aria-expanded="false" '
+            f'aria-controls="{sid}-list">{e(title)}</button><div id="{sid}-list"><h2>{e(title)}</h2>'
+            f'{f"<p>{e(note)}</p>" if note else ""}{body}</div></nav>')
+
+
+def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
     latest = issues[-1]["date"]
     menu = [(c["id"], c["name"]) for c in cats]
     if any(s["category"] == "etc" for s in stories):
@@ -329,10 +352,15 @@ def make_pages(issues, stories, events, cats, stocks, stock_day):
           f'{md(d) if n else kdate(d)}</button>' for n, d in enumerate(days))
     tabs = "".join(f'<button type="button" data-period="{k}" data-days="{n}" '
                    f'aria-pressed="{"true" if k == "day" else "false"}">{name}</button>' for k, name, n in PERIODS)
+    by = {}
+    for s in stories:
+        for c in s["companies"]:
+            by.setdefault(c, []).append(s)
+    n_by = {c: len(xs) for c, xs in by.items()}
     layout = Template((ROOT / "templates" / "page.html").read_text(encoding="utf-8"))
     pages = {}
 
-    def page(path, title, content, current="", hero=""):
+    def page(path, title, content, current="", hero="", company=""):
         base = "../" * path.count("/")
         band = "".join(
             f'<div class="cell" style="--n:{max(count[cid]["day"], 1)}"'
@@ -349,7 +377,9 @@ def make_pages(issues, stories, events, cats, stocks, stock_day):
                                  ("issues", "issues/index.html", "지난 호"),
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
-            title=e(title), base=base, band=band, nav=nav, hero=hero, content=content,
+            title=e(title), base=base,
+            left=side_html("side-left", "통신사·장비사", "", side[0], n_by, base, company) if side[0] else "",
+            right=side_html("side-right", "파트너사·업체", "최근 연간 매출순", side[1], n_by, base, company) if side[1] else "", band=band, nav=nav, hero=hero, content=content,
             latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates,
             new_all=new_all[latest], new_counts=e(json.dumps(new_all, separators=(",", ":"))),
             new_current=" aria-current=page" if current == "new" else "")
@@ -412,12 +442,11 @@ def make_pages(issues, stories, events, cats, stocks, stock_day):
          simple("일정", "지난 일정은 자동 숨김", events_html(events)), "events")
 
     # 기업별
-    by = {}
-    for s in stories:
-        for c in s["companies"]:
-            by.setdefault(c, []).append(s)
+    for g in (*side[0], *side[1]):
+        for c in g[1]:
+            by.setdefault(c, [])  # 아직 기사가 없는 업체도 메뉴에서 열 수 있게 한다
     for c, xs in by.items():
-        page(f"company/{slug(c)}.html", c, simple(c, f"기사 {len(xs)}건", feed(xs, "../", latest)), "company")
+        page(f"company/{slug(c)}.html", c, simple(c, f"기사 {len(xs)}건", feed(xs, "../", latest)), "company", company=c)
     lst = "".join(f'<li><a href="{slug(c)}.html">{e(c)}</a> <b>{len(xs)}</b></li>'
                   for c, xs in sorted(by.items(), key=lambda kv: kv[0].lower()))
     page("company/index.html", "기업별",
@@ -453,7 +482,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day):
     page("offline.html", "연결 없음", simple("연결 없음", "저장되지 않은 화면. 인터넷 연결 후 재시도",
          '<p><a href="index.html">메인으로 이동</a></p>'))
     pages["manifest.webmanifest"] = (ROOT / "templates" / "manifest.webmanifest").read_text(encoding="utf-8")
-    core = ["./"] + [p for p in pages if not p.startswith(("company/", "issues/"))]
+    core = ["./"] + [p for p in pages if not p.startswith("issues/")]
     assets = sorted(f for f in (ROOT / "templates" / "assets").rglob("*") if f.is_file())
     core += ["assets/" + f.relative_to(ROOT / "templates" / "assets").as_posix() for f in assets]
     sw = (ROOT / "templates" / "sw.js").read_text(encoding="utf-8")
@@ -543,7 +572,8 @@ def main():
                 log[last["date"]]["text"].append(("주식 뉴스", it["title"], it["body"]))
     # 목록에 없는 카테고리는 뒤에 붙인다
     menu_cats = sorted(cats, key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
-    pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks, last["date"])
+    pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks, last["date"],
+                       side_groups(load("sidebar.json"), load("companies.json")))
     data = json.dumps([{k: v for k, v in s.items() if k != "hold"} for s in stories],
                       ensure_ascii=False, indent=1)
 

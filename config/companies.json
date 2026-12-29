@@ -3,7 +3,7 @@
   "TSMC": ["TSMC"],
   "Vodafone": ["Vodafone"],
   "Airtel": ["Airtel"],
-  "Amazon": ["Amazon", "아마존"],
+  "Amazon": ["Amazon", "아마존", "AWS"],
   "AST SpaceMobile": ["AST SpaceMobile", "AST"],
   "AT&T": ["AT&T"],
   "Bouygues Telecom": ["Bouygues"],
@@ -36,9 +36,10 @@
   "SoftBank": ["SoftBank", "소프트뱅크"],
   "KDDI": ["KDDI"],
   "NTT Docomo": ["NTT Docomo", "NTT도코모"],
-  "SpaceX": ["SpaceX", "스페이스X"],
+  "SpaceX": ["SpaceX", "스페이스X", "Starlink", "스타링크"],
   "T-Mobile": ["T-Mobile"],
   "Telefónica": ["Telefónica", "Telefonica"],
   "Verizon": ["Verizon"],
+  "Keysight": ["Keysight", "키사이트"],
   "VIAVI": ["VIAVI"]
 }
