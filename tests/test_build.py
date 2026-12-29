@@ -66,6 +66,21 @@ class Tests(unittest.TestCase):
         s, _ = B.merge([issue("02", row)], cats, {}, {"hide": [], "allow": []}, [note("x", "가나사"), note("y", "다라사")])
         self.assertEqual({x["id"] for x in s}, {"x", "y"})
 
+    def test_story_added_by_url(self):
+        cats = B.load("categories.json")["categories"]
+        n = {"id": "x", "kind": "news", "category": "ran", "title": "가나사", "date": "2030-01-02", "source": "매체",
+             "links": [], "match": ["가나사"], "points": ["가", "나", "다"], "insight": "라", "added": "2030-01-03"}
+        issues = B.with_added([issue("02", ""), issue("04", news())], [n])
+        self.assertEqual([i["date"] for i in issues], ["2030-01-02", "2030-01-03", "2030-01-04"])
+        s, log = B.merge(issues, cats, {}, {"hide": [], "allow": []}, [n])
+        self.assertEqual([x["issues"] for x in s], [["2030-01-03", "2030-01-04"]])
+        self.assertTrue(B.is_new(s[0], "2030-01-03"))
+        self.assertFalse(B.is_new(s[0], "2030-01-04"))
+        pages = B.make_pages(issues[:2], s, [], cats, [], "2030-01-02")
+        self.assertIn("가나사", pages["index.html"])
+        self.assertTrue(B.report(issues[1], log["2030-01-03"]))
+        self.assertTrue(B.check_notes([{**n, "added": "1/3"}], ["금지어"]))
+
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}
         self.assertEqual(len(B.check_notes([n], ["금지어"])), 2)

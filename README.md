@@ -14,6 +14,10 @@ python scripts/build.py --add "뉴스레터.html"
 
 `docs/index.html`을 더블클릭하면 올리기 전에 미리 볼 수 있습니다.
 
+## URL로 기사 추가
+
+`config/stories.json`에 기사를 넣고 `added`에 추가한 날짜(YYYY-MM-DD)를 적습니다. 그 날짜의 NEW 기사로 나오며, 뉴스레터가 없는 날도 됩니다. 이후 뉴스레터에 같은 기사가 실리면 `match`로 연결되어 한 건으로 합쳐집니다.
+
 ## 폴더
 
 | 폴더 | 내용 | 공개 저장소 |

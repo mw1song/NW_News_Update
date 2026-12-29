@@ -36,6 +36,48 @@
   "new_in": []
  },
  {
+  "id": "softbank-starlink-v2",
+  "kind": "news",
+  "category": "satellite",
+  "title": "SoftBank, SpaceX와 Starlink Mobile V2 도입 계약… 일본 이통 3사 D2D 경쟁 본격화",
+  "org": "",
+  "date": "2026-12-27",
+  "source": "전자신문",
+  "author": "박준호 기자",
+  "insight": "3사가 같은 위성망을 쓰는 구도로, 출시 시점·지원 단말·요금이 차별화 요소로 부상 전망",
+  "points": [
+   "2세대 위성 처리량 1세대의 약 20배, 고속 데이터통신 우선 제공 후 음성통화·IoT 직접통신 순차 지원 계획",
+   "KDDI 2027년, NTT도코모 2028년 V2 서비스 목표로 일본 이통 3사 모두 도입 계획 공개",
+   "국내는 D2D 서비스 부재, 도입 시 주파수 이용과 사업 허가 등 제도 검토 선행 필요"
+  ],
+  "body": "2세대 위성 처리량 1세대의 약 20배, 고속 데이터통신 우선 제공 후 음성통화·IoT 직접통신 순차 지원 계획 KDDI 2027년, NTT도코모 2028년 V2 서비스 목표로 일본 이통 3사 모두 도입 계획 공개 국내는 D2D 서비스 부재, 도입 시 주파수 이용과 사업 허가 등 제도 검토 선행 필요",
+  "day": "2026-12-27",
+  "links": [
+   {
+    "url": "https://www.etnews.com/20261227000094",
+    "label": "전자신문",
+    "specific": true
+   }
+  ],
+  "companies": [
+   "SoftBank",
+   "KDDI",
+   "NTT Docomo",
+   "SpaceX"
+  ],
+  "issues": [
+   "2026-12-29"
+  ],
+  "new_in": [
+   "2026-12-29"
+  ],
+  "image": {
+   "url": "https://img.etnews.com/news/article/2026/12/27/news-p.v1.20261227.f04a2bdda1ef485d8e6774fadca539eb_P1.png",
+   "page": "https://www.etnews.com/20261227000094",
+   "credit": "전자신문 (사진=소프트뱅크)"
+  }
+ },
+ {
   "id": "vodafone-breach",
   "kind": "news",
   "category": "telco",

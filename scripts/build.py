@@ -82,6 +82,8 @@ def check_notes(curated, banned):
         if c["id"] in seen:
             bad.append(f"{c['id']}: id 중복")
         seen.add(c["id"])
+        if "added" in c and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["added"]):
+            bad.append(f"{c['id']}: added 는 YYYY-MM-DD 로 적습니다")
         if len(c["points"]) != 3 or not all(c["points"]) or not c["insight"]:
             bad.append(f"{c['id']}: 핵심 요약 3개와 시사점이 필요합니다")
         bad += [f"{c['id']}: 개조식이 아닌 문장 '{t}'" for t in [*c["points"], c["insight"]]
@@ -110,12 +112,29 @@ def from_note(c, companies):
     return s
 
 
+def with_added(issues, curated):
+    """URL로 직접 추가한 기사(added)의 날짜에 뉴스레터가 없으면 빈 호를 만들어 날짜를 고를 수 있게 한다."""
+    have = {i["date"] for i in issues}
+    extra = {c["added"] for c in curated if c.get("added")} - have
+    return sorted(issues + [{"date": d, "items": [], "blocked": [], "warnings": [], "held": []} for d in extra],
+                  key=lambda i: i["date"])
+
+
 def merge(issues, cats, companies, overrides, curated=()):
     stories, log = [], {}
     notes = {c["id"]: from_note(c, companies) for c in curated}
     for iss in issues:
         d = iss["date"]
         st = log[d] = {"text": [], "new": [], "merged": [], "hold": [], "warnings": iss["warnings"]}
+        for c in curated:
+            s = notes[c["id"]]
+            if c.get("added") == d and d not in s["issues"]:
+                if not s["issues"]:
+                    stories.append(s)
+                    st["new"].append(s["title"])
+                    st["text"].append(("새 본문", s["title"], " / ".join(s["points"])))
+                s["issues"].append(d)
+                s["new_in"].append(d)
         for it in iss["items"]:
             if it["kind"] not in FEEDS:
                 continue
@@ -291,7 +310,7 @@ def events_html(events):
     ) + '</ol><p class="empty" data-noevents hidden>예정된 일정 없음</p>'
 
 
-def make_pages(issues, stories, events, cats, stocks):
+def make_pages(issues, stories, events, cats, stocks, stock_day):
     latest = issues[-1]["date"]
     menu = [(c["id"], c["name"]) for c in cats]
     if any(s["category"] == "etc" for s in stories):
@@ -380,7 +399,7 @@ def make_pages(issues, stories, events, cats, stocks):
             rows = "".join(
                 f'<tr><th scope="row">{e(s["title"])}</th><td>{e(s["body"])}</td>'
                 f'<td>{e(s["source"])}<br><time>{e(s["date"])}</time></td></tr>' for s in stocks)
-            body = (f'<section data-issue="{latest}"><h2>주요 기업 소식</h2><p class="note">{kdate(latest)} 호 기준</p>'
+            body = (f'<section data-issue="{stock_day}"{"" if stock_day == latest else " hidden"}><h2>주요 기업 소식</h2><p class="note">{kdate(stock_day)} 호 기준</p>'
                     f'<div class="scroll"><table><thead><tr><th>기업</th><th>내용</th><th>출처</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div></section><section><h2>실적</h2>{body}</section>')
         page(f"category/{cid}.html", n, simple(n, f"기사 {count[cid]['day']}건", body)
@@ -511,8 +530,9 @@ def main():
     if bad:
         print("중단: config/stories.json 을 고친 뒤 다시 실행하세요. 사이트를 바꾸지 않았습니다.")
         sys.exit("\n".join("  - " + b for b in bad))
+    last = issues[-1]  # 주식 표는 가장 최근 뉴스레터 기준
+    issues = with_added(issues, curated)
     stories, log = merge(issues, cats, load("companies.json"), overrides, curated)
-    last = issues[-1]
     stocks = []
     for it in last["items"]:
         if it["kind"] == "stocks":
@@ -523,7 +543,7 @@ def main():
                 log[last["date"]]["text"].append(("주식 뉴스", it["title"], it["body"]))
     # 목록에 없는 카테고리는 뒤에 붙인다
     menu_cats = sorted(cats, key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
-    pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks)
+    pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks, last["date"])
     data = json.dumps([{k: v for k, v in s.items() if k != "hold"} for s in stories],
                       ensure_ascii=False, indent=1)
 
@@ -540,7 +560,7 @@ def main():
     (ROOT / "reports").mkdir(exist_ok=True)
     for i in issues:
         (ROOT / "reports" / f"{i['date']}.txt").write_text(report(i, log[i["date"]]), encoding="utf-8")
-    print(report(last, log[last["date"]]))
+    print(report(issues[-1], log[issues[-1]["date"]]))
     print(f"완료: {len(issues)}개 호, 기사 {len(stories)}건, 페이지 {len(pages) - 1}개. 제외 문장 검사 통과.")
 
 
