@@ -97,6 +97,7 @@ figcaption{font-size:.8125rem;line-height:1.5;color:var(--muted);margin-top:5px}
 .links b{color:var(--muted);font-weight:400}.nolink,.hist{color:var(--muted)}
 .tags{gap:6px}.tags:empty{display:none}
 .tags a{background:#e1eafa;color:var(--navy);text-decoration:none;padding:2px 10px;border-radius:99px}.tags a:hover{background:#c8d9f6}
+.tags .cat{background:var(--navy);color:#fff}.tags .cat:hover{background:#28569f}
 .hist a{color:inherit}
 .brief{padding:14px 0}.brief h3{font-size:1rem}
 

@@ -20,7 +20,7 @@ python scripts/build.py --add "뉴스레터.html"
 
 ## 상단 분류
 
-`config/categories.json`에서 관리합니다. 뉴스레터의 분야명에 `keywords`가 있으면 자동으로 들어가고, `stories.json`으로 정리하는 기사는 `category`에 id를 적습니다.
+`config/categories.json`에서 관리합니다. 뉴스레터의 분야명에 `keywords`가 있으면 자동으로 들어가고, `stories.json`으로 정리하는 기사는 `category`에 id를 적습니다. 다른 분류에도 함께 실으려면 `"also": ["products"]`처럼 더합니다. 여러 분류에 실려도 전체 NEW 수에는 한 번만 셉니다.
 
 - `products` 파트너사 제품·기술: 파트너사의 신제품, 기술 공개, 상용화
 - `shows` 업계·파트너사 이벤트: 행사 발표·참가 소식. 뉴스레터의 예정 일정도 함께 표시하고 숫자에 더합니다.

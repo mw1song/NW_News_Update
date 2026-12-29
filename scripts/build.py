@@ -31,17 +31,18 @@ def load(name):
 # ---------- 분류·병합 ----------
 
 def categorize(it, cats, warnings):
+    """분류 id 목록. 첫 번째가 기본 분류이고, 나머지는 함께 싣는 분류다."""
     if it["kind"] == "people":
-        return "people"
+        return ["people"]
     if it["kind"] in ("earnings", "stocks"):
-        return "market"
+        return ["market"]
     if it["kind"] == "papers":
-        return "papers"
-    for c in cats:
-        if any(k in it["field"] for k in c["keywords"]):
-            return c["id"]
+        return ["papers"]
+    hits = [c for c in cats if any(k in it["field"] for k in c["keywords"])]
+    if hits:
+        return [c["id"] for c in hits if not c.get("last")][:1] + [c["id"] for c in hits if c.get("last")]
     warnings.append(f"미분류 분야명 '{it['field']}' → 기타: {it['title']}")
-    return "etc"
+    return ["etc"]
 
 
 def tag_companies(text, companies):
@@ -101,6 +102,7 @@ def matches(c, it):
 
 def from_note(c, companies):
     s = {k: c.get(k, "") for k in ("id", "kind", "category", "title", "org", "date", "source", "author", "insight")}
+    s["also"] = c.get("also", [])
     s["points"] = c["points"]
     s["body"] = " ".join(c["points"])
     s["day"] = P.iso_start(c["date"])
@@ -159,7 +161,7 @@ def merge(issues, cats, companies, overrides, curated=()):
                 st["hold"].append((it["title"], it["hold"]))
                 continue
             st["warnings"].append(f"요약 작성 필요: {it['title']}")
-            it["category"] = categorize(it, cats, st["warnings"])
+            it["category"], *it["also"] = categorize(it, cats, st["warnings"])
             it["companies"] = tag_companies(" ".join((it["org"], it["title"], it["body"])), companies)
             if it["kind"] == "people" and not tag_companies(it["title"], companies):
                 # 제목만 봐도 어느 회사 소식인지 알 수 있게 한다
@@ -276,7 +278,8 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
     if brief:
         return (f'<li class="story brief"{attr}>{head}<div><h3><a href="{base}category/{cat_page(s)}#{s["id"]}">'
                 f'{e(s["title"])}</a> {new}</h3></div></li>')
-    tags = "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
+    tags = "".join(f'<a class="cat" href="{base}category/{c}.html">{e(n)}</a>' for c, n in s["labels"])
+    tags += "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
     hist = "".join(f'<a href="{base}issues/{d}.html">{md(d)}</a>' for d in s["issues"])
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] else ""
     return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}>{head}<div>
@@ -286,6 +289,11 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
 <div class="tags">{tags}</div>
 <div class="hist">실린 호 {hist}</div>
 </div></li>'''
+
+
+def in_cat(s, cid):
+    """기본 분류이거나 함께 싣는 분류인지"""
+    return cid == s["category"] or cid in s["also"]
 
 
 def cat_page(s):
@@ -342,13 +350,19 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
     menu += EXTRA + [(c["id"], c["name"]) for c in cats if c.get("last")]
     plan = {c["id"] for c in cats if c.get("plan")}  # 예정 일정도 함께 보여주고 세는 분류
     ends = [x["end"] for x in events]
+    names = dict(menu)
+    for s in stories:
+        wrong = {s["category"], *s["also"]} - set(names)
+        if wrong or s["category"] in s["also"]:
+            raise ValueError(f"{s['id']}: 분류 id 가 없거나 겹칩니다: {', '.join(wrong or s['also'])}")
+        s["labels"] = [(c, names[c]) for c in (s["category"], *s["also"])]
     coming = {cid: sum(x >= latest for x in ends) if cid in plan else 0 for cid, _ in menu}
     days = [i["date"] for i in reversed(issues[-DAYS:])]
-    counts = {cid: {d: {k: sum(s["category"] == cid and in_period(s, d, n) for s in stories)
+    counts = {cid: {d: {k: sum(in_cat(s, cid) and in_period(s, d, n) for s in stories)
                         for k, _, n in PERIODS}
-                    | {"new": sum(s["category"] == cid and is_new(s, d) for s in stories)} for d in days}
+                    | {"new": sum(in_cat(s, cid) and is_new(s, d) for s in stories)} for d in days}
               for cid, _ in menu}
-    new_all = {d: sum(c[d]["new"] for c in counts.values()) for d in days}
+    new_all = {d: sum(is_new(s, d) for s in stories) for d in days}  # 여러 분류에 실려도 한 번만 센다
     count = {cid: c[latest] for cid, c in counts.items()}
     dates = "".join(
         ('<span class="lbl">지난 날짜</span>' if n == 1 else "")
@@ -413,7 +427,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
         news += f'<div data-issue="{d}"{off}>{body}</div>'
     blocks = ""
     for cid, n in menu:
-        xs = [s for s in stories if s["category"] == cid]
+        xs = [s for s in stories if in_cat(s, cid)]
         if xs:
             blocks += (f'<section data-block><h2><a href="category/{cid}.html">{e(n)}</a></h2>'
                        f'{feed(xs, "", latest, top=3, brief=True, period=True, skips=skips)}</section>')
@@ -427,7 +441,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
 
     # 카테고리
     for cid, n in menu:
-        xs = [s for s in stories if s["category"] == cid]
+        xs = [s for s in stories if in_cat(s, cid)]
         body = feed(xs, "../", latest, period=True)
         if cid == "market" and stocks:
             rows = "".join(
@@ -583,7 +597,7 @@ def main():
     menu_cats = sorted(cats, key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
     pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks, last["date"],
                        side_groups(load("sidebar.json"), load("companies.json")))
-    data = json.dumps([{k: v for k, v in s.items() if k != "hold"} for s in stories],
+    data = json.dumps([{k: v for k, v in s.items() if k not in ("hold", "labels")} for s in stories],
                       ensure_ascii=False, indent=1)
 
     leaks = find_leaks({**pages, "data": data}, [b for i in issues for b in i["blocked"]])

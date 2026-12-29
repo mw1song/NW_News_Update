@@ -9,6 +9,7 @@
   "source": "미국 NSA",
   "author": "지침",
   "insight": "미국 국가안보 시스템 대상이나 민간 통신 장비에도 참고 기준, 교체 주기를 고려한 단계적 전환이 과제",
+  "also": [],
   "points": [
    "미국 NSA의 국가안보 시스템용 암호 양자내성암호 전환 지침",
    "2027년 1월 1일부터 국가안보 시스템용 신규 도입 장비에 적용",
@@ -45,6 +46,7 @@
   "source": "The Guardian / Clash Report",
   "author": "",
   "insight": "침해 탐지·통지 속도와 고객 정보 접근 통제의 중요성 확대 전망",
+  "also": [],
   "points": [
    "12월 22일 일부 시스템 무단 접근 발생, 영향 고객 2만 5천 명 미만",
    "해당 시스템 차단 및 고객 개별 통지, 통신 서비스 영향 없음",
@@ -91,6 +93,7 @@
   "source": "연합뉴스",
   "author": "송정은·김민지 기자",
   "insight": "AI 가속기 수요가 GPU에서 맞춤형 반도체(ASIC)로 확대, HBM 가격 강세로 AI 인프라 비용 상승 가능성",
+  "also": [],
   "points": [
    "옴디아, HBM 수요 중 엔비디아 비중 2025년 71% → 2026년 57% → 2027년 43% 전망",
    "SK하이닉스, HBM4E 8단 개발 완료 및 양산 시작 발표",
@@ -134,6 +137,7 @@
   "source": "전자신문",
   "author": "박준호 기자",
   "insight": "3사가 같은 위성망을 쓰는 구도로, 출시 시점·지원 단말·요금이 차별화 요소로 부상 전망",
+  "also": [],
   "points": [
    "2세대 위성 처리량 1세대의 약 20배, 고속 데이터통신 우선 제공 후 음성통화·IoT 직접통신 순차 지원 계획",
    "KDDI 2027년, NTT도코모 2028년 V2 서비스 목표로 일본 이통 3사 모두 도입 계획 공개",
@@ -176,6 +180,7 @@
   "source": "The Motley Fool",
   "author": "Adam Levy / Dave Kovaleski",
   "insight": "AI 반도체 설계·생산의 소수 기업 집중 지속, 생산 능력 배분이 통신용 AI 장비 도입 일정의 변수",
+  "also": [],
   "points": [
    "12월 24일 종가 기준 시가총액 Broadcom 1조 9,100억 달러, TSMC 1조 8,100억 달러",
    "Broadcom, 주요 AI 개발사 5곳에 맞춤형 반도체 공급",
@@ -207,6 +212,7 @@
   "source": "The Motley Fool / 24/7 Wall St.",
   "author": "",
   "insight": "메모리 가격 상승이 단말 제조사 수익성 압박, AI 투자 속도에 대한 신중론 확대 가능성",
+  "also": [],
   "points": [
    "Apple 2026 회계연도 매출 4,788억 3천만 달러(+15.1%), 주가 연초 대비 26.8% 상승",
    "Apple, 메모리 가격 상승 속 매출총이익률 45~46% 제시",
@@ -238,6 +244,7 @@
   "source": "Emergent / Bloomberg",
   "author": "",
   "insight": "AI 칩 공급망의 지역별 분리 가속, 지역 간 하드웨어·소프트웨어 호환성이 과제로 부상",
+  "also": [],
   "points": [
    "MiniMax·알리바바·텐센트, 2027년 AI 투자를 중국산 칩 중심으로 전환 중(블룸버그 보도)",
    "화웨이, Ascend 950DT 슈퍼노드 2026년 말~2027년 초 대규모 공급 계획",
@@ -276,6 +283,7 @@
   "source": "ETTelecom / The New Indian Express",
   "author": "ETTelecom Desk / PTI",
   "insight": "국영 통신사의 민간 업계 출신 최고경영자 영입, 4G·5G 구축 속도와 경영 효율화가 평가 기준",
+  "also": [],
   "points": [
    "인도 내각인사위원회, Tarun Chhabra를 BSNL 회장 겸 대표(CMD)로 승인",
    "2027년 1월 1일 취임, 임기 3년",
@@ -324,6 +332,7 @@
   "source": "TelecomTV",
   "author": "Anne Morris",
   "insight": "AI 위임과 사람 승인 범위의 구분 필요, 사전 검증·되돌리기 절차가 자율 운용의 기본 요건",
+  "also": [],
   "points": [
    "STL Partners, 2027년 통신사 내부 AI 에이전트 실수로 첫 망 장애 발생 전망",
    "AI에 망 변경을 맡기는 사례 증가, 안전장치는 속도에 미달 지적",
@@ -363,6 +372,7 @@
   "source": "RCR Wireless",
   "author": "리포트",
   "insight": "망 설계 시 용량과 함께 트래픽 형태 변화 고려 필요, 데이터센터·통신망 광전송 기술의 접근",
+  "also": [],
   "points": [
    "하이퍼스케일러·통신사의 광네트워크 확장을 다룬 리포트",
    "기존 클라우드와 다른 AI 작업의 트래픽 특성에 주목",
@@ -396,6 +406,9 @@
   "source": "Skylo 뉴스룸",
   "author": "",
   "insight": "위성 연동 단말의 인증 확대로 지상망 음영 지역의 산업용 IoT 수요 흡수 전망",
+  "also": [
+   "products"
+  ],
   "points": [
    "LTE Cat.M1·NB-IoT와 위성(NTN) 모뎀을 결합한 산업용 GPS 추적기 ST4315BN, Skylo 위성망 인증 완료",
    "LTE가 끊기면 Skylo 상용 위성망으로 자동 전환, 4분 간격 위치 전송 지원",
@@ -435,6 +448,7 @@
   "source": "Light Reading",
   "author": "Jeff Baumgartner",
   "insight": "미합의 채권 규모가 기금 잔액을 크게 웃돌아 분쟁 장기화 전망, 통신망 철수 시 철탑·인프라 업체의 계약 위험 부각",
+  "also": [],
   "points": [
    "기지국 철탑·인프라 업체 등 채권자 900여 곳에 2026년 내 일부 현금 지급 허용, 10만 달러 초과 청구의 다음 지급일은 2027년 3월",
    "재원은 EchoStar의 AT&T·SpaceX 주파수 매각 승인 조건으로 조성한 24억 달러 기금, 지급 후 잔액 15억 달러 이상",
@@ -477,6 +491,7 @@
   "source": "Light Reading",
   "author": "Iain Morris",
   "insight": "통신사와 장비사의 인력 효율화 기조 지속 전망, AI의 실제 고용 영향은 추가 자료 확인 필요",
+  "also": [],
   "points": [
    "9월 기준 인력은 Verizon 9만 3,300명, AT&T 12만 7,200명, AT&T는 2017년 이후 최대 15만 2,800명 감소",
    "BT 2020년 이후 약 2만 6천 명 감축, Vodafone 4~9월 3천 명 감축에 이어 독일 2,300명 추가 감원 계획",
@@ -520,6 +535,7 @@
   "source": "Telecoms.com",
   "author": "",
   "insight": "AI 트래픽 수용 능력을 평가하는 공통 기준 시도, 통신사·각국 기관의 채택 여부가 관건",
+  "also": [],
   "points": [
    "세계브로드밴드협회(WBBA), 데이터 통신망 대상 글로벌 AI-Net 인증 비전 공개",
    "'Network 2030' 목표로 정책·표준·구축 방향 통일 구상",
@@ -553,6 +569,7 @@
   "source": "Fierce Network",
   "author": "Monica Alleven",
   "insight": "공장 자동화·영상 분석 등 용도가 분명한 분야 중심의 성장 가능성, 도입 효과의 수치 입증이 관건",
+  "also": [],
   "points": [
    "Fierce Network, Private 5G 시장 성장이 기대보다 느리다고 진단",
    "Nokia·Ericsson, 기업용 사업 투자 전략 조정",
@@ -587,6 +604,7 @@
   "source": "ETElectronicsWorld / Exchange4media",
   "author": "ETElectronicsWorld Desk / e4m Staff",
   "insight": "인도의 글로벌 반도체 핵심 설계 거점화, 맞춤형 반도체를 중시하는 업계 흐름과 일치",
+  "also": [],
   "points": [
    "Balajee Sowrirajan, Gokul Subramaniam 후임으로 Intel India 사장 선임",
    "벵갈루루 소재 목적 특화 반도체 엔지니어링 총괄 부사장, 기존 직무 겸임",
@@ -634,6 +652,7 @@
   "source": "AT&T / Light Reading",
   "author": "",
   "insight": "특정 위성 사업자 의존을 줄이려는 움직임, 본계약 조건과 발사 일정이 상용화 시점의 변수",
+  "also": [],
   "points": [
    "미국 3대 이통사 D2D 합작사, AST와 원칙적 합의 및 본계약 협상 예정",
    "비독점 방식의 위성 협력, 지상망 음영 지역 통신 목표",
@@ -695,6 +714,7 @@
   "source": "TelecomTV",
   "author": "",
   "insight": "통신망 자산의 AI 연산 인프라 확장 사례, 연산 자원의 수익화가 업계 공통 과제",
+  "also": [],
   "points": [
    "GPU 클라우드, AI-RAN, 자체 통신 특화 대형 모델 결합 추진",
    "와키카와 류지 CTO, 대역폭 판매를 넘어 AI 연산 자원 제공 필요성 강조",
@@ -738,6 +758,7 @@
   "source": "PropTech Connect",
   "author": "",
   "insight": "유럽 통신사의 AI 인프라 운영 주체 부상, 전력·부지·공공 재원 확보가 핵심 조건",
+  "also": [],
   "points": [
    "도이치텔레콤·바이에른주, 슈바인푸르트 옛 미군 기지 AI 데이터센터 의향서 체결",
    "최대 전력 약 220MW, 컨테이너 방식 1단계 2027년 가동 목표",
@@ -781,6 +802,7 @@
   "source": "RCR Wireless / Securities.io",
   "author": "",
   "insight": "통신 장비 업계의 구축·통합 역량이 AI 데이터센터로 확장, 통신망 투자 정체기의 사업 다각화 사례",
+  "also": [],
   "points": [
    "복수의 글로벌 하이퍼스케일러와 네트워크·컴퓨팅 인프라 구축 계약, 고객사명 비공개",
    "장비 조달·시스템 통합·시험·수요 계획·현장 서비스 담당, 북미 조직이 영업·운영 총괄",
@@ -829,6 +851,7 @@
   "source": "Ericsson",
   "author": "",
   "insight": "기존 암호와의 호환성이 PQC 전환의 전제, 로밍 구간이 우선 적용 대상으로 부상",
+  "also": [],
   "points": [
    "11월 17일 Telefónica Germany 연구소에서 5G 로밍 구간 양자내성암호(PQC) 개념검증",
    "로밍 신호 보호 장비(SEPP)에 하이브리드 TLS 키 교환 적용",
@@ -872,6 +895,7 @@
   "source": "Nokia",
   "author": "",
   "insight": "신규 주파수 확보가 어려운 시장의 용량 확대 대안, 상용망 시험 결과가 확산 여부의 기준",
+  "also": [],
   "points": [
    "잠비아 은돌라 Airtel 상용망에서 듀얼밴드 FDD Massive MIMO 가동, 양사는 세계 최초로 발표",
    "추가 주파수 없이 용량·주파수 효율 향상을 목표로 설계",
@@ -915,6 +939,7 @@
   "source": "GlobeNewswire / Motley Fool",
   "author": "Daniel Sparks 외",
   "insight": "위성 직접통신에 대한 자본시장 관심 증가, 자금 조달과 발사 일정이 주요 평가 요소",
+  "also": [],
   "points": [
    "12월 21일 주가 16.75% 상승한 32.83달러 마감, 장중 최대 24% 상승",
    "미국 이통 3사 D2D 합작사의 첫 전략 파트너 선정 소식 영향",
@@ -945,6 +970,7 @@
   "source": "Telecompaper / TelcoTitans",
   "author": "",
   "insight": "현지 경영 경험을 본부로 모으는 인사, 그룹 차원의 요금·서비스 통일 흐름 지속 가능성",
+  "also": [],
   "points": [
    "Florina Tănase, 2027년 1월 1일 Makedonski Telekom CEO 취임",
    "2025년까지 Telekom Romania 인사·혁신·거버넌스 총괄, 2년 만에 그룹 복귀",
@@ -994,6 +1020,9 @@
   "source": "VIAVI 블로그",
   "author": "",
   "insight": "드론의 이동통신망 이용 확대 시 상향링크 간섭 관리가 운용 과제로 부상, 상용망 적용 전 가상망 검증 수요 확대 전망",
+  "also": [
+   "products"
+  ],
   "points": [
    "드론은 여러 기지국에 신호가 닿아 간섭 증가, Nokia 측정 기준 100m 상공 드론의 간섭은 지상 사용자의 약 4배",
    "24개 셀 가상망에서 드론 영상 전송 시 주변 셀의 배경 신호 3.0dB 상승",
@@ -1029,6 +1058,7 @@
   "source": "GlobeNewswire",
   "author": "",
   "insight": "성사 시 프랑스 이동통신 4사 → 3사 체제 전환, 경쟁당국 심사가 유럽 통신사 통합 논의의 참고 사례",
+  "also": [],
   "points": [
    "프랑스 3사, SFR 인수 본계약 체결(Bouygues 42%·Free-iliad 31%·Orange 27%)",
    "2027년 말 거래 종결 목표",
@@ -1071,6 +1101,7 @@
   "source": "Reuters / Anadolu Agency",
   "author": "",
   "insight": "AI·데이터센터로의 투자 이동과 인력 재편 병행, 인수 후 조직 통합이 제품 개발 일정의 변수",
+  "also": [],
   "points": [
    "런던증권거래소 공시로 전 세계 인력 감축 진행 확인, 전체 규모 비공개",
    "1년 전 인수한 영국 Alphawave의 데이터센터 사업 인력 약 5% 대상",
@@ -1120,6 +1151,7 @@
   "source": "Micron IR / Reuters / Nasdaq",
   "author": "",
   "insight": "메모리 가격 강세로 서버 원가 상승, 가상화 기지국·AI 서버의 조달 시기와 비용이 변수",
+  "also": [],
   "points": [
    "2027 회계연도 1분기 실적 발표, HBM4 양산 일정과 서버용 DDR5 가격 상승 전망 제시",
    "연간 영업이익 61억 달러 → 약 530억 달러 증가 전망",
@@ -1152,6 +1184,7 @@
   "source": "Light Reading",
   "author": "Iain Morris",
   "insight": "규정 초안 확정 여부가 유럽 RAN 공급사 구도와 통신사 교체 비용의 최대 변수, 관리 시스템 자체 개발 등 특정 공급사 의존 축소 움직임 확대 전망",
+  "also": [],
   "points": [
    "2027년 기존 기지국 약 7,700곳 현대화와 1,300곳 신설 계획, 1500MHz 대역의 5G 활용 추진",
    "현지 소식통 기준 현대화 대상은 화웨이 4,250곳, Ericsson 2,300곳, Nokia 약 1,150곳, 회사는 공급사별 수치 비공개",
@@ -1194,6 +1227,7 @@
   "source": "FCC / Light Reading",
   "author": "",
   "insight": "6G 후보 대역 공급 일정 구체화, 국가별 대역 조화 여부가 장비·단말 생태계의 변수",
+  "also": [],
   "points": [
    "FCC, 7GHz 대역 275MHz 폭 경매 방안 12월 10일 공개 및 17일 의결",
    "데이터 사용량이 많은 6G 서비스 지원 목적",
@@ -1234,6 +1268,7 @@
   "source": "Broadcom IR / Bloomberg",
   "author": "",
   "insight": "AI 데이터센터 투자가 연산 칩에서 네트워크 장비로 확산, 스위치 반도체 공급 집중이 조달 여건의 변수",
+  "also": [],
   "points": [
    "2027 회계연도 AI 반도체·네트워킹 매출 전망 1,250억 달러 유지",
    "대형 클라우드 기업의 맞춤형 반도체 수주 지속",
@@ -1264,6 +1299,7 @@
   "source": "Ciena IR / Light Reading",
   "author": "",
   "insight": "데이터센터 간 광전송망의 중요성 확대, 통신사 투자의 유선 백본 이동 가능성",
+  "also": [],
   "points": [
    "광통신 장비 기업 Ciena, 수주잔고 109억 달러 기록",
    "AI 데이터센터 간 광전송 수요가 증가 견인",
@@ -1295,6 +1331,7 @@
   "source": "Light Reading",
   "author": "Iain Morris",
   "insight": "기지국 반도체가 전용 칩에서 범용 CPU·GPU로 확대, 칩에 종속되지 않는 소프트웨어 구조에 관심 증가",
+  "also": [],
   "points": [
    "주요 통신 장비사, 기지국 연산용 칩을 NVIDIA·Intel로 전환 중(Light Reading 보도)",
    "Marvell의 5G RAN 사업 입지 축소",
@@ -1324,6 +1361,9 @@
   "source": "Light Reading / Skylo",
   "author": "",
   "insight": "위성을 보유하지 않는 표준 기반 사업 모델 확산, 지상망·위성망 연동이 관건",
+  "also": [
+   "products"
+  ],
   "points": [
    "RAN·5G 코어·다중 사업자 게이트웨이·과금·규제 대응 등을 묶은 스택 개방",
    "3GPP 표준 NB-NTN과 5G NR-NTN 모두 지원",
@@ -1372,6 +1412,7 @@
   "source": "Light Reading / Fierce Network",
   "author": "",
   "insight": "범용 서버와 전용 칩 방식의 상용망 병행 검증, 전력 소모·사이트당 총비용이 선택 기준",
+  "also": [],
   "points": [
    "북미 대형 통신사, Intel Xeon 6 기반 vRAN 상용 개통",
    "외장 가속기 없이 용량 2.5배 증가로 전언",
@@ -1400,6 +1441,7 @@
   "source": "Reuters / Bloomberg",
   "author": "",
   "insight": "수출 통제가 칩 선적에서 해외 데이터센터 운영 단계로 확대, GPU 도입 사업자의 규정 준수 부담 증가 가능성",
+  "also": [],
   "points": [
    "상무부, 12월 15~17일 의회 청문회에서 AI 칩 수출 통제 방향 설명",
    "해외 AI 데이터센터의 고성능 GPU 위치 추적 강화",
@@ -1425,6 +1467,7 @@
   "source": "전자신문 / 디지털타임스",
   "author": "",
   "insight": "무선 투자 정체 속 망 안정성·운용 자동화가 새 투자처로 부상, AI 자율 운용의 검증 기반으로 활용 가능",
+  "also": [],
   "points": [
    "이통 3사(SKT·KT·LG U+), 유선 백본망·코어망 디지털 트윈 도입 확대",
    "AI 트래픽 증가 대응 및 대형 통신 장애 예방 목적",
@@ -1454,6 +1497,7 @@
   "source": "SpaceNews / Light Reading",
   "author": "",
   "insight": "위성 수 외에 국가별 면허·주파수·발사 수단이 경쟁력 좌우, 발사 일정이 서비스 개시의 변수",
+  "also": [],
   "points": [
    "Amazon, Globalstar의 남아공 사업 면허 이전 추진",
    "Relativity Space와 위성 발사 계약 추진",
@@ -1482,6 +1526,7 @@
   "source": "VIAVI / RCR Wireless",
   "author": "",
   "insight": "6G 표준화 초기부터 가상 환경 검증 확대, 산학 테스트베드가 표준 논의의 통로 역할 기대",
+  "also": [],
   "points": [
    "VIAVI·한양대, 6G 통신·센싱 융합(ISAC) 테스트베드 공동 개발",
    "디지털 트윈으로 가상 시험과 실측 시험을 한 환경에서 진행",
@@ -1509,6 +1554,7 @@
   "source": "Light Reading",
   "author": "Michelle Donegan",
   "insight": "주 공급사 중심의 Open RAN에 복수 무선장비 공급사가 참여하는 구조 확산 전망, 실제 연동 완료 시점과 물량이 공급사 다변화의 판단 기준",
+  "also": [],
   "points": [
    "EchoStar에서 인수한 600MHz 주파수용 신규 무선장비를 Nokia가 공급, 개방형 표준 인터페이스로 Ericsson 기지국 장비와 연동 예정",
    "무선 트래픽의 70%를 개방형 지원 장비에서 처리하는 목표 달성, 1Finity 무선장비도 Ericsson 관리 플랫폼 연동 정식 출시 임박",
@@ -1552,6 +1598,7 @@
   "source": "삼성전자 뉴스룸",
   "author": "",
   "insight": "범용 프로세서 기반 vRAN의 전국망 적용 사례, 실제 상용망의 속도 향상 폭이 타 통신사 확산의 판단 기준",
+  "also": [],
   "points": [
    "vRAN·가상화 코어·Massive MIMO 무선장비·운영 자동화 솔루션 일괄 공급",
    "Intel Xeon 6 SoC 기반 신규 기지국 장비 XDU100을 옥외에 설치, 2027년 상용 구축 시작",
@@ -1593,6 +1640,9 @@
   "source": "AWS 블로그",
   "author": "",
   "insight": "통신사가 업무별 소형 특화 모델과 칩을 골라 쓰는 흐름 확대, AI 운영 비용 절감이 도입의 핵심 기준",
+  "also": [
+   "products"
+  ],
   "points": [
    "AT&T가 업계·학계와 개발한 Open Telco 모델의 미세조정·추론에 AWS Trainium 사용 가능",
    "Open Telco 1.0·2.0 누적 내려받기 6천만 회 이상, 45개 이상 모델 공개",
@@ -1633,6 +1683,7 @@
   "source": "Amazon 뉴스룸",
   "author": "",
   "insight": "저궤도 위성의 휴대전화 직접통신 경쟁에 Amazon 참여 본격화, 발사 능력 확보가 서비스 시점의 핵심 변수",
+  "also": [],
   "points": [
    "New Glenn 로켓 120회 추가 발사 계약, 2029년 발사 시작 예정",
    "2세대 위성망 7천 기 이상으로 확대, 휴대전화에 직접 연결하는 D2D 위성 포함",
@@ -1672,6 +1723,9 @@
   "source": "NVIDIA 블로그",
   "author": "",
   "insight": "통신망이 센싱·AI 연산을 함께 제공하는 구조로 확장, 통신 품질을 유지하며 동시 처리하는지가 상용화 관건",
+  "also": [
+   "products"
+  ],
   "points": [
    "별도 레이더 없이 5G·6G 신호로 사물 탐지·추적·위치 파악, 개발 도구와 데이터 공개",
    "Booz Allen, 정부 현장 10곳에서 5G·센싱·AI 연산을 함께 처리하는 AI-RAN 시범 운영",
@@ -1713,6 +1767,7 @@
   "source": "arXiv",
   "author": "논문",
   "insight": "기지국 지능화가 개별 기능 자동화에서 범용 AI 에이전트로 이동, 모델 재사용성과 표준 인터페이스가 연구 초점",
+  "also": [],
   "points": [
    "AI 기반 Open RAN 연구 동향과 발전 방향을 정리한 논문",
    "머신러닝·심층 강화학습·디지털 트윈 최적화·파운데이션 모델 구조로 AI 기법 분류",
@@ -1751,6 +1806,7 @@
   "source": "O-RAN Alliance",
   "author": "백서",
   "insight": "전력 절감 효과를 재는 공통 기준 필요, 품질 유지와 절감의 양립이 상용망 적용의 관건",
+  "also": [],
   "points": [
    "AI로 기지국 전력을 줄이는 구조를 다룬 백서",
    "저사용 셀을 재우는 '셀 슬립'과 지능형 트래픽 제어 활용",
@@ -1787,6 +1843,7 @@
   "source": "GSMA Intelligence",
   "author": "리서치",
   "insight": "통신사 관심이 투자 규모에서 투자 회수 방식으로 이동, 기지국 유휴 연산 자원의 수익화는 검증 단계",
+  "also": [],
   "points": [
    "2027년 글로벌 통신사 설비투자 전망 리서치",
    "기지국에서 AI 추론을 처리하는 수익 모델 분석",
@@ -1821,6 +1878,7 @@
   "source": "Qualcomm 뉴스룸",
   "author": "",
   "insight": "위성 사업자의 지상 5G망 진출로 미국 이동통신 경쟁 구도 변화 가능성, 기지국 칩 공급사 다변화 사례",
+  "also": [],
   "points": [
    "기지국용 Dragonwing QRU100·QDU100 플랫폼과 L1 소프트웨어 공급",
    "64T64R Massive MIMO 무선장비 적용, 용량과 주파수 효율 개선 목표",
@@ -1861,6 +1919,7 @@
   "source": "Keysight",
   "author": "백서",
   "insight": "여러 회사 소프트웨어가 함께 동작하는 개방형 기지국의 상용화 전 검증 필수, 시험 자동화가 xApp 확산의 변수",
+  "also": [],
   "points": [
    "O-RAN 지능형 제어기(RIC)와 응용 프로그램(xApp) 검증 백서",
    "시험 과정 자동화 방안 소개",

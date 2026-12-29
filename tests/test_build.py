@@ -105,6 +105,19 @@ class Tests(unittest.TestCase):
         self.assertEqual(band[-4:], [("백서", "0"), ("파트너사 제품·기술", "0"), ("업계·파트너사 이벤트", "1"), ("업체소개", "1")])
         self.assertIn("다음 행사", pages["category/shows.html"])
 
+    def test_story_in_two_categories_is_counted_once_in_total(self):
+        cats = B.load("categories.json")["categories"]
+        s, _ = merged(issue("02", news(field="위성 신제품")))
+        self.assertEqual((s[0]["category"], s[0]["also"]), ("satellite", ["products"]))
+        pages = B.make_pages([issue("02", news())], s, [], cats, [], "2030-01-02")
+        for cid in ("satellite", "products"):
+            self.assertIn(f'id="{s[0]["id"]}"', pages[f"category/{cid}.html"])
+        self.assertEqual(pages["issues/2030-01-02.html"].count('<li class="story"'), 1)
+        self.assertIn("NEW 기사 1건", pages["category/new.html"])
+        s[0]["also"] = ["오타"]
+        with self.assertRaises(ValueError):
+            B.make_pages([issue("02", news())], s, [], cats, [], "2030-01-02")
+
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}
         self.assertEqual(len(B.check_notes([n], ["금지어"])), 2)
