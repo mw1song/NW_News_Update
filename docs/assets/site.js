@@ -1,25 +1,39 @@
-// 일간·주간·월간: 분야별 숫자와 기사 목록을 같은 기간으로 맞춘다. 고른 기간은 다음 화면에도 이어진다.
-const store = {
-  get: () => { try { return localStorage.getItem("period"); } catch { return null; } },
-  set: (v) => { try { localStorage.setItem("period", v); } catch { /* 저장 불가 시 현재 화면에만 적용 */ } },
+// 날짜와 일간·주간·월간: 숫자, 큰 기사, 기사 목록을 고른 날짜와 기간에 맞춘다.
+// 기간은 계속 기억하고, 날짜는 창을 닫으면 최신 날짜로 돌아간다.
+const read = (s, k) => { try { return window[s].getItem(k); } catch { return null; } };
+const save = (s, k, v) => { try { window[s].setItem(k, v); } catch { /* 저장 불가 시 현재 화면에만 적용 */ } };
+const all = (sel, root = document) => [...root.querySelectorAll(sel)];
+const tabs = all("[data-period]"), dates = all("[data-date]");
+const has = (text, v) => (text || "").split(" ").includes(v);
+const kdate = (d) => { const [y, m, n] = d.split("-").map(Number); return `${y}년 ${m}월 ${n}일`; };
+const press = (list, on) => list.forEach((b) => b.setAttribute("aria-pressed", b === on));
+const update = () => {
+  const tab = tabs.find((t) => t.dataset.period === read("localStorage", "period")) || tabs[0];
+  const day = dates.find((b) => b.dataset.date === read("sessionStorage", "date")) || dates[0];
+  show(tab, day);
 };
-const tabs = [...document.querySelectorAll("[data-period]")];
-const setPeriod = (p) => {
-  const tab = tabs.find((t) => t.dataset.period === p) || tabs[0];
-  p = tab.dataset.period;
-  tabs.forEach((t) => t.setAttribute("aria-pressed", t === tab));
-  document.getElementById("range").textContent = p === "day" ? "" : `집계 ${tab.dataset.range}`;
-  document.querySelectorAll(".band a").forEach((a) => {
-    a.style.setProperty("--n", Math.max(a.dataset[p], 1));
-    a.querySelector("b").textContent = a.dataset[p];
+let tabNow, dayNow;
+const show = (tab, day) => {
+  tabNow = tab; dayNow = day;
+  press(tabs, tab); press(dates, day);
+  const p = tab.dataset.period, ref = day.dataset.date;
+  const from = new Date(Date.parse(ref) - (tab.dataset.days - 1) * 864e5).toISOString().slice(0, 10);
+  document.getElementById("range").textContent = "집계 " + (from === ref ? kdate(ref) : `${kdate(from)} ~ ${kdate(ref)}`);
+  all(".band a").forEach((a) => {
+    const n = JSON.parse(a.dataset.counts)[ref][p];
+    a.style.setProperty("--n", Math.max(n, 1));
+    a.querySelector("b").textContent = n;
     const total = document.querySelector("[data-total]");
-    if (total && a.hasAttribute("aria-current")) total.textContent = `기사 ${a.dataset[p]}건`;
+    if (total && a.hasAttribute("aria-current")) total.textContent = `기사 ${n}건`;
   });
-  document.querySelectorAll("[data-feed]").forEach((ul) => {
+  all("[data-issue]").forEach((el) => { el.hidden = el.dataset.issue !== ref; });
+  all("[data-feed]").forEach((ul) => {
     let left = Number(ul.dataset.top) || Infinity, shown = 0;
     for (const li of ul.children) {
-      li.hidden = !(li.dataset.p.split(" ").includes(p) && left-- > 0);
+      const inside = li.dataset.d.split(" ").some((d) => from <= d && d <= ref);
+      li.hidden = !(inside && !has(li.dataset.skip, ref) && left-- > 0);
       if (!li.hidden) shown++;
+      li.querySelector(".new").hidden = !has(li.dataset.new, ref);
     }
     ul.nextElementSibling.hidden = shown > 0;
     const block = ul.closest("[data-block]");
@@ -31,8 +45,9 @@ const showTarget = () => {
   const li = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (li && li.hidden) { li.hidden = false; li.scrollIntoView(); }
 };
-tabs.forEach((t) => t.addEventListener("click", () => { store.set(t.dataset.period); setPeriod(t.dataset.period); }));
-setPeriod(store.get());
+tabs.forEach((t) => t.addEventListener("click", () => { save("localStorage", "period", t.dataset.period); show(t, dayNow); }));
+dates.forEach((b) => b.addEventListener("click", () => { save("sessionStorage", "date", b.dataset.date); show(tabNow, b); }));
+update();
 showTarget();
 addEventListener("hashchange", showTarget);
 

@@ -201,7 +201,7 @@ def links_html(s):
 
 
 def is_new(s, latest):
-    """최신호에 처음 실렸거나, 최신호가 NEW로 표시한 기사"""
+    """그 날짜의 호에 처음 실렸거나, 그 호가 NEW로 표시한 기사"""
     return s["issues"][0] == latest or latest in s["new_in"]
 
 
@@ -226,6 +226,7 @@ def image_html(s):
 
 
 # 기간: 최신호 날짜를 포함해 거꾸로 센 날수
+DAYS = 7  # 상단에서 바로 고를 수 있는 날짜 수. 그 이전은 "지난 호"에서 본다.
 PERIODS = [("day", "일간", 1), ("week", "주간", 7), ("month", "월간", 30)]
 
 
@@ -237,14 +238,19 @@ def in_period(s, latest, days):
     return any(since(latest, days) <= d <= latest for d in s["issues"])
 
 
-def period_attr(s, latest):
-    ps = [k for k, _, n in PERIODS if in_period(s, latest, n)]
-    return f' data-p="{" ".join(ps)}"' + ("" if "day" in ps else " hidden")
+def period_attr(s, latest, skip=()):
+    """화면에서 날짜·기간을 바꿀 때 쓰는 값: 실린 날짜, NEW인 날짜, 위쪽에 이미 보여서 뺄 날짜"""
+    new = [d for d in s["issues"] if is_new(s, d)]
+    show = in_period(s, latest, 1) and latest not in skip
+    return (f' data-d="{" ".join(s["issues"])}" data-new="{" ".join(new)}"'
+            + (f' data-skip="{" ".join(skip)}"' if skip else "") + ("" if show else " hidden"))
 
 
-def story_html(s, base, latest, brief=False, period=False):
-    attr = period_attr(s, latest) if period else ""
+def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=True):
+    attr = period_attr(s, latest, (skips or {}).get(s["id"], ())) if period else ""
     new = '<span class="new">NEW</span> ' if is_new(s, latest) else ""
+    if period and not new:
+        new = '<span class="new" hidden>NEW</span> '
     src = f'<span>{e(s["source"])}</span>' if s["source"] else ""
     author = f'<span>{e(s["author"])}</span>' if s["author"] else ""
     head = (f'<div class="when"><time>{e(s["date"])}</time>{src}{author}</div>')
@@ -254,10 +260,9 @@ def story_html(s, base, latest, brief=False, period=False):
     tags = "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
     hist = "".join(f'<a href="{base}issues/{d}.html">{md(d)}</a>' for d in s["issues"])
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] else ""
-    return f'''<li class="story" id="{s["id"]}"{attr}>{head}<div>
+    return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}>{head}<div>
 {org}<h3>{new}{e(s["title"])}</h3>
-<div class="sum">{points_html(s)}{image_html(s)}</div>
-{insight_html(s)}
+<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>
 <div class="links"><b>원문</b>{links_html(s)}</div>
 <div class="tags">{tags}</div>
 <div class="hist">실린 호 {hist}</div>
@@ -292,11 +297,16 @@ def make_pages(issues, stories, events, cats, stocks):
     if any(s["category"] == "etc" for s in stories):
         menu.append(("etc", "기타"))
     menu += EXTRA
-    count = {cid: {k: sum(s["category"] == cid and in_period(s, latest, n) for s in stories)
-                   for k, _, n in PERIODS} for cid, _ in menu}
-    ranges = {k: kdate(latest) if n == 1 else f"{kdate(since(latest, n))} ~ {kdate(latest)}" for k, _, n in PERIODS}
-    tabs = "".join(f'<button type="button" data-period="{k}" data-range="{ranges[k]}" '
-                   f'aria-pressed="{"true" if k == "day" else "false"}">{n}</button>' for k, n, _ in PERIODS)
+    days = [i["date"] for i in reversed(issues[-DAYS:])]
+    counts = {cid: {d: {k: sum(s["category"] == cid and in_period(s, d, n) for s in stories)
+                        for k, _, n in PERIODS} for d in days} for cid, _ in menu}
+    count = {cid: c[latest] for cid, c in counts.items()}
+    dates = "".join(
+        ('<span class="lbl">지난 날짜</span>' if n == 1 else "")
+        + f'<button type="button" data-date="{d}" aria-pressed="{"false" if n else "true"}" aria-label="{kdate(d)}">'
+          f'{md(d) if n else kdate(d)}</button>' for n, d in enumerate(days))
+    tabs = "".join(f'<button type="button" data-period="{k}" data-days="{n}" '
+                   f'aria-pressed="{"true" if k == "day" else "false"}">{name}</button>' for k, name, n in PERIODS)
     layout = Template((ROOT / "templates" / "page.html").read_text(encoding="utf-8"))
     pages = {}
 
@@ -304,7 +314,7 @@ def make_pages(issues, stories, events, cats, stocks):
         base = "../" * path.count("/")
         band = "".join(
             f'<a href="{base}category/{cid}.html" style="--n:{max(count[cid]["day"], 1)}"'
-            f'{"".join(f" data-{k}={v}" for k, v in count[cid].items())}'
+            f' data-counts="{e(json.dumps(counts[cid], separators=(",", ":")))}"'
             f'{" aria-current=page" if cid == current else ""}><span>{e(n)}</span><b>{count[cid]["day"]}</b></a>'
             for cid, n in menu)
         nav = "".join(
@@ -315,34 +325,41 @@ def make_pages(issues, stories, events, cats, stocks):
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
             title=e(title), base=base, band=band, nav=nav, hero=hero, content=content,
-            latest=kdate(latest), latest_iso=latest, tabs=tabs)
+            latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates)
 
     def simple(title, note, body):
         return f'<header class="pagehead"><h1>{e(title)}</h1><p>{e(note)}</p></header>{body}'
 
-    # 메인
-    fresh = [s for s in stories if is_new(s, latest)]
-    lead_pool = [s for s in fresh if s["kind"] != "papers"] or stories[:6]
-    lead_pool = sorted(lead_pool, key=lambda s: (s["kind"] != "news", not any(x["specific"] for x in s["links"])))
-    lead, rest = lead_pool[0], [s for s in lead_pool[1:]]
-    hero = f'''<section class="lead"><div class="wrap"><div>
+    # 메인: 고를 수 있는 날짜마다 큰 기사와 새 소식을 만들어 두고, 선택한 날짜만 보여준다.
+    hero, news, skips = "", "", {}
+    for d in days:
+        off = "" if d == latest else " hidden"
+        pool = [s for s in stories if is_new(s, d) and s["kind"] != "papers"] or [s for s in stories if d in s["issues"]][:6]
+        pool.sort(key=lambda s: (s["kind"] != "news", not any(x["specific"] for x in s["links"])))
+        if not pool:
+            continue
+        for s in pool:
+            skips.setdefault(s["id"], []).append(d)
+        lead, rest = pool[0], pool[1:]
+        hero += f'''<section class="lead" data-issue="{d}"{off}><div class="wrap"><div>
 <h1><a href="category/{cat_page(lead)}#{lead["id"]}">{e(lead["title"])}</a></h1>
 {points_html(lead)}
 {insight_html(lead)}
 <p class="src">{e(lead["source"])}, {e(lead["date"])}</p></div>
-{image_html(lead).replace(' loading="lazy"', "")}
+{image_html(lead)}
 </div></section>'''
+        body = feed(rest, "", d, anchor=False) if rest else '<p class="empty">추가 새 소식 없음</p>'
+        news += f'<div data-issue="{d}"{off}>{body}</div>'
     blocks = ""
-    shown = {lead["id"]} | {s["id"] for s in rest}
     for cid, n in menu:
-        xs = [s for s in stories if s["category"] == cid and s["id"] not in shown]
+        xs = [s for s in stories if s["category"] == cid]
         if xs:
             blocks += (f'<section data-block><h2><a href="category/{cid}.html">{e(n)}</a></h2>'
-                       f'{feed(xs, "", latest, top=3, brief=True, period=True)}</section>')
+                       f'{feed(xs, "", latest, top=3, brief=True, period=True, skips=skips)}</section>')
     recent = "".join(f'<li><a href="issues/{i["date"]}.html">{kdate(i["date"])}</a></li>'
                      for i in reversed(issues[-7:]))
     pages_main = f'''<div class="cols"><div>
-<section><h2>새 소식</h2>{feed(rest, "", latest)}</section>{blocks}</div>
+<section><h2>새 소식</h2>{news}</section>{blocks}</div>
 <aside><section><h2><a href="category/events.html">다가오는 일정</a></h2>{events_html(events)}</section>
 <section><h2><a href="issues/index.html">지난 호</a></h2><ul class="plain">{recent}</ul></section></aside></div>'''
     page("index.html", "통신·위성·반도체 뉴스", pages_main, hero=hero)
@@ -355,7 +372,7 @@ def make_pages(issues, stories, events, cats, stocks):
             rows = "".join(
                 f'<tr><th scope="row">{e(s["title"])}</th><td>{e(s["body"])}</td>'
                 f'<td>{e(s["source"])}<br><time>{e(s["date"])}</time></td></tr>' for s in stocks)
-            body = (f'<section><h2>주요 기업 소식</h2><p class="note">{kdate(latest)} 호 기준</p>'
+            body = (f'<section data-issue="{latest}"><h2>주요 기업 소식</h2><p class="note">{kdate(latest)} 호 기준</p>'
                     f'<div class="scroll"><table><thead><tr><th>기업</th><th>내용</th><th>출처</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div></section><section><h2>실적</h2>{body}</section>')
         page(f"category/{cid}.html", n, simple(n, f"기사 {count[cid]['day']}건", body)

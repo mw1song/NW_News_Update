@@ -17,8 +17,12 @@ time{font-variant-numeric:tabular-nums}
 .top nav a:hover,.top nav a[aria-current]{color:#fff;border-color:var(--signal)}
 
 .period{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding-bottom:14px}
-.period p{color:var(--sky);font-size:.9375rem}.period p a{color:#fff;font-weight:700;margin-left:6px}
-#range:not(:empty){margin-left:16px}
+.dates{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.9375rem}
+.lbl{color:var(--sky);margin-right:4px}button+.lbl{margin-left:14px}
+.dates button{font:inherit;line-height:1.4;color:#dbe7fb;background:none;border:1px solid #3a5a94;border-radius:4px;padding:5px 10px;cursor:pointer;font-variant-numeric:tabular-nums}
+.dates button:hover{border-color:var(--sky);color:#fff}.dates button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--navy);font-weight:700}
+.dates button:focus-visible{outline:3px solid var(--signal);outline-offset:1px}
+#range{color:var(--sky);font-size:.875rem;margin-top:8px}
 .tabs{display:flex;background:var(--deep);border-radius:6px;padding:3px}
 .tabs button{font:inherit;font-size:.9375rem;line-height:1.4;color:#dbe7fb;background:none;border:0;border-radius:4px;padding:7px 18px;cursor:pointer}
 .tabs button:hover{color:#fff}.tabs button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
@@ -35,7 +39,7 @@ time{font-variant-numeric:tabular-nums}
 .band a[aria-current]{background:var(--sky);color:var(--deep)}
 
 .lead{background:var(--deep);padding-block:44px 52px}
-.lead .wrap:has(figure){display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center}
+.lead .wrap:has(figure){display:grid;grid-template-columns:minmax(0,1fr) 494px;gap:48px;align-items:center}
 .lead h1{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.3;letter-spacing:-.03em;max-width:24em;margin:0 0 18px;text-wrap:balance}
 .lead h1 a{color:#fff;text-decoration:none}.lead h1 a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .lead .body{color:#d3e0f6;max-width:46em}
@@ -63,7 +67,9 @@ h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline}
 .insight{margin-top:14px;max-width:46em;background:#e6eefb;border-radius:6px;padding:12px 16px}
 .insight b{display:block;color:var(--navy);font-size:.875rem}
 .lead .insight{background:#142c5c;color:#e6eefb}.lead .insight b{color:var(--sky)}
-.sum:has(figure){display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
+.sum:has(figure){display:grid;grid-template-columns:minmax(0,1fr) 273px;grid-template-rows:auto 1fr;gap:0 24px;align-items:start}
+.sum figure{grid-column:2;grid-row:1/3}.sum .insight{grid-column:1}
+.cols .sum figure{grid-row:1}.cols .sum .insight{grid-column:1/-1}
 figure{margin:0}.sum figure{margin-top:14px}
 figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#dbe5f5}
 figcaption{font-size:.8125rem;line-height:1.5;color:var(--muted);margin-top:5px}.lead figcaption{color:var(--sky)}
@@ -91,9 +97,10 @@ th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:
 
 footer{background:var(--navy);color:#c5d5f0;padding:28px 0;font-size:.875rem}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
 
+@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr);gap:48px}.lead .wrap:has(figure){grid-template-columns:minmax(0,1fr) 42%;gap:32px}}
 @media(max-width:860px){.lead .wrap:has(figure){grid-template-columns:minmax(0,1fr);gap:24px}
 .brand{font-size:1.15rem}.cols{grid-template-columns:minmax(0,1fr);gap:48px}
 .band{display:grid;grid-template-columns:repeat(2,1fr)}.band a,.band a:first-child,.band a:last-child{border-radius:4px;min-height:0;min-width:0;flex-direction:row;align-items:center}.band b{font-size:1rem}
 .story{grid-template-columns:minmax(0,1fr);gap:6px}.when>*{display:inline;margin-right:10px}}
-@media(max-width:560px){.sum:has(figure){grid-template-columns:minmax(0,1fr);gap:8px}.sum figure{margin-top:6px}.period .tabs{width:100%}.tabs button{flex:1}#range:not(:empty){display:block;margin-left:0}}
+@media(max-width:560px){.sum:has(figure){display:block}.period .tabs{width:100%}.tabs button{flex:1}.dates button{padding:7px 9px}button+.lbl{margin-left:0;flex-basis:100%;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

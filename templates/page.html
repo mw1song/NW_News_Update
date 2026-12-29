@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$title | Today's News</title>
+<title>$title | Today's NW News</title>
 <meta name="description" content="통신, 위성, 반도체 업계의 공개 소식 분야별 정리">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f44'/%3E%3Cpath d='M7 25V17h4v8zm7 0V12h4v13zm7 0V7h4v18z' fill='%239cc2f5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="${base}assets/style.css">
@@ -12,8 +12,9 @@
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
 <header class="mast">
-<div class="wrap top"><a class="brand" href="${base}index.html">Today's News</a><nav aria-label="주요 메뉴">$nav</nav></div>
-<div class="wrap period"><p>최신 날짜 <a href="${base}issues/$latest_iso.html"><time datetime="$latest_iso">$latest</time></a><span id="range" aria-live="polite"></span></p>
+<div class="wrap top"><a class="brand" href="${base}index.html">Today's NW News</a><nav aria-label="주요 메뉴">$nav</nav></div>
+<div class="wrap period"><div><div class="dates" role="group" aria-label="기준 날짜"><span class="lbl">최신 날짜</span>$dates</div>
+<p id="range" aria-live="polite">집계 $latest</p></div>
 <div class="tabs" role="group" aria-label="집계 기간">$tabs</div></div>
 <nav class="band wrap" aria-label="분야별 기사 수">$band</nav>
 $hero
