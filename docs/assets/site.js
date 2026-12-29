@@ -1,3 +1,15 @@
+// 앱으로 설치·오프라인 보기. 파일로 직접 열었을 때는 쓰지 않는다.
+const siteRoot = new URL("../", document.currentScript.src);
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register(new URL("sw.js", siteRoot), { updateViaCache: "none" }).catch(() => {});
+}
+// 앱을 30분 넘게 내려뒀다가 다시 열면 새 소식을 불러온다.
+let leftAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) leftAt = Date.now();
+  else if (leftAt && navigator.onLine && Date.now() - leftAt > 18e5) location.reload();
+});
+
 // 날짜와 일간·주간·월간: 숫자, 큰 기사, 기사 목록을 고른 날짜와 기간에 맞춘다.
 // 기간은 계속 기억하고, 날짜는 창을 닫으면 최신 날짜로 돌아간다.
 const read = (s, k) => { try { return window[s].getItem(k); } catch { return null; } };
@@ -13,29 +25,40 @@ const update = () => {
   show(tab, day);
 };
 let tabNow, dayNow;
+// NEW만 보기: 분야 화면에 ?new=1 이 붙었거나 NEW 기사 화면일 때
+const total = document.querySelector("[data-total]");
+const newOnly = !!total && ("newonly" in total.dataset || new URLSearchParams(location.search).has("new"));
+const showAll = document.querySelector("[data-showall]");
+if (showAll) showAll.hidden = !newOnly;
+if (newOnly) document.querySelector(".band .cell:has([aria-current]) .newlink")?.setAttribute("aria-current", "true");
 const show = (tab, day) => {
   tabNow = tab; dayNow = day;
   press(tabs, tab); press(dates, day);
   const p = tab.dataset.period, ref = day.dataset.date;
   const from = new Date(Date.parse(ref) - (tab.dataset.days - 1) * 864e5).toISOString().slice(0, 10);
   document.getElementById("range").textContent = "집계 " + (from === ref ? kdate(ref) : `${kdate(from)} ~ ${kdate(ref)}`);
-  all(".band a").forEach((a) => {
-    const n = JSON.parse(a.dataset.counts)[ref][p];
-    a.style.setProperty("--n", Math.max(n, 1));
-    a.querySelector("b").textContent = n;
-    const total = document.querySelector("[data-total]");
-    if (total && a.hasAttribute("aria-current")) total.textContent = `기사 ${n}건`;
+  all(".band .cell").forEach((cell) => {
+    const n = JSON.parse(cell.dataset.counts)[ref], link = cell.querySelector(".newlink");
+    cell.style.setProperty("--n", Math.max(n[p], 1));
+    cell.querySelector("b").textContent = n[p];
+    link.querySelector("i").textContent = n.new;
+    link.hidden = !n.new;
   });
-  all("[data-issue]").forEach((el) => { el.hidden = el.dataset.issue !== ref; });
+  const newAll = document.querySelector(".newall");
+  newAll.querySelector("b").textContent = JSON.parse(newAll.dataset.counts)[ref];
+  all("[data-issue]").forEach((el) => { el.hidden = newOnly || el.dataset.issue !== ref; });
   all("[data-feed]").forEach((ul) => {
     let left = Number(ul.dataset.top) || Infinity, shown = 0;
     for (const li of ul.children) {
       const inside = li.dataset.d.split(" ").some((d) => from <= d && d <= ref);
-      li.hidden = !(inside && !has(li.dataset.skip, ref) && left-- > 0);
+      const fresh = has(li.dataset.new, ref);
+      li.hidden = !((newOnly ? fresh : inside) && !has(li.dataset.skip, ref) && left-- > 0);
       if (!li.hidden) shown++;
-      li.querySelector(".new").hidden = !has(li.dataset.new, ref);
+      li.querySelector(".new").hidden = !fresh;
     }
     ul.nextElementSibling.hidden = shown > 0;
+    ul.nextElementSibling.textContent = newOnly ? "선택한 날짜의 NEW 기사 없음" : "해당 기간 기사 없음";
+    if (total) total.textContent = `${newOnly ? "NEW 기사" : "기사"} ${shown}건`;
     const block = ul.closest("[data-block]");
     if (block) block.hidden = !shown;
   });

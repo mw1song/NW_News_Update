@@ -299,7 +299,10 @@ def make_pages(issues, stories, events, cats, stocks):
     menu += EXTRA
     days = [i["date"] for i in reversed(issues[-DAYS:])]
     counts = {cid: {d: {k: sum(s["category"] == cid and in_period(s, d, n) for s in stories)
-                        for k, _, n in PERIODS} for d in days} for cid, _ in menu}
+                        for k, _, n in PERIODS}
+                    | {"new": sum(s["category"] == cid and is_new(s, d) for s in stories)} for d in days}
+              for cid, _ in menu}
+    new_all = {d: sum(c[d]["new"] for c in counts.values()) for d in days}
     count = {cid: c[latest] for cid, c in counts.items()}
     dates = "".join(
         ('<span class="lbl">지난 날짜</span>' if n == 1 else "")
@@ -313,9 +316,12 @@ def make_pages(issues, stories, events, cats, stocks):
     def page(path, title, content, current="", hero=""):
         base = "../" * path.count("/")
         band = "".join(
-            f'<a href="{base}category/{cid}.html" style="--n:{max(count[cid]["day"], 1)}"'
-            f' data-counts="{e(json.dumps(counts[cid], separators=(",", ":")))}"'
-            f'{" aria-current=page" if cid == current else ""}><span>{e(n)}</span><b>{count[cid]["day"]}</b></a>'
+            f'<div class="cell" style="--n:{max(count[cid]["day"], 1)}"'
+            f' data-counts="{e(json.dumps(counts[cid], separators=(",", ":")))}">'
+            f'<a href="{base}category/{cid}.html"{" aria-current=page" if cid == current else ""}>'
+            f'<span>{e(n)}</span><b>{count[cid]["day"]}</b></a>'
+            f'<a class="newlink" href="{base}category/{cid}.html?new=1" aria-label="{e(n)} NEW 기사만 보기"'
+            f'{"" if count[cid]["new"] else " hidden"}>NEW <i>{count[cid]["new"]}</i></a></div>'
             for cid, n in menu)
         nav = "".join(
             f'<a href="{base}{href}"{" aria-current=page" if key == current else ""}>{n}</a>'
@@ -325,7 +331,9 @@ def make_pages(issues, stories, events, cats, stocks):
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
             title=e(title), base=base, band=band, nav=nav, hero=hero, content=content,
-            latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates)
+            latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates,
+            new_all=new_all[latest], new_counts=e(json.dumps(new_all, separators=(",", ":"))),
+            new_current=" aria-current=page" if current == "new" else "")
 
     def simple(title, note, body):
         return f'<header class="pagehead"><h1>{e(title)}</h1><p>{e(note)}</p></header>{body}'
@@ -376,7 +384,11 @@ def make_pages(issues, stories, events, cats, stocks):
                     f'<div class="scroll"><table><thead><tr><th>기업</th><th>내용</th><th>출처</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div></section><section><h2>실적</h2>{body}</section>')
         page(f"category/{cid}.html", n, simple(n, f"기사 {count[cid]['day']}건", body)
-             .replace("<p>", "<p data-total>", 1), cid)
+             .replace("<p>", "<p data-total>", 1)
+             .replace("</header>", f'<a data-showall hidden href="{cid}.html">전체 보기</a></header>', 1), cid)
+    page("category/new.html", "NEW 기사",
+         simple("NEW 기사", f"NEW 기사 {new_all[latest]}건", feed(stories, "../", latest, period=True, anchor=False))
+         .replace("<p>", "<p data-total data-newonly>", 1), "new")
     page("category/events.html", "일정",
          simple("일정", "지난 일정은 자동 숨김", events_html(events)), "events")
 
@@ -417,6 +429,17 @@ def make_pages(issues, stories, events, cats, stocks):
          '<input id="q" type="search" autocomplete="off" placeholder="예: Skylo 6G"></form>'
          '<p id="count" role="status"></p><ul class="feed" id="results"></ul>'
          '<script src="assets/search-index.js"></script>'), "search")
+
+    # 앱(PWA): 내용이 바뀌면 VERSION 이 바뀌어 저장본도 새로 받는다.
+    page("offline.html", "연결 없음", simple("연결 없음", "저장되지 않은 화면. 인터넷 연결 후 재시도",
+         '<p><a href="index.html">메인으로 이동</a></p>'))
+    pages["manifest.webmanifest"] = (ROOT / "templates" / "manifest.webmanifest").read_text(encoding="utf-8")
+    core = ["./"] + [p for p in pages if not p.startswith(("company/", "issues/"))]
+    assets = sorted(f for f in (ROOT / "templates" / "assets").rglob("*") if f.is_file())
+    core += ["assets/" + f.relative_to(ROOT / "templates" / "assets").as_posix() for f in assets]
+    sw = (ROOT / "templates" / "sw.js").read_text(encoding="utf-8")
+    seen = hashlib.md5((sw + "".join(pages.values())).encode() + b"".join(f.read_bytes() for f in assets))
+    pages["sw.js"] = sw.replace("__CORE__", json.dumps(core)).replace("__VERSION__", seen.hexdigest()[:10])
     return pages
 
 

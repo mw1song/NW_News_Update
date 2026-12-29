@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title | Today's NW News</title>
 <meta name="description" content="통신, 위성, 반도체 업계의 공개 소식 분야별 정리">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0b1f44">
+<meta name="apple-mobile-web-app-title" content="NW News">
+<link rel="manifest" href="${base}manifest.webmanifest">
+<link rel="apple-touch-icon" href="${base}assets/icons/apple-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f44'/%3E%3Cpath d='M7 25V17h4v8zm7 0V12h4v13zm7 0V7h4v18z' fill='%239cc2f5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="${base}assets/style.css">
 <script src="${base}assets/site.js" defer></script>
@@ -17,6 +22,7 @@
 <p id="range" aria-live="polite">집계 $latest</p></div>
 <div class="tabs" role="group" aria-label="집계 기간">$tabs</div></div>
 <nav class="band wrap" aria-label="분야별 기사 수">$band</nav>
+<div class="wrap newbar"><a class="newall" href="${base}category/new.html" data-counts="$new_counts"$new_current>NEW 기사 <b>$new_all</b>건 모두 보기</a></div>
 $hero
 </header>
 <main id="main" class="wrap">$content</main>
