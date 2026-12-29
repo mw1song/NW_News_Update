@@ -374,6 +374,12 @@
     "https://www.etnews.com/20261227000094"
    ]
   ],
+  "timeline": {"title": "일본 이통 3사 위성 직접통신 로드맵", "from": 2026, "to": 2029, "rows": [
+    {"label": "SoftBank 1세대 위성 서비스 시작", "start": "2026-04", "end": "2026-04"},
+    {"label": "KDDI V2 계약", "start": "2026-08", "end": "2026-08"},
+    {"label": "SoftBank 해외 5개국 확대", "start": "2026-09", "end": "2026-09"},
+    {"label": "KDDI V2 서비스 목표", "start": "2027", "end": "2027"},
+    {"label": "NTT도코모 V2 서비스 목표", "start": "2028", "end": "2028"}]},
   "match": [
    "20261227000094"
   ],
@@ -441,6 +447,13 @@
     "https://www.yna.co.kr/view/AKR20261226042751003"
    ]
   ],
+  "timeline": {"title": "HBM4·HBM4E 양산 로드맵", "from": 2026, "to": 2028, "rows": [
+    {"label": "삼성전자 HBM4 양산·공급", "start": "2026-02", "end": "2026-02"},
+    {"label": "삼성전자 HBM4E 샘플 출하", "start": "2026-05-29", "end": "2026-05-29"},
+    {"label": "SK하이닉스 HBM4E 12단 샘플", "start": "2026-06-18", "end": "2026-06-18"},
+    {"label": "SK하이닉스 HBM4E 8단 양산 발표", "start": "2026-12-27", "end": "2026-12-27"},
+    {"label": "삼성전자 HBM4E 양산 계획", "start": "2027-01", "end": "2027-06", "when": "2027년 상반기"},
+    {"label": "삼성전자 HBM4E 생산 확대", "start": "2027-07", "end": "2027-12", "when": "2027년 하반기"}]},
   "match": [
    "AKR20261226042751003"
   ],
@@ -515,6 +528,13 @@
     "https://www.hennessyfunds.com/insights/company-spotlight-focus-fund-ast-space-mobile"
    ]
   ],
+  "timeline": {"title": "합작사 출범과 AST 위성 서비스 계획", "from": 2026, "to": 2029, "rows": [
+    {"label": "이통 3사 합작사 발표", "start": "2026-05", "end": "2026-05"},
+    {"label": "합작사 공식화", "start": "2026-10", "end": "2026-10"},
+    {"label": "AST 첫 전략 파트너 선정", "start": "2026-12-21", "end": "2026-12-21"},
+    {"label": "위성 6기 발사 가능", "start": "2027-01", "end": "2027-03", "when": "2027년 1분기", "note": "증권사 전망"},
+    {"label": "AST 상용 서비스 시작 목표", "start": "2027", "end": "2027"},
+    {"label": "자체 로켓 Blacklift 첫 비행 목표", "start": "2028-12", "end": "2028-12", "when": "2028년 말"}]},
   "match": [
    "jv-ast-satellite-partner",
    "att-t-mobile-and-verizon-joint-venture"
@@ -748,6 +768,11 @@
     "https://www.lightreading.com/wireless/6g"
    ]
   ],
+  "timeline": {"title": "7GHz 경매 추진 일정", "from": 2026, "to": 2030, "rows": [
+    {"label": "경매 방안 공개", "start": "2026-12-10", "end": "2026-12-10"},
+    {"label": "경매 방안 의결", "start": "2026-12-17", "end": "2026-12-17"},
+    {"label": "Upper C-band 경매(별도 대역)", "start": "2027-04", "end": "2027-04"},
+    {"label": "200MHz 이상 경매 법정 시한", "start": "", "end": "2029-07", "limit": true}]},
   "match": [
    "lightreading.com/wireless/6g"
   ],

@@ -281,6 +281,7 @@ def timeline_html(s, latest):
             x0, x1 = pos(edge(a)), pos(edge(b, True))
             if a == b and "-" in a:  # 하루나 한 달은 점 하나로 찍는다
                 x0 = x1 = round((x0 + x1) / 2, 2)
+        when = r.get("when", when)  # 상반기·1분기·연말처럼 원문 표현을 살릴 때
         when += f", {r['note']}" if r.get("note") else ""
         items.append((x0, x1, when, r))
     items.sort(key=lambda i: i[:2])

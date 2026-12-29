@@ -144,6 +144,8 @@ class Tests(unittest.TestCase):
         self.assertIn('class="span" style="left:0.0%;width:50.00%"', h)
         self.assertIn('class="end" style="left:100.0%"', h)
         self.assertIn("2031/12/31까지", h)
+        half = {**t, "rows": [{"label": "라", "start": "2030-01", "end": "2030-06", "when": "2030년 상반기"}]}
+        self.assertIn("<span>2030년 상반기</span>", B.timeline_html({"timeline": half}, "2031-01-01"))
         t["rows"].append({"label": "다", "start": "2030", "end": "2031"})
         self.assertIn('class="span low"', B.timeline_html({"timeline": t}, "2031-01-01"))
         t["rows"].pop()
