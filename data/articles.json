@@ -252,7 +252,9 @@
     "specific": true
    }
   ],
-  "companies": [],
+  "companies": [
+   "Huawei"
+  ],
   "issues": [
    "2026-12-28",
    "2026-12-29"
@@ -899,6 +901,48 @@
   "new_in": [
    "2026-12-21"
   ]
+ },
+ {
+  "id": "dt-huawei-5g",
+  "kind": "news",
+  "category": "ran",
+  "title": "도이치텔레콤, 2027년 5G 기지국 7,700곳 현대화… 화웨이 장비 계속 사용",
+  "org": "",
+  "date": "2026-12-18",
+  "source": "Light Reading",
+  "author": "Iain Morris",
+  "insight": "규정 초안 확정 여부가 유럽 RAN 공급사 구도와 통신사 교체 비용의 최대 변수, 관리 시스템 자체 개발 등 특정 공급사 의존 축소 움직임 확대 전망",
+  "points": [
+   "2027년 기존 기지국 약 7,700곳 현대화와 1,300곳 신설 계획, 1500MHz 대역의 5G 활용 추진",
+   "현지 소식통 기준 현대화 대상은 화웨이 4,250곳, Ericsson 2,300곳, Nokia 약 1,150곳, 회사는 공급사별 수치 비공개",
+   "독일 현행 규정은 코어망의 화웨이 장비를 2026년 말, RAN·전송망 관리 시스템을 2029년 말까지 교체 요구, RAN을 핵심 기능으로 재분류하는 규정 초안도 제출"
+  ],
+  "body": "2027년 기존 기지국 약 7,700곳 현대화와 1,300곳 신설 계획, 1500MHz 대역의 5G 활용 추진 현지 소식통 기준 현대화 대상은 화웨이 4,250곳, Ericsson 2,300곳, Nokia 약 1,150곳, 회사는 공급사별 수치 비공개 독일 현행 규정은 코어망의 화웨이 장비를 2026년 말, RAN·전송망 관리 시스템을 2029년 말까지 교체 요구, RAN을 핵심 기능으로 재분류하는 규정 초안도 제출",
+  "day": "2026-12-18",
+  "links": [
+   {
+    "url": "https://www.lightreading.com/5g/deutsche-telekom-to-carry-on-with-huawei-in-5g-upgrade",
+    "label": "Light Reading",
+    "specific": true
+   }
+  ],
+  "companies": [
+   "Deutsche Telekom",
+   "Ericsson",
+   "Nokia",
+   "Huawei"
+  ],
+  "issues": [
+   "2026-12-29"
+  ],
+  "new_in": [
+   "2026-12-29"
+  ],
+  "image": {
+   "url": "https://eu-images.contentstack.com/v3/assets/blt23eb5bbc4124baa6/blt91145ad098fa8214/67bf2aa09554103393cc3e2f/TH_DT.png?disable=upscale&width=1200&height=630&fit=crop",
+   "page": "https://www.lightreading.com/5g/deutsche-telekom-to-carry-on-with-huawei-in-5g-upgrade",
+   "credit": "Light Reading (Source: Deutsche Telekom)"
+  }
  },
  {
   "id": "qualcomm-cuts",
