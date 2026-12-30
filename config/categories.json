@@ -7,7 +7,7 @@
     {"id": "profiles", "name": "업체소개", "last": true, "keywords": ["업체소개", "업체 소개", "기업소개", "기업 소개", "회사 소개"]},
     {"id": "satellite", "name": "위성·NTN", "keywords": ["위성", "NTN", "D2D"]},
     {"id": "chips", "name": "반도체·플랫폼", "keywords": ["반도체", "칩", "플랫폼"]},
-    {"id": "ran", "name": "RAN·6G", "keywords": ["RAN", "6G", "주파수", "테스트", "계측", "표준"]},
+    {"id": "ran", "name": "AI-RAN·6G", "keywords": ["RAN", "6G", "주파수", "테스트", "계측", "표준"]},
     {"id": "telco", "name": "통신사·AI 인프라", "keywords": ["통신사", "통신장비", "CapEx", "보안", "인프라", "AI", "광전송", "데이터센터"]}
   ]
 }

@@ -91,7 +91,7 @@ class Tests(unittest.TestCase):
     def test_home_list_opens_in_place(self):
         cats = B.load("categories.json")["categories"]
         s, _ = B.merge([issue("02", news())], cats, {}, {"hide": [], "allow": []})
-        s[0]["labels"] = [("ran", "RAN·6G")]  # make_pages 가 넣는 값
+        s[0]["labels"] = [("ran", "AI-RAN·6G")]  # make_pages 가 넣는 값
         li = B.story_html(s[0], "", "2030-01-02", brief=True, period=True)
         title, detail = li.split("</summary>")
         self.assertIn(s[0]["title"], title)
