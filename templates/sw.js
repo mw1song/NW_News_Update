@@ -17,7 +17,7 @@ self.addEventListener("activate", (ev) => {
 const load = async (req) => {
   const cache = await caches.open(CACHE);
   const url = new URL(req.url);
-  const key = url.origin + url.pathname; // ?new=1 도 같은 화면
+  const key = url.searchParams.has("v") ? url.href : url.origin + url.pathname; // ?new=1 도 같은 화면
   const saved = await cache.match(key);
   const fresh = fetch(key, { cache: "no-cache" }).then(async (res) => {
     if (res.ok) await cache.put(key, res.clone());

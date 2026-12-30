@@ -552,6 +552,9 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
         for c in s["companies"]:
             by.setdefault(c, []).append(s)
     n_by = {c: len(xs) for c, xs in by.items()}
+    # 모양·동작 파일이 바뀌면 주소도 바뀌어, 새 페이지에 옛 파일이 섞이지 않는다
+    looks = [ROOT / "templates" / "assets" / n for n in ("style.css", "site.js")]
+    ver = hashlib.md5(b"".join(f.read_bytes() for f in looks)).hexdigest()[:8]
     layout = Template((ROOT / "templates" / "page.html").read_text(encoding="utf-8"))
     pages = {}
 
@@ -572,7 +575,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
                                  ("issues", "issues/index.html", "지난 호"),
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
-            title=e(title), base=base, gate=gate, aside=aside,
+            title=e(title), base=base, gate=gate, aside=aside, ver=ver,
             left=side_html("side-left", "통신사별 기사", side[0], n_by, base, company) if side[0] else "",
             right=side_html("side-right", "장비사·파트너사별 기사", side[1], n_by, base, company) if side[1] else "", band=band, nav=nav, hero=hero, content=content,
             latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates,
@@ -686,7 +689,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
     pages["manifest.webmanifest"] = (ROOT / "templates" / "manifest.webmanifest").read_text(encoding="utf-8")
     core = ["./"] + [p for p in pages if not p.startswith("issues/")]
     assets = sorted(f for f in (ROOT / "templates" / "assets").rglob("*") if f.is_file() and f.parent.name != "slides")  # 요약 이미지는 볼 때 저장
-    core += ["assets/" + f.relative_to(ROOT / "templates" / "assets").as_posix() for f in assets]
+    core += ["assets/" + f.relative_to(ROOT / "templates" / "assets").as_posix() + (f"?v={ver}" if f in looks else "") for f in assets]
     sw = (ROOT / "templates" / "sw.js").read_text(encoding="utf-8")
     seen = hashlib.md5((sw + "".join(pages.values())).encode() + b"".join(f.read_bytes() for f in assets))
     pages["sw.js"] = sw.replace("__CORE__", json.dumps(core)).replace("__VERSION__", seen.hexdigest()[:10])

@@ -110,9 +110,9 @@ h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline}
 .insight{margin-top:14px;max-width:46em;background:#e6eefb;border:1px solid #bdd0f0;border-radius:10px;padding:11px 15px}
 .insight b{display:inline-block;background:#fff;color:var(--navy);border:1px solid #a9c1ea;border-radius:99px;padding:0 11px;margin-right:8px;font-size:.875rem;white-space:nowrap}
 .lead .insight{background:#142c5c;border-color:#2f4f8d;color:#e6eefb}.lead .insight b{background:#0b1f44;border-color:#4a6fb5;color:var(--sky)}
-.sum:has(figure){display:grid;grid-template-columns:minmax(0,1fr) min(355px,46%);gap:0 28px;align-items:center}
+.sum:has(figure){display:grid;grid-template-columns:minmax(0,1fr) min(320px,42%);gap:0 28px;align-items:center}
 .sum .insight{max-width:none}.sum:not(:has(figure)) .insight{width:fit-content;max-width:100%}
-.when+h3,.when+.org{margin-top:8px}.when .srcs{color:var(--navy);font-weight:600;margin-right:-3px}
+.when+h3,.when+.org{margin-top:14px}.brief .when{margin-bottom:4px}.when .srcs{color:var(--navy);font-weight:600;margin-right:-3px}
 figure{margin:0}
 figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#dbe5f5}
 figcaption{font-size:.8125rem;line-height:1.5;color:var(--muted);margin-top:5px}.lead figcaption{color:var(--sky)}
