@@ -76,7 +76,7 @@ main{padding-block:44px 72px;container-type:inline-size;min-width:0}
 .side li a.none,.side li a.none b{color:var(--muted);font-weight:400}
 .side li a[aria-current]{background:var(--navy);color:#fff}.side li a[aria-current] b{color:var(--sky)}
 .grp>button:focus-visible{outline:3px solid var(--signal);outline-offset:1px}
-/* 메인의 일정·지난 호: 넓은 화면에서는 업체 메뉴 오른쪽 끝, 좁으면 기사 아래 */
+/* 일정·지난 호: 넓은 화면에서는 업체 메뉴 오른쪽 끝, 좁으면 기사 아래 */
 .shell:has(.extra){grid-template-columns:200px minmax(0,1fr) 200px 300px}
 .extra{padding-block:44px 24px;font-size:.9375rem}.extra .events time{font-size:.8125rem}.extra .events li{padding:11px 0}.extra .plain li{padding:7px 0}
 .extra h2{font-size:1.0625rem;padding-bottom:8px}
