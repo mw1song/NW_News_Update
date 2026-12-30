@@ -95,7 +95,8 @@ class Tests(unittest.TestCase):
         li = B.story_html(s[0], "", "2030-01-02", brief=True, period=True)
         title, detail = li.split("</summary>")
         self.assertIn(s[0]["title"], title)
-        self.assertIn('class="links"', detail)
+        self.assertIn("AI-RAN·6G", title)  # 분류는 제목 위 줄에 나온다
+        self.assertIn("업계 시사점" if s[0].get("insight") else s[0]["body"], detail)
         self.assertNotIn(' id="', li)  # 같은 기사가 여러 분야에 나와도 id 가 겹치지 않는다
 
     def test_side_menu_sorted_by_revenue(self):

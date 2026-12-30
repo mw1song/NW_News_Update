@@ -322,11 +322,15 @@ def timeline_html(s, latest):
 
 
 def links_html(s):
+    """매체 이름에 원문 링크를 건다. 링크가 없는 매체는 이름만 적는다."""
     out = []
     for x in s["links"]:
         label = e(x["label"]) + ("" if x["specific"] else " (목록 페이지)")
         out.append(f'<a href="{e(x["url"])}" target="_blank" rel="noopener noreferrer">{label}</a>')
-    return "".join(out) or '<span class="nolink">원문 링크 없음</span>'
+    names = [x["label"] for x in s["links"]]
+    out += [f"<span>{e(p)}</span>" for p in s["source"].split(" / ")
+            if p.strip() and not any(p in n or n in p for n in names)]
+    return "".join(out)
 
 
 def is_new(s, latest):
@@ -341,7 +345,7 @@ def points_html(s):
 
 
 def insight_html(s):
-    return f'<div class="insight"><b>업계 시사점</b><p>{e(s["insight"])}</p></div>' if s.get("insight") else ""
+    return f'<div class="insight"><p><b>업계 시사점</b> {e(s["insight"])}</p></div>' if s.get("insight") else ""
 
 
 def image_html(s):
@@ -380,18 +384,13 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
     new = '<span class="new">NEW</span> ' if is_new(s, latest) else ""
     if period and not new:
         new = '<span class="new" hidden>NEW</span> '
-    src = f'<span>{e(s["source"])}</span>' if s["source"] else ""
     author = f'<span>{e(s["author"])}</span>' if s["author"] else ""
-    # 제목 위 한 줄: 날짜, 분류, 매체
+    # 제목 위 한 줄: 날짜, 분류, 업체, 원문
     cat = "".join(f'<a class="cat" href="{base}category/{c}.html">{e(n)}</a>' for c, n in s["labels"])
-    head = f'<div class="when"><time>{e(s["date"])}</time>{cat}{src}{author}</div>'
-    tags = "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
-    hist = "".join(f'<a href="{base}issues/{d}.html">{kdate(d)}</a>' for d in s["issues"])
+    tags = "".join(f'<a class="co" href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
+    head = f'<div class="when"><time>{e(s["date"])}</time>{cat}{tags}{links_html(s)}{author}</div>'
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] and s["org"] not in s["companies"] and s["org"] not in s["title"] else ""
-    detail = f'''<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{timeline_html(s, latest)}{slide_html(s, base)}
-<div class="links"><b>원문</b>{links_html(s)}</div>
-<div class="tags">{tags}</div>
-<div class="hist">실린 호 {hist}</div>'''
+    detail = f'''<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{timeline_html(s, latest)}{slide_html(s, base)}'''
     if brief:  # 제목만 보이고, 누르면 아래로 펼쳐진다
         return (f'<li class="story brief"{attr}>{head}<details><summary><h3>{e(s["title"])} {new}</h3></summary>'
                 f'{org}{detail}</details></li>')
