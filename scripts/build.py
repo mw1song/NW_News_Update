@@ -400,7 +400,7 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
     tags = "".join(f'<a class="co" href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
     head = f'<div class="when"><time>{e(s["date"])}</time>{cat}{tags}{links_html(s)}{author}</div>'
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] and s["org"] not in s["companies"] and s["org"] not in s["title"] else ""
-    text, image = points_html(s) + insight_html(s), image_html(s)
+    text, image = points_html(s), image_html(s) + insight_html(s)  # 시사점은 사진 아래까지 전체 폭
     below = timeline_html(s, latest) + slide_html(s, base)
     if brief:  # 제목만 보이고, 누르면 아래로 펼쳐진다
         return (f'<li class="story brief"{attr}>{head}<details><summary><h3>{e(s["title"])} {new}</h3></summary>'
@@ -607,9 +607,9 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
         hero += f'''<section class="lead" data-issue="{d}"{off}><div class="wrap">
 <h1>{title_html(lead, f"category/{cat_page(lead)}#{lead['id']}")}</h1><div>
 {points_html(lead)}
-{insight_html(lead)}
 <p class="src">{e(lead["source"])}, {e(lead["date"])}</p></div>
 {image_html(lead)}
+{insight_html(lead)}
 </div></section>'''
         body = feed(rest, "", d, anchor=False) if rest else '<p class="empty">추가 새 소식 없음</p>'
         news += f'<div data-issue="{d}"{off}>{body}</div>'
