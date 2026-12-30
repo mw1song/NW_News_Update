@@ -415,9 +415,9 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
     if brief:  # 제목만 보이고, 누르면 아래로 펼쳐진다
         return (f'<li class="story brief"{attr}>{head}<details><summary><h3>{e(s["title"])} {new}</h3></summary>'
                 f'{org}<div class="sum"><div>{text}</div>{image}</div>{below}</details></li>')
-    return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}><div class="sum">{head}<div>
+    return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}><div class="sum">{head}
 {org}<h3>{new}{title_html(s)}</h3>
-{text}</div>{image}</div>{below}</li>'''
+<div>{text}</div>{image}</div>{below}</li>'''
 
 
 def in_cat(s, cid):
