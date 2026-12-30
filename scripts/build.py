@@ -545,7 +545,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
     layout = Template((ROOT / "templates" / "page.html").read_text(encoding="utf-8"))
     pages = {}
 
-    def page(path, title, content, current="", hero="", company=""):
+    def page(path, title, content, current="", hero="", company="", aside=""):
         base = "../" * path.count("/")
         band = "".join(
             f'<div class="cell"{f""" data-ends="{" ".join(ends)}" """.rstrip() if cid in plan else ""}'
@@ -562,7 +562,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
                                  ("issues", "issues/index.html", "지난 호"),
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
-            title=e(title), base=base, gate=gate,
+            title=e(title), base=base, gate=gate, aside=aside,
             left=side_html("side-left", "통신사별 기사", side[0], n_by, base, company) if side[0] else "",
             right=side_html("side-right", "장비사·파트너사별 기사", side[1], n_by, base, company) if side[1] else "", band=band, nav=nav, hero=hero, content=content,
             latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates,
@@ -602,11 +602,11 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
                        f'{feed(xs, "", latest, top=3, brief=True, period=True, skips=skips)}</section>')
     recent = "".join(f'<li><a href="issues/{i["date"]}.html">{kdate(i["date"])}</a></li>'
                      for i in reversed(issues[-7:]))
-    pages_main = f'''<div class="cols"><div>
-<section><h2>새 소식</h2>{news}</section>{blocks}</div>
-<aside><section><h2><a href="category/events.html">다가오는 일정</a></h2>{events_html(events)}</section>
-<section><h2><a href="issues/index.html">지난 호</a></h2><ul class="plain">{recent}</ul></section></aside></div>'''
-    page("index.html", "통신·위성·반도체 뉴스", pages_main, hero=hero)
+    pages_main = f'''<div class="cols">
+<section><h2>새 소식</h2>{news}</section>{blocks}</div>'''
+    aside = f'''<aside class="extra" aria-label="일정과 지난 호"><section><h2><a href="category/events.html">다가오는 일정</a></h2>{events_html(events)}</section>
+<section><h2><a href="issues/index.html">지난 호</a></h2><ul class="plain">{recent}</ul></section></aside>'''
+    page("index.html", "통신·위성·반도체 뉴스", pages_main, hero=hero, aside=aside)
 
     # 카테고리
     for cid, n in menu:
