@@ -200,12 +200,17 @@ def merge(issues, cats, companies, overrides, curated=()):
 
 def merge_events(issues):
     out = []
+    fixes = json.loads((ROOT / "config" / "events.json").read_text(encoding="utf-8"))
+    fixes.pop("_설명", None)
     for iss in reversed(issues):  # 최신호의 이름을 우선
         for it in iss["items"]:
             if it["kind"] == "events" and it["start"] and not it["hold"] and not any(
                     x["start"] == it["start"] and (x["title"].startswith(it["title"])
                                                    or it["title"].startswith(x["title"])) for x in out):
                 out.append({k: it[k] for k in ("title", "date", "start", "end")})
+    for x in out:
+        for a, b in fixes.items():
+            x["title"] = x["title"].replace(a, b)
     return sorted(out, key=lambda x: x["start"])
 
 

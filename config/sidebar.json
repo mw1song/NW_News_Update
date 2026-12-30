@@ -2,7 +2,7 @@
   "_설명": "좌우 업체 메뉴. 이름은 companies.json 과 같아야 합니다. right 는 통신장비사(top, 적은 순서대로)가 먼저 나오고, 그 아래 파트너사는 revenue(최근 연간 매출, 십억 달러)가 큰 순서로 자동 정렬하고, 비공개는 null 로 적어 맨 뒤에 둡니다.",
   "left": [
     {"name": "국내 통신사", "companies": ["SKT", "KT", "LG U+"]},
-    {"name": "해외 통신사", "companies": ["AT&T", "Verizon", "T-Mobile", "Deutsche Telekom", "Vodafone", "Telefónica", "Orange", "BT", "Bouygues Telecom", "Free-iliad", "SFR", "SoftBank", "KDDI", "NTT Docomo", "Airtel", "BSNL"]}
+    {"name": "해외 통신사", "companies": ["AT&T", "Verizon", "T-Mobile", "Deutsche Telekom", "Vodafone", "Telefónica", "Orange", "BT", "Bouygues Telecom", "Free-iliad", "SFR", "SoftBank", "KDDI", "NTT Docomo", "Airtel", "BSNL", "Ooredoo", "Türk Telekom", "Zain"]}
   ],
   "right": {
     "top": {"name": "통신장비사", "companies": ["Huawei", "Ericsson", "Nokia"]},

@@ -32,7 +32,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [],
   "timeline": {
@@ -77,6 +78,56 @@
   "slide": "nsa-cnsa2-f5d4135b.png"
  },
  {
+  "id": "ooredoo-palestine",
+  "kind": "people",
+  "category": "people",
+  "title": "Ooredoo, 팔레스타인 법인 지분 10.3%p를 Bank of Palestine에 매각 합의",
+  "org": "Ooredoo",
+  "date": "2026/12/27",
+  "source": "The Edge / Developing Telecoms",
+  "author": "",
+  "insight": "현지 금융기관의 지분 참여로 면허 요건과 투자 부담을 함께 덜어내는 방식, 거래 완료 여부와 4G 출시 시점이 다음 확인 대상",
+  "also": [],
+  "points": [
+   "Ooredoo Group, 팔레스타인 법인 지분 10.3%p 매각 합의를 2026/12/27 카타르 증권거래소에 공시, 거래 완료 시 효력 발생",
+   "완료 후 지분은 Ooredoo 40%(경영권 유지), Bank of Palestine 28%, 팔레스타인투자기금 20%",
+   "사업 면허 요건 충족과 전략적 투자자 확보 목적, 서안·가자지구 4G 서비스 출시 준비 중"
+  ],
+  "body": "Ooredoo Group, 팔레스타인 법인 지분 10.3%p 매각 합의를 2026/12/27 카타르 증권거래소에 공시, 거래 완료 시 효력 발생 완료 후 지분은 Ooredoo 40%(경영권 유지), Bank of Palestine 28%, 팔레스타인투자기금 20% 사업 면허 요건 충족과 전략적 투자자 확보 목적, 서안·가자지구 4G 서비스 출시 준비 중",
+  "day": "2026-12-27",
+  "links": [
+   {
+    "url": "https://edgeconsultancykw.com/ooredoo-palestine-bank-of-palestine-strategic-investor-agreement/",
+    "label": "The Edge",
+    "specific": true
+   },
+   {
+    "url": "https://developingtelecoms.com/telecom-business/telecom-investment-mergers/21345-bank-of-palestine-takes-28-stake-in-ooredoo-palestine.html",
+    "label": "Developing Telecoms",
+    "specific": true
+   },
+   {
+    "url": "https://www.qatarliving.com/en/article/ooredoo-group-cuts-ooredoo-palestine-stake-bank-of-palestine-deal",
+    "label": "Qatar Living",
+    "specific": true
+   }
+  ],
+  "companies": [
+   "Ooredoo"
+  ],
+  "issues": [
+   "2026-12-30"
+  ],
+  "new_in": [
+   "2026-12-30"
+  ],
+  "image": {
+   "url": "https://developingtelecoms.com/images/stories/Places/Palestine-Ramallah-600.jpg",
+   "page": "https://developingtelecoms.com/telecom-business/telecom-investment-mergers/21345-bank-of-palestine-takes-28-stake-in-ooredoo-palestine.html",
+   "credit": "Developing Telecoms"
+  }
+ },
+ {
   "id": "vodafone-breach",
   "kind": "news",
   "category": "telco",
@@ -111,7 +162,8 @@
   ],
   "issues": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-28",
@@ -155,7 +207,8 @@
   ],
   "issues": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-28",
@@ -282,6 +335,46 @@
   }
  },
  {
+  "id": "tti-ceo",
+  "kind": "people",
+  "category": "people",
+  "title": "Türk Telekom International 신임 CEO에 Zeynep Özden 선임",
+  "org": "Türk Telekom International",
+  "date": "2026/12/25",
+  "source": "Türk Telekom International / Telecompaper",
+  "author": "",
+  "insight": "마케팅·고객경험 출신 경영자가 국제 도매 사업을 총괄, 회선 판매 중심 사업의 서비스 확대 여부가 관전 요소",
+  "also": [],
+  "points": [
+   "Türk Telekom의 마케팅·고객경험 총괄 Zeynep Özden, 국제 통신 자회사 Türk Telekom International CEO로 선임",
+   "2017년 그룹 합류, 2022/09부터 마케팅·고객경험 부문 담당",
+   "전임 Yavuz Yıldırım은 본사 전략·도매 서비스 총괄로 이동, 마케팅·고객경험 총괄 후임은 Ahmet Kamil Gençel"
+  ],
+  "body": "Türk Telekom의 마케팅·고객경험 총괄 Zeynep Özden, 국제 통신 자회사 Türk Telekom International CEO로 선임 2017년 그룹 합류, 2022/09부터 마케팅·고객경험 부문 담당 전임 Yavuz Yıldırım은 본사 전략·도매 서비스 총괄로 이동, 마케팅·고객경험 총괄 후임은 Ahmet Kamil Gençel",
+  "day": "2026-12-25",
+  "links": [
+   {
+    "url": "https://turktelekomint.com/management/",
+    "label": "TTI 경영진 소개",
+    "specific": false
+   },
+   {
+    "url": "https://telecompaper.com/news/turk-telekom-international-gets-new-ceo--1593035",
+    "label": "Telecompaper",
+    "specific": true
+   }
+  ],
+  "companies": [
+   "Türk Telekom"
+  ],
+  "issues": [
+   "2026-12-30"
+  ],
+  "new_in": [
+   "2026-12-30"
+  ]
+ },
+ {
   "id": "broadcom-tsmc",
   "kind": "earnings",
   "category": "market",
@@ -306,7 +399,8 @@
   ],
   "issues": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-28",
@@ -338,12 +432,54 @@
   ],
   "issues": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-28",
    "2026-12-29"
   ]
+ },
+ {
+  "id": "huawei-zain",
+  "kind": "news",
+  "category": "ran",
+  "title": "화웨이, Zain Bahrain 통신망 전체 교체하고 5G-A로 전환하는 5년 계약",
+  "org": "",
+  "date": "2026/12/24",
+  "source": "Huawei 뉴스룸",
+  "author": "",
+  "insight": "중동에서 5G-A 투자가 전체 망 교체로 이어진 사례, 협약 금액과 세부 구축 일정은 발표에 없어 실제 전환 속도 확인 필요",
+  "also": [],
+  "points": [
+   "기존 통신망 전체를 화웨이 장비로 교체하고 5G-A 지원망으로 전환하는 5년 기본 협약",
+   "2.3GHz·C-Band 듀얼밴드 Massive MIMO와 FDD·TDD 주파수 묶음 기술 적용",
+   "체감 품질별 요금, 고정무선접속(FWA), 기업 전용망, AI 기반 망 운영까지 협력 범위 확대"
+  ],
+  "body": "기존 통신망 전체를 화웨이 장비로 교체하고 5G-A 지원망으로 전환하는 5년 기본 협약 2.3GHz·C-Band 듀얼밴드 Massive MIMO와 FDD·TDD 주파수 묶음 기술 적용 체감 품질별 요금, 고정무선접속(FWA), 기업 전용망, AI 기반 망 운영까지 협력 범위 확대",
+  "day": "2026-12-24",
+  "links": [
+   {
+    "url": "https://www.huawei.com/en/news/2026/12/gulf-zain-cooperation-5year",
+    "label": "Huawei 뉴스룸",
+    "specific": true
+   }
+  ],
+  "companies": [
+   "Huawei",
+   "Zain"
+  ],
+  "issues": [
+   "2026-12-24"
+  ],
+  "new_in": [
+   "2026-12-24"
+  ],
+  "image": {
+   "url": "https://www-file.huawei.com/dam/asset/view/261224-02.jpg",
+   "page": "https://www.huawei.com/en/news/2026/12/gulf-zain-cooperation-5year",
+   "credit": "Huawei"
+  }
  },
  {
   "id": "china-ai-chips",
@@ -397,10 +533,10 @@
   "also": [],
   "points": [
    "인도 내각인사위원회, Tarun Chhabra를 BSNL 회장 겸 대표(CMD)로 승인",
-   "2027/01/01 취임, 임기 3년",
+   "2027/01 중순 부임 전망(PTI 2026/12/29 보도), 임기는 부임일부터 3년",
    "2024/07부터 재임한 관료 출신 A. Robert J. Ravi의 후임"
   ],
-  "body": "인도 내각인사위원회, Tarun Chhabra를 BSNL 회장 겸 대표(CMD)로 승인 2027/01/01 취임, 임기 3년 2024/07부터 재임한 관료 출신 A. Robert J. Ravi의 후임",
+  "body": "인도 내각인사위원회, Tarun Chhabra를 BSNL 회장 겸 대표(CMD)로 승인 2027/01 중순 부임 전망(PTI 2026/12/29 보도), 임기는 부임일부터 3년 2024/07부터 재임한 관료 출신 A. Robert J. Ravi의 후임",
   "day": "2026-12-23",
   "links": [
    {
@@ -412,6 +548,11 @@
     "url": "https://www.newindianexpress.com/business/2026/Dec/23/govt-appoints-former-nokia-india-country-head-tarun-chhabra-as-new-bsnl-cmd-2",
     "label": "New Indian Express",
     "specific": true
+   },
+   {
+    "url": "https://money.rediff.com/news/market/tarun-chhabra-to-lead-bsnl-as-cmd-in-mid-january/61044220261229",
+    "label": "PTI (Rediff)",
+    "specific": true
    }
   ],
   "companies": [
@@ -422,7 +563,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-24"
@@ -748,7 +890,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-24"
@@ -810,7 +953,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-23"
@@ -894,7 +1038,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-23"
@@ -938,7 +1083,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-23"
@@ -987,7 +1133,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-23"
@@ -1031,7 +1178,8 @@
    "2026-12-23",
    "2026-12-24",
    "2026-12-27",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-23"
@@ -1075,7 +1223,8 @@
    "2026-12-23",
    "2026-12-24",
    "2026-12-27",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-23"
@@ -1156,7 +1305,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-22"
@@ -1242,7 +1392,8 @@
    "2026-12-23",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-21"
@@ -1287,7 +1438,8 @@
    "2026-12-23",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-21"
@@ -1327,9 +1479,60 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": []
+ },
+ {
+  "id": "nokia-execs",
+  "kind": "people",
+  "category": "people",
+  "title": "Nokia 모바일 인프라 부문 임원 4명 연말 퇴사 보도, 2027/01/01 경영진 개편",
+  "org": "Nokia",
+  "date": "2026/12/18",
+  "source": "DatacenterDynamics / Light Reading",
+  "author": "",
+  "insight": "무선망·코어망 책임자 동시 교체, AI-RAN 전환기의 제품 계획과 고객 대응 연속성이 확인 대상",
+  "also": [],
+  "points": [
+   "무선망 Mark Atkinson, 최고운영책임자 Pekka Nurmi, 제품 개발 Niko Lalu, 코어망 Kal De가 2026년 말 퇴사 예정(핀란드 Helsingin Sanomat 보도)",
+   "Nokia, 2027/01/01 모바일 인프라 부문 경영진 개편과 일부 임원의 연말 퇴사 확인",
+   "매체는 CEO와의 의견 차이를 배경으로 보도, Nokia 성명은 강점 분야 집중과 운영 단순화로 설명"
+  ],
+  "body": "무선망 Mark Atkinson, 최고운영책임자 Pekka Nurmi, 제품 개발 Niko Lalu, 코어망 Kal De가 2026년 말 퇴사 예정(핀란드 Helsingin Sanomat 보도) Nokia, 2027/01/01 모바일 인프라 부문 경영진 개편과 일부 임원의 연말 퇴사 확인 매체는 CEO와의 의견 차이를 배경으로 보도, Nokia 성명은 강점 분야 집중과 운영 단순화로 설명",
+  "day": "2026-12-18",
+  "links": [
+   {
+    "url": "https://www.datacenterdynamics.com/en/news/four-nokia-execs-to-depart-amid-disagreements-with-ceo-report/",
+    "label": "DatacenterDynamics",
+    "specific": true
+   },
+   {
+    "url": "https://www.lightreading.com/operations/eurobites-nokia-facing-management-exodus-report",
+    "label": "Light Reading",
+    "specific": true
+   },
+   {
+    "url": "https://www.sdxcentral.com/news/nokia-loses-ran-veteran-mark-atkinson/",
+    "label": "SDxCentral",
+    "specific": true
+   }
+  ],
+  "companies": [
+   "Nokia"
+  ],
+  "issues": [
+   "2026-12-18"
+  ],
+  "new_in": [
+   "2026-12-18"
+  ],
+  "image": {
+   "url": "https://media.datacenterdynamics.com/media/images/nokia_CB_1.d6aad2dd.fill-1200x630.jpg",
+   "page": "https://www.datacenterdynamics.com/en/news/four-nokia-execs-to-depart-amid-disagreements-with-ceo-report/",
+   "credit": "DatacenterDynamics"
+  }
  },
  {
   "id": "dt-huawei-5g",
@@ -1574,7 +1777,13 @@
   ],
   "body": "주요 통신 장비사, 기지국 연산용 칩을 NVIDIA·Intel로 전환 중(Light Reading 보도) Marvell의 5G RAN 사업 입지 축소 데이터센터용 광통신·맞춤형 반도체에서 성장 동력 모색",
   "day": "2026-12-17",
-  "links": [],
+  "links": [
+   {
+    "url": "https://www.lightreading.com/5g/marvell-can-avoid-doomsday-in-5g-after-nokia-samsung-setbacks",
+    "label": "Light Reading",
+    "specific": true
+   }
+  ],
   "companies": [
    "Intel",
    "Marvell",
@@ -1628,7 +1837,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [],
   "image": {
@@ -2025,7 +2235,8 @@
   "companies": [],
   "issues": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": [
    "2026-12-28"
@@ -2065,7 +2276,8 @@
    "2026-12-24",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": []
  },
@@ -2175,7 +2387,8 @@
   ],
   "issues": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "new_in": []
  }

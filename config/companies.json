@@ -41,5 +41,8 @@
   "Telefónica": ["Telefónica", "Telefonica"],
   "Verizon": ["Verizon"],
   "Keysight": ["Keysight", "키사이트"],
-  "VIAVI": ["VIAVI"]
+  "VIAVI": ["VIAVI"],
+  "Ooredoo": ["Ooredoo"],
+  "Türk Telekom": ["Türk Telekom", "Turk Telekom"],
+  "Zain": ["Zain"]
 }
