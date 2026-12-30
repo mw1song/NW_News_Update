@@ -327,10 +327,20 @@ def links_html(s):
     for x in s["links"]:
         label = e(x["label"]) + ("" if x["specific"] else " (목록 페이지)")
         out.append(f'<a href="{e(x["url"])}" target="_blank" rel="noopener noreferrer">{label}</a>')
+    if out:
+        out.insert(0, '<span class="srcs">원문링크</span>')
     names = [x["label"] for x in s["links"]]
     out += [f"<span>{e(p)}</span>" for p in s["source"].split(" / ")
             if p.strip() and not any(p in n or n in p for n in names)]
     return "".join(out)
+
+
+def title_html(s, fallback=""):
+    """제목을 누르면 원문이 열린다. 기사 주소를 목록 주소보다 먼저 쓴다."""
+    x = next((x for x in s["links"] if x["specific"]), s["links"][0] if s["links"] else None)
+    if x:
+        return f'<a href="{e(x["url"])}" target="_blank" rel="noopener noreferrer">{e(s["title"])}</a>'
+    return f'<a href="{fallback}">{e(s["title"])}</a>' if fallback else e(s["title"])
 
 
 def is_new(s, latest):
@@ -390,14 +400,14 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
     tags = "".join(f'<a class="co" href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
     head = f'<div class="when"><time>{e(s["date"])}</time>{cat}{tags}{links_html(s)}{author}</div>'
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] and s["org"] not in s["companies"] and s["org"] not in s["title"] else ""
-    detail = f'''<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{timeline_html(s, latest)}{slide_html(s, base)}'''
+    text, image = points_html(s) + insight_html(s), image_html(s)
+    below = timeline_html(s, latest) + slide_html(s, base)
     if brief:  # 제목만 보이고, 누르면 아래로 펼쳐진다
         return (f'<li class="story brief"{attr}>{head}<details><summary><h3>{e(s["title"])} {new}</h3></summary>'
-                f'{org}{detail}</details></li>')
-    return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}>{head}<div>
-{org}<h3>{new}{e(s["title"])}</h3>
-{detail}
-</div></li>'''
+                f'{org}<div class="sum"><div>{text}</div>{image}</div>{below}</details></li>')
+    return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}><div class="sum"><div>{head}
+{org}<h3>{new}{title_html(s)}</h3>
+{text}</div>{image}</div>{below}</li>'''
 
 
 def in_cat(s, cid):
@@ -585,7 +595,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
         for s in (lead, *rest):
             skips.setdefault(s["id"], []).append(d)
         hero += f'''<section class="lead" data-issue="{d}"{off}><div class="wrap">
-<h1><a href="category/{cat_page(lead)}#{lead["id"]}">{e(lead["title"])}</a></h1><div>
+<h1>{title_html(lead, f"category/{cat_page(lead)}#{lead['id']}")}</h1><div>
 {points_html(lead)}
 {insight_html(lead)}
 <p class="src">{e(lead["source"])}, {e(lead["date"])}</p></div>

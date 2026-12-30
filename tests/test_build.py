@@ -88,6 +88,13 @@ class Tests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             B.gate_value({})
 
+    def test_title_opens_original(self):
+        link = lambda u, ok: {"url": u, "label": "매체", "specific": ok}
+        s = {"title": "제목", "links": [link("https://a.com/list", False), link("https://a.com/story", True)]}
+        self.assertIn('href="https://a.com/story"', B.title_html(s))
+        self.assertEqual(B.title_html({"title": "제목", "links": []}), "제목")
+        self.assertIn('href="x.html"', B.title_html({"title": "제목", "links": []}, "x.html"))
+
     def test_home_list_opens_in_place(self):
         cats = B.load("categories.json")["categories"]
         s, _ = B.merge([issue("02", news())], cats, {}, {"hide": [], "allow": []})
