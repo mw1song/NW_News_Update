@@ -617,7 +617,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
             rows = "".join(
                 f'<tr><th scope="row">{e(s["title"])}</th><td>{e(s["body"])}</td>'
                 f'<td>{e(s["source"])}<br><time>{e(s["date"])}</time></td></tr>' for s in stocks)
-            body = (f'<section data-issue="{stock_day}"{"" if stock_day == latest else " hidden"}><h2>주요 기업 소식</h2><p class="note">{kdate(stock_day)} 호 기준</p>'
+            body = (f'<section data-issue="{stock_day}"{"" if stock_day == latest else " hidden"}><h2>주요 기업 소식</h2><p class="note">{kdate(stock_day)} 기준</p>'
                     f'<div class="scroll"><table><thead><tr><th>기업</th><th>내용</th><th>출처</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div></section><section><h2>실적</h2>{body}</section>')
         note = f"기사 {count[cid]['day']}건"
@@ -655,8 +655,8 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
                 f'<span>기사 {len(xs)}건, 처음 실린 소식 {n_new}건</span></li>')
         body = "".join(f'<section><h2>{e(n)}</h2>{feed(ys, "../", latest)}</section>'
                        for cid, n in menu if (ys := [s for s in xs if s["category"] == cid]))
-        page(f"issues/{d}.html", f"{kdate(d)} 호",
-             simple(f"{kdate(d)} 호", f"기사 {len(xs)}건", body), "issues")
+        page(f"issues/{d}.html", f"{kdate(d)}",
+             simple(f"{kdate(d)}", f"기사 {len(xs)}건", body), "issues")
     page("issues/index.html", "지난 호",
          simple("지난 호", f"모두 {len(issues)}개 호", f'<ul class="issuelist">{lst}</ul>'), "issues")
 
