@@ -12,6 +12,17 @@ python scripts/build.py --add "뉴스레터.html"
 2. 기사를 추출해 `config/stories.json`의 정리 내용과 연결하고 `docs/`를 새로 만듭니다.
 3. 신규, 병합, 보류, 경고 내역이 화면과 `reports/`에 나옵니다. "요약 작성 필요" 경고가 나온 기사는 `config/stories.json`에 핵심 요약 3개(`points`)와 업계 시사점(`insight`)을 개조식으로 추가하고 다시 실행합니다. 새로 게시될 본문도 함께 나오니 읽어 본 뒤 커밋하고 푸시합니다.
 
+### 업데이트할 때 항상 확인할 곳
+
+기사를 업데이트할 때마다 아래 Light Reading 두 섹션을 빠짐없이 확인합니다.
+
+- 무선: https://www.lightreading.com/wireless
+- 반도체: https://www.lightreading.com/network-technology/semiconductors
+
+1. **수집:** 두 섹션에서 최근 3일 기사 목록을 모읍니다. 업데이트를 며칠 걸렀으면 그 기간만큼 넓힙니다.
+2. **검토:** 이미 실린 소식은 빼고, 원문을 읽어 통신망·반도체 관련 주요 기사를 고릅니다.
+3. **반영:** 고른 기사를 "URL로 기사 추가" 방식으로 정리해 기사 게시일에 싣습니다. 새 기사가 없으면 없다고 기록합니다.
+
 `docs/index.html`을 더블클릭하면 올리기 전에 미리 볼 수 있습니다.
 
 ## URL로 기사 추가
