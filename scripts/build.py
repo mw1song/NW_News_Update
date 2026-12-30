@@ -573,8 +573,8 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
         rest = [s for s in pool if s is not lead]
         for s in (lead, *rest):
             skips.setdefault(s["id"], []).append(d)
-        hero += f'''<section class="lead" data-issue="{d}"{off}><div class="wrap"><div>
-<h1><a href="category/{cat_page(lead)}#{lead["id"]}">{e(lead["title"])}</a></h1>
+        hero += f'''<section class="lead" data-issue="{d}"{off}><div class="wrap">
+<h1><a href="category/{cat_page(lead)}#{lead["id"]}">{e(lead["title"])}</a></h1><div>
 {points_html(lead)}
 {insight_html(lead)}
 <p class="src">{e(lead["source"])}, {e(lead["date"])}</p></div>
