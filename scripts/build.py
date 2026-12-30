@@ -382,11 +382,12 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
         new = '<span class="new" hidden>NEW</span> '
     src = f'<span>{e(s["source"])}</span>' if s["source"] else ""
     author = f'<span>{e(s["author"])}</span>' if s["author"] else ""
-    head = (f'<div class="when"><time>{e(s["date"])}</time>{src}{author}</div>')
-    tags = "".join(f'<a class="cat" href="{base}category/{c}.html">{e(n)}</a>' for c, n in s["labels"])
-    tags += "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
+    # 제목 위 한 줄: 날짜, 분류, 매체
+    cat = "".join(f'<a class="cat" href="{base}category/{c}.html">{e(n)}</a>' for c, n in s["labels"])
+    head = f'<div class="when"><time>{e(s["date"])}</time>{cat}{src}{author}</div>'
+    tags = "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
     hist = "".join(f'<a href="{base}issues/{d}.html">{kdate(d)}</a>' for d in s["issues"])
-    org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] else ""
+    org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] and s["org"] not in s["companies"] and s["org"] not in s["title"] else ""
     detail = f'''<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{timeline_html(s, latest)}{slide_html(s, base)}
 <div class="links"><b>원문</b>{links_html(s)}</div>
 <div class="tags">{tags}</div>
