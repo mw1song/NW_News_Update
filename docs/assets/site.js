@@ -147,7 +147,7 @@ if (root.classList.contains("locked")) {
     btn.disabled = true;
     msg.textContent = "";
     try {
-      if (await derive(pw.value) === want) {
+      if (await derive(pw.value.normalize("NFC")) === want) {
         save("sessionStorage", "gate", root.dataset.gate);
         root.classList.remove("locked");
         pw.value = "";

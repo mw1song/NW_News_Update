@@ -192,6 +192,16 @@ class Tests(unittest.TestCase):
         self.assertEqual(B.pick_lead(xs, "2030-01-05", picks)["id"], "other")
         self.assertEqual(B.pick_lead(xs, "2030-01-03", picks)["id"], "new")
 
+    def test_missing_photo_shows_company_logos(self):
+        s = {"title": "제목", "companies": ["Nokia", "없는 업체"]}
+        h = B.image_html(s, "../")
+        self.assertIn('src="../assets/logos/nokia.svg" alt="Nokia"', h)
+        self.assertIn("<b>없는 업체</b>", h)
+        self.assertEqual(B.image_html({**s, "companies": []}), "")
+        self.assertEqual(B.image_html({**s, "slide": "a.png"}), "")
+        photo = B.image_html({**s, "image": {"url": "https://a.com/i", "page": "https://a.com", "credit": "가"}})
+        self.assertIn("<template><img", photo)
+
     def test_wrong_highlight_is_reported(self):
         xs = [{"id": "a", "day": "2030-01-02"}]
         days = {"2030-01-01", "2030-01-02"}

@@ -358,14 +358,24 @@ def insight_html(s):
     return f'<div class="insight"><b>업계 시사점</b><p>{e(s["insight"])}</p></div>' if s.get("insight") else ""
 
 
-def image_html(s):
-    """원문 매체가 공개한 대표 이미지를 그 매체 주소에서 바로 불러온다. 없거나 열리지 않으면 No image 로 채운다."""
-    m = s.get("image")
+def logos_html(s, base):
+    """기사에 나온 업체의 로고. 파일이 없는 업체는 이름으로 적고, 특정 업체가 없으면 비워 둔다."""
+    out = ""
+    for c in s["companies"]:
+        f = next((ROOT / "templates" / "assets" / "logos").glob(slug(c) + ".*"), None)
+        out += (f'<img src="{base}assets/logos/{f.name}" alt="{e(c)}" loading="lazy">' if f else f"<b>{e(c)}</b>")
+    return out
+
+
+def image_html(s, base=""):
+    """원문 매체가 공개한 대표 이미지를 그 매체 주소에서 바로 불러온다. 없거나 열리지 않으면 업체 로고를 넣는다."""
+    m, logos = s.get("image"), logos_html(s, base)
     if not m:  # 백서는 1장 요약 이미지가 따로 있다
-        return "" if s.get("slide") else '<figure class="noimg" role="img" aria-label="이미지 없음"></figure>'
+        return f'<figure class="logos">{logos}</figure>' if logos and not s.get("slide") else ""
     return (f'<figure><a href="{e(m["page"])}" target="_blank" rel="noopener noreferrer">'
             f'<img src="{e(m["url"])}" alt="{e(s["title"])} 관련 이미지" loading="lazy" referrerpolicy="no-referrer" '
-            f'onerror="var f=this.closest(\'figure\');f.className=\'noimg\';f.replaceChildren()"></a><figcaption>이미지: {e(m["credit"])}</figcaption></figure>')
+            f'onerror="var f=this.closest(\'figure\'),t=f.querySelector(\'template\');f.className=t.innerHTML?\'logos\':\'\';f.replaceChildren(t.content)"></a>'
+            f'<figcaption>이미지: {e(m["credit"])}</figcaption><template>{logos}</template></figure>')
 
 
 # 기간: 최신호 날짜를 포함해 거꾸로 센 날수
@@ -400,7 +410,7 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
     tags = "".join(f'<a class="co" href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
     head = f'<div class="when"><time>{e(s["date"])}</time>{cat}{tags}{links_html(s)}{author}</div>'
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] and s["org"] not in s["companies"] and s["org"] not in s["title"] else ""
-    text, image = points_html(s), image_html(s) + insight_html(s)  # 시사점은 사진 아래까지 전체 폭
+    text, image = points_html(s), image_html(s, base) + insight_html(s)  # 시사점은 사진 아래까지 전체 폭
     below = timeline_html(s, latest) + slide_html(s, base)
     if brief:  # 제목만 보이고, 누르면 아래로 펼쳐진다
         return (f'<li class="story brief"{attr}>{head}<details><summary><h3>{e(s["title"])} {new}</h3></summary>'
@@ -691,7 +701,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
          '<p><a href="index.html">메인으로 이동</a></p>'))
     pages["manifest.webmanifest"] = (ROOT / "templates" / "manifest.webmanifest").read_text(encoding="utf-8")
     core = ["./"] + [p for p in pages if not p.startswith("issues/")]
-    assets = sorted(f for f in (ROOT / "templates" / "assets").rglob("*") if f.is_file() and f.parent.name != "slides")  # 요약 이미지는 볼 때 저장
+    assets = sorted(f for f in (ROOT / "templates" / "assets").rglob("*") if f.is_file() and f.parent.name not in ("slides", "logos"))  # 요약 이미지와 로고는 볼 때 저장
     core += ["assets/" + f.relative_to(ROOT / "templates" / "assets").as_posix() + (f"?v={ver}" if f in looks else "") for f in assets]
     sw = (ROOT / "templates" / "sw.js").read_text(encoding="utf-8")
     seen = hashlib.md5((sw + "".join(pages.values())).encode() + b"".join(f.read_bytes() for f in assets))
