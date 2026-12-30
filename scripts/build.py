@@ -474,6 +474,13 @@ def side_html(sid, label, groups, n, base, current):
     return f'<nav class="side" id="{sid}" aria-label="{e(label)}">{body}</nav>'
 
 
+def pick_lead(stories, d):
+    """첫 화면 큰 기사: 그날까지 나온 가장 최근 Light Reading 기사. 같은 날이면 Light Reading 이 첫 출처인 것, 먼저 적은 것 순."""
+    xs = [s for s in stories if s["kind"] != "papers" and s["day"] and s["day"] <= d
+          and any(x["specific"] and "lightreading.com/" in x["url"] for x in s["links"])]
+    return max(xs, key=lambda s: (s["day"], s["source"].startswith("Light Reading")), default=None)
+
+
 def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
     latest = issues[-1]["date"]
     menu = [(c["id"], c["name"]) for c in cats if not c.get("last")]
@@ -543,11 +550,12 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
         off = "" if d == latest else " hidden"
         pool = [s for s in stories if is_new(s, d) and s["kind"] != "papers"] or [s for s in stories if d in s["issues"]][:6]
         pool.sort(key=lambda s: (s["kind"] != "news", not any(x["specific"] for x in s["links"])))
-        if not pool:
+        lead = pick_lead(stories, d) or (pool[0] if pool else None)
+        if not lead:
             continue
-        for s in pool:
+        rest = [s for s in pool if s is not lead]
+        for s in (lead, *rest):
             skips.setdefault(s["id"], []).append(d)
-        lead, rest = pool[0], pool[1:]
         hero += f'''<section class="lead" data-issue="{d}"{off}><div class="wrap"><div>
 <h1><a href="category/{cat_page(lead)}#{lead["id"]}">{e(lead["title"])}</a></h1>
 {points_html(lead)}

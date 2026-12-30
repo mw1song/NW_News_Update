@@ -154,6 +154,16 @@ class Tests(unittest.TestCase):
         t["rows"][0]["end"] = "2029"
         self.assertEqual(len(B.check_notes([{**n, "timeline": t}], ["금지어"])), 1)
 
+    def test_lead_is_latest_light_reading(self):
+        def s(i, day, url, source="Light Reading", specific=True):
+            return {"id": i, "kind": "news", "day": day, "source": source, "links": [{"url": url, "specific": specific}]}
+        u = "https://www.lightreading.com/5g/some-story-title-here"
+        xs = [s("other", "2030-01-05", "https://a.com/x"), s("shared", "2030-01-03", u, "매체 / Light Reading"),
+              s("new", "2030-01-03", u), s("old", "2030-01-02", u), s("section", "2030-01-04", "https://www.lightreading.com/wireless/6g", specific=False)]
+        self.assertEqual(B.pick_lead(xs, "2030-01-05")["id"], "new")
+        self.assertEqual(B.pick_lead(xs, "2030-01-02")["id"], "old")
+        self.assertIsNone(B.pick_lead(xs, "2030-01-01"))
+
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}
         self.assertEqual(len(B.check_notes([n], ["금지어"])), 2)
