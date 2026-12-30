@@ -63,7 +63,7 @@ def page(s):
             f'<section class="row core">{part("핵심내용")}<div class="fig"><h3>{e(s["figure"]["title"])}</h3>'
             f'<div class="cells">{cells}</div></div></section>'
             f'<section class="row end">{part(END[0])}{part(END[1])}{part(END[2], "ins")}</section>'
-            f'<footer><span>검토 범위: {e(s["basis"])}</span><span>인사이트는 Today\'s NW News의 해석</span></footer>'
+            f'<footer><span>검토 범위: {e(s["basis"])}</span><span>인사이트는 Global Telco Industry &amp; Partner Radar의 해석</span></footer>'
             "<script>if(document.querySelector('footer').getBoundingClientRect().bottom>1081"
             "||[...document.querySelectorAll('.cells b')].some(b=>b.scrollWidth>b.clientWidth))document.title='OVERFLOW'</script></body></html>")
 

@@ -1,4 +1,4 @@
-# Today's NW News
+# Global Telco Industry & Partner Radar
 
 통신, 위성, 반도체 업계의 공개된 소식을 분야별로 모은 정적 사이트입니다. Python 3만 있으면 되고 따로 설치할 것은 없습니다.
 
