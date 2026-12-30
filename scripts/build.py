@@ -355,17 +355,17 @@ def points_html(s):
 
 
 def insight_html(s):
-    return f'<div class="insight"><p><b>업계 시사점</b> {e(s["insight"])}</p></div>' if s.get("insight") else ""
+    return f'<div class="insight"><b>업계 시사점</b><p>{e(s["insight"])}</p></div>' if s.get("insight") else ""
 
 
 def image_html(s):
-    """원문 매체가 공개한 대표 이미지를 그 매체 주소에서 바로 불러온다. 열리지 않으면 칸을 없앤다."""
+    """원문 매체가 공개한 대표 이미지를 그 매체 주소에서 바로 불러온다. 없거나 열리지 않으면 No image 로 채운다."""
     m = s.get("image")
-    if not m:
-        return ""
+    if not m:  # 백서는 1장 요약 이미지가 따로 있다
+        return "" if s.get("slide") else '<figure class="noimg" role="img" aria-label="이미지 없음"></figure>'
     return (f'<figure><a href="{e(m["page"])}" target="_blank" rel="noopener noreferrer">'
             f'<img src="{e(m["url"])}" alt="{e(s["title"])} 관련 이미지" loading="lazy" referrerpolicy="no-referrer" '
-            f'onerror="this.closest(\'figure\').remove()"></a><figcaption>이미지: {e(m["credit"])}</figcaption></figure>')
+            f'onerror="var f=this.closest(\'figure\');f.className=\'noimg\';f.replaceChildren()"></a><figcaption>이미지: {e(m["credit"])}</figcaption></figure>')
 
 
 # 기간: 최신호 날짜를 포함해 거꾸로 센 날수
