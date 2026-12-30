@@ -474,14 +474,31 @@ def side_html(sid, label, groups, n, base, current):
     return f'<nav class="side" id="{sid}" aria-label="{e(label)}">{body}</nav>'
 
 
-def pick_lead(stories, d):
-    """첫 화면 큰 기사: 그날까지 나온 가장 최근 Light Reading 기사. 같은 날이면 Light Reading 이 첫 출처인 것, 먼저 적은 것 순."""
+def pick_lead(stories, d, picks=None):
+    """첫 화면 큰 기사: config/highlight.json 에서 그날 고른 기사. 고른 것이 없으면 그날까지 나온 가장 최근 Light Reading 기사. 같은 날이면 Light Reading 이 첫 출처인 것, 먼저 적은 것 순."""
+    chosen = (picks or {}).get(d)
+    if chosen:
+        return next(s for s in stories if s["id"] == chosen)
     xs = [s for s in stories if s["kind"] != "papers" and s["day"] and s["day"] <= d
           and any(x["specific"] and "lightreading.com/" in x["url"] for x in s["links"])]
     return max(xs, key=lambda s: (s["day"], s["source"].startswith("Light Reading")), default=None)
 
 
-def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
+def check_picks(picks, stories, days):
+    """첫 화면 기사 선택이 실제 날짜와 기사를 가리키는지 확인한다."""
+    found = {s["id"]: s for s in stories}
+    bad = []
+    for d, sid in picks.items():
+        if d not in days:
+            bad.append(f"{d}: 사이트에 없는 날짜")
+        if sid not in found:
+            bad.append(f"{d}: 없는 기사 {sid}")
+        elif found[sid]["day"] and found[sid]["day"] > d:
+            bad.append(f"{d}: 그날보다 늦게 나온 기사 {sid}")
+    return bad
+
+
+def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), picks=None):
     latest = issues[-1]["date"]
     menu = [(c["id"], c["name"]) for c in cats if not c.get("last")]
     if any(s["category"] == "etc" for s in stories):
@@ -550,7 +567,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ())):
         off = "" if d == latest else " hidden"
         pool = [s for s in stories if is_new(s, d) and s["kind"] != "papers"] or [s for s in stories if d in s["issues"]][:6]
         pool.sort(key=lambda s: (s["kind"] != "news", not any(x["specific"] for x in s["links"])))
-        lead = pick_lead(stories, d) or (pool[0] if pool else None)
+        lead = pick_lead(stories, d, picks) or (pool[0] if pool else None)
         if not lead:
             continue
         rest = [s for s in pool if s is not lead]
@@ -731,6 +748,10 @@ def main():
     for s in stories:
         if s["id"] in slides:
             s["slide"] = S.file_name(s["id"], slides[s["id"]])
+    picks = load("highlight.json")
+    bad = check_picks(picks, stories, {i["date"] for i in issues})
+    if bad:
+        sys.exit("중단: config/highlight.json 확인 필요. 사이트를 바꾸지 않았습니다.\n" + "\n".join("  - " + b for b in bad))
     stocks = []
     for it in last["items"]:
         if it["kind"] == "stocks":
@@ -744,7 +765,7 @@ def main():
     # 목록에 없는 카테고리는 뒤에 붙인다
     menu_cats = sorted(cats, key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
     pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks, last["date"],
-                       side_groups(load("sidebar.json"), load("companies.json")))
+                       side_groups(load("sidebar.json"), load("companies.json")), picks)
     data = json.dumps([{k: v for k, v in s.items() if k not in ("hold", "labels")} for s in stories],
                       ensure_ascii=False, indent=1)
 

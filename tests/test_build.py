@@ -163,6 +163,16 @@ class Tests(unittest.TestCase):
         self.assertEqual(B.pick_lead(xs, "2030-01-05")["id"], "new")
         self.assertEqual(B.pick_lead(xs, "2030-01-02")["id"], "old")
         self.assertIsNone(B.pick_lead(xs, "2030-01-01"))
+        picks = {"2030-01-05": "other"}  # 고른 날만 바뀌고 다른 날은 그대로
+        self.assertEqual(B.pick_lead(xs, "2030-01-05", picks)["id"], "other")
+        self.assertEqual(B.pick_lead(xs, "2030-01-03", picks)["id"], "new")
+
+    def test_wrong_highlight_is_reported(self):
+        xs = [{"id": "a", "day": "2030-01-02"}]
+        days = {"2030-01-01", "2030-01-02"}
+        self.assertEqual(B.check_picks({"2030-01-02": "a"}, xs, days), [])
+        for picks in ({"2030-01-09": "a"}, {"2030-01-02": "b"}, {"2030-01-01": "a"}):
+            self.assertEqual(len(B.check_picks(picks, xs, days)), 1)
 
     def test_notes_are_checked(self):
         n = {"id": "x", "title": "제목", "points": ["하나", "둘"], "insight": "금지어 포함"}

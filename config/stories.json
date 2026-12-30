@@ -1598,5 +1598,40 @@
   ],
   "insight": "미국 국가안보 시스템 대상이나 민간 통신 장비에도 참고 기준, 교체 주기를 고려한 단계적 전환이 과제",
   "checked": false
+ },
+ {
+  "id": "ericsson-eu-consolidation",
+  "kind": "news",
+  "category": "satellite",
+  "also": [
+   "telco"
+  ],
+  "title": "Ericsson CEO, SpaceX 위성 직접통신에 맞선 유럽 통신사 통합 촉구",
+  "org": "Ericsson",
+  "date": "2026-12-28",
+  "source": "SatNews",
+  "author": "",
+  "links": [
+   [
+    "SatNews",
+    "https://satnews.com/2026/12/28/ericsson-ceo-calls-for-european-telecom-consolidation-to-counter-spacex-direct-to-device-push/"
+   ]
+  ],
+  "match": [
+   "ericsson-ceo-calls-for-european-telecom-consolidation"
+  ],
+  "by_url": true,
+  "points": [
+   "Per Narvinger CEO, 유럽 통신사는 6G·AI 통합망에 투자할 규모가 부족하다고 진단(Financial Times 인터뷰)",
+   "가입자 50만 명 이상 이동통신사 수, 유럽 44곳으로 미국 8곳·중국 4곳 대비 시장 분산",
+   "SpaceX, 2026/10/07 FCC에서 위성 1만 5,000기 규모 D2D 위성망 승인 획득, 목표 속도 최대 150Mbps"
+  ],
+  "insight": "EU 합병 지침 개정과 2GHz 위성 주파수 배분이 맞물려, 규제 당국의 통합 허용 폭이 유럽 통신망 투자와 D2D 경쟁의 변수",
+  "checked": true,
+  "image": {
+   "url": "https://satnews.com/wp-content/uploads/2026/12/Per-Narvinger.jpg",
+   "page": "https://satnews.com/2026/12/28/ericsson-ceo-calls-for-european-telecom-consolidation-to-counter-spacex-direct-to-device-push/",
+   "credit": "SatNews"
+  }
  }
 ]
