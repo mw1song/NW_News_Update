@@ -81,6 +81,13 @@ class Tests(unittest.TestCase):
         self.assertTrue(B.report(issues[1], log["2030-01-03"]))
         self.assertTrue(B.check_notes([{**n, "date": "2030-01"}], ["금지어"]))
 
+    def test_password_is_not_written_to_pages(self):
+        gate = B.gate_value({"site_password": {"password": "시험용-암호", "salt": "00" * 16}})
+        self.assertNotIn("시험용-암호", gate)
+        self.assertEqual(len(gate.split(":")[2]), 64)
+        with self.assertRaises(SystemExit):
+            B.gate_value({})
+
     def test_home_list_opens_in_place(self):
         cats = B.load("categories.json")["categories"]
         s, _ = B.merge([issue("02", news())], cats, {}, {"hide": [], "allow": []})

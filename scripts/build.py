@@ -485,6 +485,16 @@ def pick_lead(stories, d, picks=None):
     return max(xs, key=lambda s: (s["day"], s["source"].startswith("Light Reading")), default=None)
 
 
+def gate_value(private):
+    """비밀번호 원문 대신 페이지에 넣는 확인값. 설정이 없으면 잠금 없이 올라가지 않도록 멈춘다."""
+    p = private.get("site_password") or {}
+    if not p.get("password") or not p.get("salt"):
+        sys.exit("config/private.json 에 site_password 가 없어 멈췄습니다. 사이트를 바꾸지 않았습니다.")
+    rounds = 600_000
+    key = hashlib.pbkdf2_hmac("sha256", p["password"].encode(), bytes.fromhex(p["salt"]), rounds)
+    return f'{p["salt"]}:{rounds}:{key.hex()}'
+
+
 def check_picks(picks, stories, days):
     """첫 화면 기사 선택이 실제 날짜와 기사를 가리키는지 확인한다."""
     found = {s["id"]: s for s in stories}
@@ -499,7 +509,7 @@ def check_picks(picks, stories, days):
     return bad
 
 
-def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), picks=None):
+def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), picks=None, gate=""):
     latest = issues[-1]["date"]
     menu = [(c["id"], c["name"]) for c in cats if not c.get("last")]
     if any(s["category"] == "etc" for s in stories):
@@ -552,7 +562,7 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
                                  ("issues", "issues/index.html", "지난 호"),
                                  ("search", "search.html", "검색")))
         pages[path] = layout.substitute(
-            title=e(title), base=base,
+            title=e(title), base=base, gate=gate,
             left=side_html("side-left", "통신사별 기사", side[0], n_by, base, company) if side[0] else "",
             right=side_html("side-right", "장비사·파트너사별 기사", side[1], n_by, base, company) if side[1] else "", band=band, nav=nav, hero=hero, content=content,
             latest=kdate(latest), latest_iso=latest, tabs=tabs, dates=dates,
@@ -767,11 +777,11 @@ def main():
     # 목록에 없는 카테고리는 뒤에 붙인다
     menu_cats = sorted(cats, key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
     pages = make_pages(issues, stories, merge_events(issues), menu_cats, stocks, last["date"],
-                       side_groups(load("sidebar.json"), load("companies.json")), picks)
+                       side_groups(load("sidebar.json"), load("companies.json")), picks, gate_value(overrides))
     data = json.dumps([{k: v for k, v in s.items() if k not in ("hold", "labels")} for s in stories],
                       ensure_ascii=False, indent=1)
 
-    leaks = find_leaks({**pages, "data": data}, [b for i in issues for b in i["blocked"]])
+    leaks = find_leaks({**pages, "data": data}, [b for i in issues for b in i["blocked"]] + [overrides["site_password"]["password"]])
     if leaks:
         print("중단: 제외 대상 문장이 결과에 들어 있어 사이트를 바꾸지 않았습니다.")
         for s in leaks:

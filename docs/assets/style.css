@@ -9,6 +9,18 @@ a:focus-visible,input:focus-visible{outline:3px solid var(--signal);outline-offs
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 time{font-variant-numeric:tabular-nums}
 
+/* 비밀번호 입력 화면 */
+.gate{display:none}
+.locked .gate{display:grid;place-items:center;min-height:100vh;padding:24px;background:var(--navy);color:#fff}
+.locked body>:not(.gate){display:none!important}
+.gate>div{width:min(420px,100%)}.gate h1{font-size:1.5rem;line-height:1.35;letter-spacing:-.03em;margin-bottom:28px}
+.gate label{display:block;margin-bottom:6px;color:var(--sky);font-size:.9375rem}
+.gaterow{display:flex;gap:8px}
+.gate input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--sky);border-radius:4px;background:#fff;color:var(--ink)}
+.gate button{font:inherit;font-weight:700;padding:10px 20px;border:0;border-radius:4px;background:var(--signal);color:#071531;cursor:pointer}
+.gate button:focus-visible{outline:3px solid #fff;outline-offset:2px}.gate button:disabled{opacity:.6}
+.gate p{min-height:1.7em;margin-top:10px;font-size:.9375rem}
+
 .mast{background:var(--navy);color:#fff}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding-block:20px}
 .brand{color:#fff;text-decoration:none;font-size:1.5rem;font-weight:800;letter-spacing:-.03em}

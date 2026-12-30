@@ -15,6 +15,7 @@ document.addEventListener("visibilitychange", () => {
 const read = (s, k) => { try { return window[s].getItem(k); } catch { return null; } };
 const save = (s, k, v) => { try { window[s].setItem(k, v); } catch { /* 저장 불가 시 현재 화면에만 적용 */ } };
 const all = (sel, root = document) => [...root.querySelectorAll(sel)];
+const q = document.getElementById("q");
 const tabs = all("[data-period]"), dates = all("[data-date]");
 const has = (text, v) => (text || "").split(" ").includes(v);
 const kdate = (d) => d.replaceAll("-", "/");
@@ -129,6 +130,40 @@ document.addEventListener("click", (ev) => {
   viewer.showModal();
 });
 
+// 비밀번호: 저장된 값과 맞으면 연다. 창을 닫기 전까지 다시 묻지 않는다.
+const root = document.documentElement;
+if (root.classList.contains("locked")) {
+  const form = document.querySelector(".gate"), pw = form.querySelector("input"), btn = form.querySelector("button");
+  const msg = document.getElementById("gatemsg"), [salt, rounds, want] = root.dataset.gate.split(":");
+  const bytes = (hex) => new Uint8Array(hex.match(/../g).map((x) => parseInt(x, 16)));
+  const derive = async (text) => {
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(text), "PBKDF2", false, ["deriveBits"]);
+    const out = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: bytes(salt), iterations: Number(rounds) }, key, 256);
+    return [...new Uint8Array(out)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  };
+  pw.focus();
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    btn.disabled = true;
+    msg.textContent = "";
+    try {
+      if (await derive(pw.value) === want) {
+        save("sessionStorage", "gate", root.dataset.gate);
+        root.classList.remove("locked");
+        pw.value = "";
+        if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+        q?.focus();
+      } else {
+        msg.textContent = "비밀번호 불일치. 다시 입력";
+        pw.select();
+      }
+    } catch {
+      msg.textContent = "이 브라우저에서 확인 불가. https 주소로 접속";
+    }
+    btn.disabled = false;
+  });
+}
+
 // D-day는 접속한 날(한국 시간) 기준으로 계산하고, 끝난 일정은 숨긴다.
 document.querySelectorAll(".events").forEach((list) => {
   let shown = 0;
@@ -142,7 +177,6 @@ document.querySelectorAll(".events").forEach((list) => {
   list.nextElementSibling.hidden = shown > 0;
 });
 
-const q = document.getElementById("q");
 if (q) {
   const results = document.getElementById("results");
   const count = document.getElementById("count");
