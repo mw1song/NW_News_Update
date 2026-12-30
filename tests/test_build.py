@@ -81,6 +81,16 @@ class Tests(unittest.TestCase):
         self.assertTrue(B.report(issues[1], log["2030-01-03"]))
         self.assertTrue(B.check_notes([{**n, "date": "2030-01"}], ["금지어"]))
 
+    def test_home_list_opens_in_place(self):
+        cats = B.load("categories.json")["categories"]
+        s, _ = B.merge([issue("02", news())], cats, {}, {"hide": [], "allow": []})
+        s[0]["labels"] = [("ran", "RAN·6G")]  # make_pages 가 넣는 값
+        li = B.story_html(s[0], "", "2030-01-02", brief=True, period=True)
+        title, detail = li.split("</summary>")
+        self.assertIn(s[0]["title"], title)
+        self.assertIn('class="links"', detail)
+        self.assertNotIn(' id="', li)  # 같은 기사가 여러 분야에 나와도 id 가 겹치지 않는다
+
     def test_side_menu_sorted_by_revenue(self):
         conf = {"left": [{"name": "통신사", "companies": ["가"]}],
                 "right": {"top": {"name": "장비사", "companies": ["마"]}, "name": "업체", "note": "매출순", "revenue": {"나": 1, "라": None, "다": 5}}}

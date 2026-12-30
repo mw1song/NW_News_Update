@@ -383,19 +383,20 @@ def story_html(s, base, latest, brief=False, period=False, skips=None, anchor=Tr
     src = f'<span>{e(s["source"])}</span>' if s["source"] else ""
     author = f'<span>{e(s["author"])}</span>' if s["author"] else ""
     head = (f'<div class="when"><time>{e(s["date"])}</time>{src}{author}</div>')
-    if brief:
-        return (f'<li class="story brief"{attr}>{head}<div><h3><a href="{base}category/{cat_page(s)}#{s["id"]}">'
-                f'{e(s["title"])}</a> {new}</h3></div></li>')
     tags = "".join(f'<a class="cat" href="{base}category/{c}.html">{e(n)}</a>' for c, n in s["labels"])
     tags += "".join(f'<a href="{base}company/{slug(c)}.html">{e(c)}</a>' for c in s["companies"])
     hist = "".join(f'<a href="{base}issues/{d}.html">{kdate(d)}</a>' for d in s["issues"])
     org = f'<p class="org">{e(s["org"])}</p>' if s["kind"] == "people" and s["org"] else ""
-    return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}>{head}<div>
-{org}<h3>{new}{e(s["title"])}</h3>
-<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{timeline_html(s, latest)}{slide_html(s, base)}
+    detail = f'''<div class="sum">{points_html(s)}{image_html(s)}{insight_html(s)}</div>{timeline_html(s, latest)}{slide_html(s, base)}
 <div class="links"><b>원문</b>{links_html(s)}</div>
 <div class="tags">{tags}</div>
-<div class="hist">실린 호 {hist}</div>
+<div class="hist">실린 호 {hist}</div>'''
+    if brief:  # 제목만 보이고, 누르면 아래로 펼쳐진다
+        return (f'<li class="story brief"{attr}>{head}<details><summary><h3>{e(s["title"])} {new}</h3></summary>'
+                f'{org}{detail}</details></li>')
+    return f'''<li class="story"{f' id="{s["id"]}"' if anchor else ""}{attr}>{head}<div>
+{org}<h3>{new}{e(s["title"])}</h3>
+{detail}
 </div></li>'''
 
 
@@ -586,7 +587,8 @@ def make_pages(issues, stories, events, cats, stocks, stock_day, side=((), ()), 
     for cid, n in menu:
         xs = [s for s in stories if in_cat(s, cid)]
         if xs:
-            blocks += (f'<section data-block><h2><a href="category/{cid}.html">{e(n)}</a></h2>'
+            blocks += (f'<section data-block><div class="fold"><h2><button type="button" aria-expanded="false">{e(n)}</button></h2>'
+                       f'<a href="category/{cid}.html" aria-label="{e(n)} 전체 보기">전체 보기</a></div>'
                        f'{feed(xs, "", latest, top=3, brief=True, period=True, skips=skips)}</section>')
     recent = "".join(f'<li><a href="issues/{i["date"]}.html">{kdate(i["date"])}</a></li>'
                      for i in reversed(issues[-7:]))

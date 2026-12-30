@@ -27,6 +27,17 @@ const update = () => {
   const day = dates.find((b) => b.dataset.date === read("sessionStorage", "date")) || dates[0];
   show(tab, day);
 };
+// 분야별 목록: 중제목을 누르면 보이는 기사를 모두 펼치고, 모두 펼쳐져 있으면 접는다.
+const folds = (block) => all("li:not([hidden]) > details", block);
+const syncFold = (block) => block.querySelector(".fold button").setAttribute("aria-expanded", folds(block).every((d) => d.open));
+all("[data-block]").forEach((block) => {
+  block.querySelector(".fold button").addEventListener("click", () => {
+    const list = folds(block), open = !list.every((d) => d.open);
+    list.forEach((d) => { d.open = open; });
+    syncFold(block);
+  });
+  block.addEventListener("toggle", () => syncFold(block), true);
+});
 let tabNow, dayNow;
 // NEW만 보기: 분야 화면에 ?new=1 이 붙었거나 NEW 기사 화면일 때
 const total = document.querySelector("[data-total]");
@@ -64,7 +75,7 @@ const show = (tab, day) => {
     ul.nextElementSibling.textContent = newOnly ? "선택한 날짜의 NEW 기사 없음" : "해당 기간 기사 없음";
     sum += shown;
     const block = ul.closest("[data-block]");
-    if (block) block.hidden = !shown;
+    if (block) { block.hidden = !shown; syncFold(block); }
   });
   const here = document.querySelector(".band .cell[data-ends]:has([aria-current])");
   if (total) total.textContent = (here && !newOnly ? `예정 일정 ${coming(here)}건, ` : "") + `${newOnly ? "NEW 기사" : "기사"} ${sum}건`;

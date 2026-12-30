@@ -69,6 +69,17 @@ main{padding-block:44px 72px;container-type:inline-size;min-width:0}
 section+section{margin-top:48px}.lead+section{margin:0}
 h2{font-size:1.3rem;letter-spacing:-.02em;color:var(--navy);line-height:1.4;padding-bottom:10px;border-bottom:3px solid var(--navy)}
 h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline}
+/* 메인 분야별 목록: 기사 제목이나 중제목을 누르면 아래로 펼친다 */
+.fold{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:3px solid var(--navy)}
+.fold h2{border:0;flex:1}.fold>a{font-size:.875rem;white-space:nowrap}
+.fold button{width:100%;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+.fold button::after,.brief summary::after{content:"";display:inline-block;flex:none;width:8px;height:8px;border:solid var(--link);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fold button::after{margin-left:12px;vertical-align:4px}
+.fold button[aria-expanded=true]::after,.brief details[open]>summary::after{transform:rotate(-135deg)}
+.brief summary{display:flex;justify-content:space-between;gap:16px;cursor:pointer;list-style:none}
+.brief summary::-webkit-details-marker{display:none}.brief summary::after{margin:8px 4px 0 0}
+.fold button:hover,.brief summary:hover h3{color:var(--link)}
+.fold button:focus-visible,.brief summary:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 .pagehead{margin-bottom:28px}.pagehead h1{font-size:2rem;letter-spacing:-.03em;color:var(--navy);line-height:1.3}
 .pagehead p,.note,.empty{color:var(--muted)}.note{margin:10px 0}.empty{padding:18px 0}
 
